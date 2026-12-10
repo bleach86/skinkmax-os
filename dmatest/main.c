@@ -18,6 +18,9 @@
 //  6. The sound: played from a ring in RAM, refilled a period at a time on
 //     its interrupt and cleaned, as ALSA's driver does; the ring's position
 //     goes round, and the period's interrupt comes each time.
+//  6b. The same with the card reading by DMA between the refills, each
+//     read checked against the byte path, as when a program loads while
+//     the sound plays.
 //  7. Speed: blocks in a row by DMA, read and written.
 #include <stdint.h>
 #include "log.h"
@@ -293,9 +296,17 @@ static void ring_fill(unsigned period)
 static void period_off(void) { *SND_STATUS = SND_PERIOD_HIT; }
 static void eng_off(void) { *ENG_IE = 0; }
 
-static void test_sound(void)
+// card: the card reads by DMA alongside, between the refills, as when a
+// program loads while the sound plays
+static void test_sound(int card)
 {
-	log_printf("6. The sound by DMA\n");
+	if (card)
+		log_printf("6b. The sound by DMA, the card reading by DMA alongside\n");
+	else
+		log_printf("6. The sound by DMA\n");
+	struct seg big = {BIG, 4 * 512};
+	unsigned reads = 0, bad_reads = 0;
+	int known = !card || byte_read(2048, 4, want);
 	uint64_t hz = skinkmax_timebase();
 	*SND_CTRL = 0;
 	snd_n = 0;
@@ -321,7 +332,16 @@ static void test_sound(void)
 		uint64_t pos = *SND_DPOS;
 		if (pos < pos_was) wrapped++;
 		pos_was = pos;
-		if (!(PENDING & (1u << SRC_SOUND))) continue;
+		if (!(PENDING & (1u << SRC_SOUND))) {
+			if (card) {
+				cbo_inval(BIG, 4 * 512);
+				int e = dma_read(2048, 4, &big, 1);
+				cbo_inval(BIG, 4 * 512);
+				reads++;
+				if (e != 0 || !same(BIG, want, 4 * 512)) bad_reads++;
+			}
+			continue;
+		}
 		if (!take(SRC_SOUND, period_off)) continue;
 		irqs++;
 		ring_fill(next);
@@ -339,6 +359,10 @@ static void test_sound(void)
 	log_printf("  %u periods, round the ring %u times, the FIFO at most %u pairs full\n", irqs,
 	           wrapped, max_level);
 	check("all played, never dry", played >= SOUND_FRAMES && !dry);
+	if (card) {
+		log_printf("  %u reads of 4 blocks alongside\n", reads);
+		check("the card's reads, as the byte path reads them", known && reads > 0 && bad_reads == 0);
+	}
 }
 
 int main(void)
@@ -426,7 +450,8 @@ int main(void)
 	check("finished: pending, claimed", e == 0 && take(SRC_SPI, eng_off));
 	check("off and completed: not pending", !(PENDING & (1u << SRC_SPI)));
 
-	test_sound();
+	test_sound(0);
+	test_sound(1);
 
 	log_printf("7. Speed\n");
 	sg[0] = (struct seg){BIG, SPEED * 512};

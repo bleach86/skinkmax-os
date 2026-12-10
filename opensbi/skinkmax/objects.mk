@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 #
 # Skink Max's OpenSBI platform, built from outside OpenSBI's tree
-# (PLATFORM_DIR); see sw/linux/Makefile.
+# (PLATFORM_DIR); see linux/Makefile.
 
 PLATFORM_RISCV_XLEN = 64
 PLATFORM_RISCV_ABI = lp64d

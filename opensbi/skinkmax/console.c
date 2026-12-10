@@ -16,7 +16,7 @@
 #include <sbi/sbi_console.h>
 #include <sbi/sbi_types.h>
 
-#include "../../lib/font8x8_basic.h"	/* public domain, see sw/fbtest/Makefile */
+#include "../../lib/font8x8_basic.h"	/* public domain, see fbtest/Makefile */
 
 #define LOG		((volatile u8 *)0x10000000)
 

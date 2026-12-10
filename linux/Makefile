@@ -876,7 +876,7 @@ PACKAGES :=
 # and their triggers). What it provides and needs besides, its
 # shared libraries and theirs, tools/pkgdeps.sh works out from its ELF
 # files. Made as root (fakeroot), so its files are root's
-PKGDEPS := ../../tools/pkgdeps.sh
+PKGDEPS := ../tools/pkgdeps.sh
 define package
 $(REPO)/$(1)-$(2)-$(3).apk: $(B)/pkg/$(1).stamp $(APK_HOST) $(PKGDEPS)
 	@mkdir -p $(REPO)
@@ -929,8 +929,8 @@ $(eval $(call package,skinkmax-base,1,r5,Skink Max's directories and settings,GP
 # domain), art/lizard.svg, as Inkscape draws it 400 pixels wide:
 #   inkscape --export-type=png --export-area-drawing --export-width=400 \
 #     --export-filename=art/lizard.png art/lizard.svg
-$(B)/SKINKMAX.PIC: art/lizard.png ../../tools/mkpic.py
-	../../tools/mkpic.py $< $@
+$(B)/SKINKMAX.PIC: art/lizard.png ../tools/mkpic.py
+	../tools/mkpic.py $< $@
 
 # skinkmax-kernel: SKINKMAX.BIN, OpenSBI with the device tree and Linux,
 # and SKINKMAX.PIC, in /boot, the card's FAT32 partition, which the boot
@@ -1518,7 +1518,7 @@ clean:
 
 card: $(B)/card.img
 
-$(B)/card.img: $(B)/root.stamp ../../tools/mkcard.sh
-	../../tools/mkcard.sh $@ 256 $(B)/boot 1024 $(B)/root
+$(B)/card.img: $(B)/root.stamp ../tools/mkcard.sh
+	../tools/mkcard.sh $@ 256 $(B)/boot 1024 $(B)/root
 
 .PHONY: all card clean musl repo apk-key publish

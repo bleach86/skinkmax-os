@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Skink Max: measures the serial link from the MiSTer's side. Runs on the
-# MiSTer (its own python3) against sw/uarttest on Skink Max, with the OSD's
+# MiSTer (its own python3) against uarttest/ on Skink Max, with the OSD's
 # UART menu at None so ttyS1 is free:
 #
 #   python3 uartbench.py [divisor ...]       default 54 27 14 7 6 4 3 2 1

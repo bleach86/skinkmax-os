@@ -1,7 +1,7 @@
 # Skink Max bring-up step 5: the test of the clock, the keyboard, the mouse
 # and pads, and the sound (main.c), build/boot1.rom for the board and
 # build-sim/boot1.rom (make SIM=1) for the simulator:
-#   sim/run.sh sw/devtest/build-sim/boot1.rom
+#   SkinkMax_MiSTer's sim/run.sh ../skinkmax-os/devtest/build-sim/boot1.rom
 
 LIB     := ../lib
 include $(LIB)/toolchain.mk

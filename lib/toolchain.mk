@@ -1,12 +1,12 @@
-# Skink Max: the toolchain for the bare-metal programs in sw/, included by
-# their Makefiles after LIB is set. LLVM, as sw/linux builds the kernel,
+# Skink Max: the toolchain for the bare-metal programs here, included by
+# their Makefiles after LIB is set. LLVM, as linux/ builds the kernel,
 # OpenSBI and init: clang, ld.lld and llvm-objcopy, version 15 or later
-# (LLVM_SUFFIX picks one, -19 by default as sw/linux's).
+# (LLVM_SUFFIX picks one, -19 by default as linux/'s).
 #
 # Not Debian's riscv64-unknown-elf-gcc 12.2, which these were built with
 # before: at -O2 its loop invariant motion copies a loop's volatile store to
 # after the loop when it moves the loop's last array store out, so a device
-# register is written once more than the program says (sw/uarttest's THR
+# register is written once more than the program says (uarttest's THR
 # got 65 characters for 64).
 
 LLVM_SUFFIX ?= -19

@@ -1,6 +1,6 @@
 # Skink Max bring-up step 4: the card engine's test (main.c), build/boot1.rom
 # for the board and build-sim/boot1.rom (make SIM=1) for the simulator:
-#   SD=card.img SD_BAD_CRC=3000 sim/run.sh sw/sdtest/build-sim/boot1.rom
+#   SD=card.img SD_BAD_CRC=3000 SkinkMax_MiSTer's sim/run.sh ../skinkmax-os/sdtest/build-sim/boot1.rom
 # It uses the boot loader's byte-by-byte card code (../boot/sd.c) to check
 # the engine against.
 

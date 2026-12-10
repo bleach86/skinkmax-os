@@ -149,7 +149,7 @@
 
 		// The video (rtl/skinkmax_video.sv), skinkmax_fb.c: its
 		// registers, and the SDRAM, all video memory, which OpenSBI's
-		// console (sw/opensbi/skinkmax/console.c) left showing 640x480
+		// console (opensbi/skinkmax/console.c) left showing 640x480
 		// RGB565 from its start
 		video@10001000 {
 			compatible = "skinkmax,video";

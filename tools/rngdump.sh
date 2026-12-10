@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copies the random number generator's test dumps (sw/rngtest, on the board)
+# Copies the random number generator's test dumps (rngtest/, on the board)
 # from a running MiSTer, as the test's log says where they are.
 #   tools/rngdump.sh root@mister DIR
 # Writes, in DIR:

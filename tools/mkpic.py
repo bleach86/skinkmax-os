@@ -2,7 +2,7 @@
 # The boot loader's picture: tools/mkpic.py IN.png OUT.PIC
 #
 # SKINKMAX.PIC, on the card's FAT32 partition by SKINKMAX.BIN, is what the
-# boot loader (sw/boot/main.c) shows over its progress bar: 16 bytes of
+# boot loader (boot/main.c) shows over its progress bar: 16 bytes of
 # header, "SKMXPIC1", the width and the height (16 bits each, little
 # endian) and 4 zero bytes; then the pixels, row by row from the top, in
 # the screen's RGB565, little endian. Transparent parts of IN go onto

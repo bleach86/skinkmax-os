@@ -49,8 +49,16 @@ struct skinkmax_snd {
 };
 
 static const struct snd_pcm_hardware skinkmax_pcm_hw = {
+	/*
+	 * EXPLICIT_SYNC: ALSA cleans the buffer out of the CPU's cache after
+	 * each write only with this. It sets the flag itself only when the
+	 * preallocated buffer needs syncing, and nothing is preallocated here
+	 * (the buffer comes at hw_params), so without it a ring small enough
+	 * to stay in the data cache played stale RAM.
+	 */
 	.info = SNDRV_PCM_INFO_INTERLEAVED | SNDRV_PCM_INFO_BLOCK_TRANSFER |
-		SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_MMAP_VALID,
+		SNDRV_PCM_INFO_MMAP | SNDRV_PCM_INFO_MMAP_VALID |
+		SNDRV_PCM_INFO_EXPLICIT_SYNC,
 	.formats = SNDRV_PCM_FMTBIT_S16_LE,
 	.rates = SNDRV_PCM_RATE_48000,
 	.rate_min = 48000,

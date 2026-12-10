@@ -51,18 +51,16 @@
 #     shadow's useradd and the other tools for accounts and groups; sudo,
 #     for the wheel group. Vim (vi too) and nano; less; mandoc's man, with
 #     zlib, which it links. ALSA's library and utilities, and sbiload.
-#     htop, from the checkout in $(HTOP) (~/htop by default). tcc, the Tiny
-#     C Compiler, from the checkout in $(TINYCC) (~/projects/tinycc by
-#     default), with musl-dev, musl's headers and start-up files. apk-tools'
+#     htop. tcc, the Tiny C Compiler, with musl-dev, musl's headers and
+#     start-up files. apk-tools'
 #     apk, the package manager, on OpenSSL's libraries. Each of these is a
 #     package, and the root filesystem is what apk installs from them.
-#   musl, from the checkout in $(MUSL) (~/musl by default), built out of its
-#     tree; its compiler runtime is LLVM's compiler-rt builtins (no libgcc),
+#   musl, built out of its tree; its compiler runtime is LLVM's compiler-rt builtins (no libgcc),
 #     built from the release matching Debian 12's clang-19
 #
 # Downloads are pinned: the kernel by its SHA-256 from kernel.org's
-# sha256sums.asc; OpenSBI, sinit, sbase, ubase, dash, pppd, Vim, fbDOOM and
-# Chocolate Doom by their commits (dash's, its v0.5.13.6 release; pppd's,
+# sha256sums.asc; OpenSBI, musl, sinit, sbase, ubase, dash, pppd, Vim,
+# htop, tcc, fbDOOM and Chocolate Doom by their commits (dash's, its v0.5.13.6 release; pppd's,
 # v2.5.5; Vim's, v9.2.1501; Chocolate Doom's, 2.1.0); ncurses, libedit,
 # iputils, iproute2, OpenSSH, shadow, sudo, less, nano, zlib, mandoc,
 # ALSA's, OpenSSL, apk-tools, Lua and fastfetch as below; compiler-rt and LLVM's
@@ -92,9 +90,17 @@ LLVM_URL := https://github.com/llvm/llvm-project/releases/download/llvmorg-$(LLV
 SHA_compiler-rt := c12b6e764202c615c1a3af9a13d477846878757ae0e29e5f8979215a6958fffc
 SHA_cmake       := 11c5a28f90053b0c43d0dec3d0ad579347fc277199c005206b963c19aae514e3
 
-MUSL ?= $(HOME)/musl
-HTOP ?= $(HOME)/htop
-TINYCC ?= $(HOME)/projects/tinycc
+# musl, htop and tcc, by their commits, each version its release's and
+# the commit's date, as the packages name them
+MUSL_URL      := https://git.musl-libc.org/git/musl
+MUSL_COMMIT   := 7813e9119eb5fe681b6750b8a033a0490bca0941
+MUSL_PKGVER   := 1.2.6_git20261014
+HTOP_URL      := https://github.com/htop-dev/htop.git
+HTOP_COMMIT   := 4cc5576f0b1942e2fbded60901457f45242a4b32
+HTOP_PKGVER   := 3.5.3_git20261209
+TINYCC_URL    := https://github.com/TinyCC/tinycc.git
+TINYCC_COMMIT := 79ba990875c3c316f8cd06672896063e38f40887
+TINYCC_PKGVER := 0.9.28_rc_git20261128
 
 SINIT_URL    := https://git.suckless.org/sinit
 SINIT_COMMIT := 28c44b6b94a870f2942c37f9cfbae8b770595712
@@ -280,6 +286,10 @@ $(eval $(call clone,ppp,$(PPP_URL),$(PPP_COMMIT)))
 $(eval $(call clone,vim,$(VIM_URL),$(VIM_COMMIT)))
 $(eval $(call clone,fbdoom,$(FBDOOM_URL),$(FBDOOM_COMMIT)))
 $(eval $(call clone,chocolate-doom,$(CHOCO_URL),$(CHOCO_COMMIT)))
+$(eval $(call clone,musl-src,$(MUSL_URL),$(MUSL_COMMIT)))
+$(eval $(call clone,htop,$(HTOP_URL),$(HTOP_COMMIT)))
+$(eval $(call clone,tinycc-src,$(TINYCC_URL),$(TINYCC_COMMIT)))
+MUSL := $(B)/musl-src
 
 # ncurses and libedit, released as tarballs
 $(B)/dl/ncurses-$(NCURSES_VER).tar.gz:
@@ -785,39 +795,36 @@ $(APK_HOST): $(APK_SRC)/meson.build $(HOST_LUA)
 	meson setup $(B)/apk-host $(APK_SRC) $(APK_OPTS) >/dev/null
 	ninja -C $(B)/apk-host src/apk >/dev/null
 
-# htop, from the checkout in $(HTOP) (~/htop by default): its commit,
-# cloned into build/htop, so the checkout's own tree is left as it is; on
-# ncurses, with what its configure finds in the sysroot; into
-# build/htop-root
-$(B)/htop-root/usr/bin/htop: $(HTOP)/.git/HEAD $(wildcard $(HTOP)/.git/refs/heads/*) \
-    $(MR)/usr/lib/libncursesw.so
-	rm -rf $(B)/htop $(B)/htop-root
-	git clone -q $(HTOP) $(B)/htop
+# htop, built in its clone, cleaned first; on ncurses, with what its
+# configure finds in the sysroot; into build/htop-root
+$(B)/htop-root/usr/bin/htop: $(B)/htop/.cloned $(MR)/usr/lib/libncursesw.so
+	rm -rf $(B)/htop-root
+	git -C $(B)/htop clean -q -fdx -e .cloned
 	cd $(B)/htop && ./autogen.sh >/dev/null 2>&1
 	cd $(B)/htop && ./configure --host=riscv64-linux-musl --prefix=/usr CC="$(UCCL)" CFLAGS=-O2 \
 		AR=llvm-ar$(LLVM_SUFFIX) RANLIB=llvm-ranlib$(LLVM_SUFFIX) >/dev/null
 	$(MAKE) -C $(B)/htop -j$(JOBS) >/dev/null
 	$(MAKE) -C $(B)/htop install DESTDIR=$(B)/htop-root >/dev/null
 
-# tcc, the Tiny C Compiler, from the checkout in $(TINYCC)
-# (~/projects/tinycc by default): its commit, cloned into build/, so the
-# checkout's own tree is left as it is. tcc's Makefile compiles its runtime
+# tcc, the Tiny C Compiler, built twice from its clone (build/tinycc-src),
+# each in a copy of it. tcc's Makefile compiles its runtime
 # library (lib/) with the tcc it has just built, which here runs only on the
 # board, so build/tinycc-host makes a RISC-V tcc that runs on this machine
 # for that; c2str, which turns tcc's predefined macros into C at build time,
 # is built for this machine for the same reason. On the board, tcc looks for
 # headers in its own directory and /usr/include (musl-dev's), libraries in
 # /usr/lib, and links with musl's dynamic linker
-TINYCC_GIT := $(TINYCC)/.git/HEAD $(wildcard $(TINYCC)/.git/refs/heads/*)
-$(B)/tinycc-host/riscv64-tcc: $(TINYCC_GIT)
+$(B)/tinycc-host/riscv64-tcc: $(B)/tinycc-src/.cloned
 	rm -rf $(B)/tinycc-host
-	git clone -q $(TINYCC) $(B)/tinycc-host
+	git clone -q -n $(B)/tinycc-src $(B)/tinycc-host
+	git -C $(B)/tinycc-host checkout -q $(TINYCC_COMMIT)
 	cd $(B)/tinycc-host && ./configure >/dev/null
 	$(MAKE) -C $(B)/tinycc-host riscv64-tcc >/dev/null
 
-$(B)/tinycc-root/usr/bin/tcc: $(TINYCC_GIT) $(B)/tinycc-host/riscv64-tcc $(LIBC)
+$(B)/tinycc-root/usr/bin/tcc: $(B)/tinycc-src/.cloned $(B)/tinycc-host/riscv64-tcc $(LIBC)
 	rm -rf $(B)/tinycc $(B)/tinycc-root
-	git clone -q $(TINYCC) $(B)/tinycc
+	git clone -q -n $(B)/tinycc-src $(B)/tinycc
+	git -C $(B)/tinycc checkout -q $(TINYCC_COMMIT)
 	cd $(B)/tinycc && ./configure --prefix=/usr --cpu=riscv64 --cc="$(UCCL)" \
 		--ar=llvm-ar$(LLVM_SUFFIX) --config-musl --sysincludepaths="{B}/include:/usr/include" \
 		--libpaths="{B}:/usr/lib" --crtprefix=/usr/lib --elfinterp=/lib/ld-musl-riscv64.so.1 >/dev/null
@@ -943,7 +950,6 @@ $(P)/skinkmax-kernel.stamp: $(B)/SKINKMAX.BIN $(B)/SKINKMAX.PIC
 $(eval $(call package,skinkmax-kernel,$(KVER),r5,Linux with OpenSBI and the device tree; the boot picture,GPL-2.0-only AND BSD-2-Clause AND LicenseRef-Public-Domain,https://www.kernel.org))
 
 # musl: the C library and the dynamic linker, a link to it
-MUSL_PKGVER = $(shell cat $(MUSL)/VERSION)_git$(shell git -C $(MUSL) log -1 --format=%cd --date=format:%Y%m%d)
 $(P)/musl.stamp: $(LIBC)
 	rm -rf $(P)/musl
 	mkdir -p $(P)/musl/usr/lib
@@ -1203,7 +1209,6 @@ $(P)/alsa-utils.stamp: $(B)/alsa-utils-root/usr/bin/aplay
 $(eval $(call package,alsa-utils,$(ALSA_UTILS_VER),r1,ALSA's utilities,GPL-2.0-or-later,https://www.alsa-project.org))
 
 # htop, and its manual page
-HTOP_PKGVER = $(shell git -C $(HTOP) describe --tags --abbrev=0)_git$(shell git -C $(HTOP) log -1 --format=%cd --date=format:%Y%m%d)
 $(P)/htop.stamp: $(B)/htop-root/usr/bin/htop
 	rm -rf $(P)/htop
 	mkdir -p $(P)/htop/usr/bin $(P)/htop/usr/share/man/man1
@@ -1213,10 +1218,7 @@ $(P)/htop.stamp: $(B)/htop-root/usr/bin/htop
 	touch $@
 $(eval $(call package,htop,$(HTOP_PKGVER),r0,The interactive process viewer,GPL-2.0-or-later,https://htop.dev))
 
-# tcc: the compiler, its runtime library and headers, and its manual page;
-# its version is the checkout's VERSION (0.9.28rc as 0.9.28_rc) and its
-# commit's date
-TINYCC_PKGVER = $(shell sed 's/rc/_rc/' $(TINYCC)/VERSION)_git$(shell git -C $(TINYCC) log -1 --format=%cd --date=format:%Y%m%d)
+# tcc: the compiler, its runtime library and headers, and its manual page
 $(P)/tcc.stamp: $(B)/tinycc-root/usr/bin/tcc
 	rm -rf $(P)/tcc
 	mkdir -p $(P)/tcc/usr/bin $(P)/tcc/usr/lib $(P)/tcc/usr/share/man/man1
@@ -1423,7 +1425,7 @@ $(KO)/arch/riscv/boot/Image: $(KO)/.config $(DRIVERS) $(K)/.patched
 # musl's configure tries the linker with CC alone, so lld goes in CC: without
 # it every linker test fails, and libc.so is linked without --no-undefined
 # and --dynamic-list
-$(MB)/config.mak: $(MUSL)/configure
+$(MB)/config.mak: $(MUSL)/.cloned
 	rm -rf $(MB)
 	mkdir -p $(MB)
 	cd $(MB) && CC="clang$(LLVM_SUFFIX) $(TARGET) -fuse-ld=lld$(LLVM_SUFFIX)" \
@@ -1462,8 +1464,8 @@ $(BUILTINS): $(LL)/compiler-rt/CMakeLists.txt $(MR)/usr/include/stdio.h
 	cp $(RTB)/lib/linux/clang_rt.crtend-riscv64.o $(@D)/clang_rt.crtend.o
 	cp $(RTB)/lib/linux/libclang_rt.builtins-riscv64.a $@
 
-# Rebuilt when anything in $(MUSL) changes; musl's own make then redoes
-# only what that touches
+# Rebuilt when anything in musl's clone changes; musl's own make then
+# redoes only what that touches
 MUSL_SRC := $(shell find $(MUSL)/arch $(MUSL)/crt $(MUSL)/include $(MUSL)/ldso $(MUSL)/src \
 	$(MUSL)/Makefile $(MUSL)/dynamic.list -type f 2>/dev/null)
 

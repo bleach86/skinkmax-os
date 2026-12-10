@@ -11,10 +11,16 @@
  * byte in resp[0] bits 15-8, R3's and R7's four bytes in resp[1], a stop
  * token after a multiple-block write rather than CMD12, and a request whose
  * data comes with a CRC error tried again (CMD12 first), up to 5 times.
+ *
+ * Blocks go to and from RAM by the engine's DMA, by the request's scatter
+ * list mapped for it (the engine's segment list, up to 32), with the CPU
+ * only starting and finishing; data that isn't in whole 64-byte lines,
+ * such as the 8-byte SCR, goes through the engine's buffers by the CPU.
  */
 #include <linux/clk.h>
 #include <linux/completion.h>
 #include <linux/delay.h>
+#include <linux/dma-mapping.h>
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/mmc/core.h>
@@ -46,6 +52,8 @@
 #define EBUFDONE	0xA0
 #define EIE		0xA8
 #define ECOUNT		0xB0
+#define ESG		0xB8
+#define ESGCLEAR	0xC0
 #define EBUF(i)		(0x400 + 0x200 * (i))
 
 #define OP_ABORT	0ull
@@ -58,6 +66,7 @@
 #define F_MULTI		BIT_ULL(6)
 #define F_CHECK		BIT_ULL(7)
 #define F_INDEX(n)	((u64)(n) << 8)
+#define F_DMA		BIT_ULL(14)
 #define F_BLOCKS(n)	((u64)(n) << 16)
 #define F_ARG(a)	((u64)(u32)(a) << 32)
 
@@ -84,9 +93,12 @@ enum {
 
 #define R1B_TIMEOUT_MS		3000	/* as mmc_spi */
 #define BLOCKS_AT_ONCE		2048	/* 1M a request */
+#define DMA_SEGS		32	/* the engine's segment list */
+#define DMA_LINE		64
 
 struct skinkmax_sd {
 	struct mmc_host		*mmc;
+	struct device		*dev;
 	void __iomem		*base;
 	unsigned long		rate;		/* the controller's clock */
 	unsigned int		clock;		/* SCK */
@@ -256,11 +268,39 @@ static void stop_tran(struct skinkmax_sd *host)
 			break;
 }
 
+/*
+ * The request's data mapped for the engine's DMA, its segments given to
+ * the engine: true if it's all whole lines, else (nothing mapped) false
+ */
+static bool map_data(struct skinkmax_sd *host, struct mmc_data *data)
+{
+	enum dma_data_direction dir = data->flags & MMC_DATA_WRITE ? DMA_TO_DEVICE : DMA_FROM_DEVICE;
+	struct scatterlist *sg;
+	int n, i;
+
+	if (data->blksz % DMA_LINE || data->sg_len > DMA_SEGS)
+		return false;
+	n = dma_map_sg(host->dev, data->sg, data->sg_len, dir);
+	if (n <= 0)
+		return false;
+	for_each_sg(data->sg, sg, n, i) {
+		if (!IS_ALIGNED(sg_dma_address(sg), DMA_LINE) || !IS_ALIGNED(sg_dma_len(sg), DMA_LINE)) {
+			dma_unmap_sg(host->dev, data->sg, data->sg_len, dir);
+			return false;
+		}
+	}
+	writeq(1, host->base + ESGCLEAR);
+	for_each_sg(data->sg, sg, n, i)
+		writeq(sg_dma_address(sg) | (u64)sg_dma_len(sg) << 32, host->base + ESG);
+	return true;
+}
+
 static void do_data(struct skinkmax_sd *host, struct mmc_data *data)
 {
 	bool write = data->flags & MMC_DATA_WRITE;
 	unsigned int blksz = data->blksz;
 	unsigned int ms, i, taken = 0;
+	bool dma;
 	u64 op, s;
 
 	ms = data->timeout_ns / NSEC_PER_MSEC
@@ -272,9 +312,10 @@ static void do_data(struct skinkmax_sd *host, struct mmc_data *data)
 		op = OP_WRITE | (data->blocks > 1 ? F_MULTI : 0);
 	else
 		op = OP_READ | (host->mmc->use_spi_crc ? F_CHECK : 0);
-	writeq(op | F_BLOCKS(data->blocks), host->base + ECMD);
+	dma = map_data(host, data);
+	writeq(op | (dma ? F_DMA : 0) | F_BLOCKS(data->blocks), host->base + ECMD);
 
-	for (i = 0; i < data->blocks; i++) {
+	for (i = 0; i < data->blocks && !dma; i++) {
 		void __iomem *buf;
 
 		s = wait_for(host, true, ms + 1000);
@@ -294,10 +335,16 @@ static void do_data(struct skinkmax_sd *host, struct mmc_data *data)
 			taken++;
 		}
 	}
+	/* By DMA, finished means the last line is in RAM */
 	s = wait_for(host, false, ms + 1000);
+	if (dma)
+		dma_unmap_sg(host->dev, data->sg, data->sg_len,
+			     write ? DMA_TO_DEVICE : DMA_FROM_DEVICE);
 
 	if (write)
 		data->bytes_xfered = (readq(host->base + ECOUNT) & 0xFFFF) * blksz;
+	else if (dma)	/* the buffers handed back, each in RAM */
+		data->bytes_xfered = ((readq(host->base + ECOUNT) >> 16) & 0xFFFF) * blksz;
 	else
 		data->bytes_xfered = taken * blksz;
 
@@ -395,6 +442,7 @@ static int skinkmax_sd_probe(struct platform_device *pdev)
 		return -ENOMEM;
 	host = mmc_priv(mmc);
 	host->mmc = mmc;
+	host->dev = dev;
 	init_completion(&host->done);
 
 	host->base = devm_platform_ioremap_resource(pdev, 0);
@@ -407,11 +455,16 @@ static int skinkmax_sd_probe(struct platform_device *pdev)
 	irq = platform_get_irq(pdev, 0);
 	if (irq < 0)
 		return irq;
+	/* RAM is below 4G, and the engine takes 32-bit addresses */
+	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
+	if (ret)
+		return ret;
 
 	/* Nothing running, nothing selected, SPI mode 0, 8-bit frames */
 	writeq(OP_ABORT, host->base + ECMD);
 	while (status(host) & S_RUNNING)
 		cpu_relax();
+	writeq(1, host->base + ESGCLEAR);
 	writeq(0, host->base + EIE);
 	writel(0, host->base + IE);
 	writel(1, host->base + CSDEF);
@@ -432,7 +485,7 @@ static int skinkmax_sd_probe(struct platform_device *pdev)
 	mmc->max_blk_count = BLOCKS_AT_ONCE;
 	mmc->max_req_size = BLOCKS_AT_ONCE * 512;
 	mmc->max_seg_size = mmc->max_req_size;
-	mmc->max_segs = 128;
+	mmc->max_segs = DMA_SEGS;
 	ret = mmc_of_parse(mmc);	/* max-frequency, broken-cd, disable-wp */
 	if (ret)
 		return ret;

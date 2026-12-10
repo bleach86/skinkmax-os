@@ -29,7 +29,10 @@
 			status = "okay";
 			riscv,isa-base = "rv64i";
 			riscv,isa-extensions = "i", "m", "a", "f", "d", "c",
-					       "zicntr", "zicsr", "zifencei";
+					       "zicbom", "zicntr", "zicsr", "zifencei";
+			// Zicbom's block, the data cache's line: what the
+			// kernel cleans and invalidates around DMA
+			riscv,cbom-block-size = <64>;
 			mmu-type = "riscv,sv39";
 
 			cpu0_intc: interrupt-controller {
@@ -54,11 +57,15 @@
 		clock-frequency = <70000000>;
 	};
 
+	// The devices. Those that move data by DMA (the card and the sound,
+	// rtl/skinkmax_dma.sv) reach RAM behind the CPU's data cache, so the
+	// kernel keeps the cache out of their way (Zicbom, above).
 	soc {
 		#address-cells = <2>;
 		#size-cells = <2>;
 		compatible = "simple-bus";
 		ranges;
+		dma-noncoherent;
 
 		clint@2000000 {
 			compatible = "sifive,clint0", "riscv,clint0";

@@ -8,6 +8,10 @@
  * reset register for reboots (rtl/skinkmax_io.sv). The
  * device tree is built in; OpenSBI's own fixups go into it before the
  * kernel gets it (its memory reserved, the PLIC's M-mode context hidden).
+ * The hart's extensions are the device tree's, as OpenSBI's generic
+ * platform has them: so, with Zicbom there, OpenSBI lets the kernel use
+ * the cache-block instructions (menvcfg's CBIE and CBCFE), which its DMA
+ * code needs.
  */
 
 #include <sbi/riscv_io.h>
@@ -100,6 +104,13 @@ static int skinkmax_early_init(bool cold_boot)
 	return aclint_mswi_cold_init(&mswi);
 }
 
+static int skinkmax_extensions_init(bool cold_boot)
+{
+	if (!cold_boot)
+		return 0;
+	return fdt_parse_isa_extensions_all_harts(fdt_get_address());
+}
+
 static int skinkmax_final_init(bool cold_boot)
 {
 	if (cold_boot)
@@ -119,6 +130,7 @@ static int skinkmax_timer_init(void)
 
 const struct sbi_platform_operations platform_ops = {
 	.early_init	= skinkmax_early_init,
+	.extensions_init = skinkmax_extensions_init,
 	.final_init	= skinkmax_final_init,
 	.irqchip_init	= skinkmax_irqchip_init,
 	.timer_init	= skinkmax_timer_init,

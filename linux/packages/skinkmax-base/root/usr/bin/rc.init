@@ -17,6 +17,14 @@ mount /proc
 mkdir -p /dev/pts
 mount -a
 
+# The root filesystem grown to fill its partition, once, after
+# skinkmax-config's Expand Filesystem has grown the partition, as
+# raspi-config's resize2fs_once does: ext4 grows while it's mounted.
+if [ -e /etc/resize2fs_once ] && command -v resize2fs >/dev/null; then
+	echo "Growing the root filesystem to fill the card"
+	resize2fs "$(sed -n 's/.*root=\([^ ]*\).*/\1/p' /proc/cmdline)" && rm /etc/resize2fs_once
+fi
+
 # The time: the kernel set it from the hardware clock as UTC, but MiSTer
 # sends the clock local time, so it's set again as local time, in the
 # zone /etc/localtime names (with none, UTC: no change).
@@ -33,6 +41,14 @@ chgrp audio /dev/snd/* /dev/opl3
 chmod 660 /dev/snd/* /dev/opl3
 chgrp input /dev/input/*
 chmod 660 /dev/input/*
+
+# The keyboard's keymap, KEYMAP= in /etc/vconsole.conf (as systemd's
+# vconsole.conf(5) has it), which skinkmax-config sets, if kbd's loadkeys
+# is installed; with none, the kernel's own, US
+if [ -r /etc/vconsole.conf ] && command -v loadkeys >/dev/null; then
+	keymap=$(sed -n 's/^KEYMAP=//p' /etc/vconsole.conf)
+	[ -n "$keymap" ] && loadkeys -q -C /dev/tty0 "$keymap"
+fi
 
 # The system's name, from /etc/hostname: its first line that isn't a
 # comment (hostname(5)).
@@ -73,8 +89,12 @@ pppd call mister
 # host keys, those missing, made first, into /etc/ssh; what it says to
 # /var/log/sshd.log (-E), with no syslog daemon here. Started by its full
 # path, which it runs itself again by for each connection.
-ssh-keygen -A >/dev/null
-/usr/sbin/sshd -E /var/log/sshd.log
+# Not while /etc/ssh/sshd_not_to_be_run is there, as on Debian, which
+# skinkmax-config's SSH off makes.
+if [ ! -e /etc/ssh/sshd_not_to_be_run ]; then
+	ssh-keygen -A >/dev/null
+	/usr/sbin/sshd -E /var/log/sshd.log
+fi
 
 # A login prompt on the console, run again each time the session ends
 # (ubase's respawn). getty makes /dev/tty1 the controlling terminal of a

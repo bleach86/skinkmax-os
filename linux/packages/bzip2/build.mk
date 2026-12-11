@@ -1,0 +1,33 @@
+# bzip2, by the SHA-256 of the release whose signature checked good, Mark
+# Wielaard's key 12768A96795990107A0D2FDFFC57E3CCACD99A78
+BZIP2_VER := 1.0.8
+BZIP2_URL := https://sourceware.org/pub/bzip2/bzip2-$(BZIP2_VER).tar.gz
+BZIP2_SHA := ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269
+
+$(eval $(call tarball,bzip2,BZIP2,tar.gz))
+
+# bzip2's libbz2, which Python's bz2 uses, by its Makefile-libbz2_so;
+# into the sysroot, and build/bzip2-root for the card. It has no install
+# for the shared library, so its header and library go in by hand, with
+# the links its Makefile makes and libbz2.so for linking
+$(MR)/usr/lib/libbz2.so: $(B)/dl/bzip2-$(BZIP2_VER).tar.gz $(LIBC)
+	rm -rf $(B)/bzip2-$(BZIP2_VER) $(B)/bzip2-root
+	tar -C $(B) -xf $<
+	$(MAKE) -C $(B)/bzip2-$(BZIP2_VER) -f Makefile-libbz2_so -j$(JOBS) CC="$(UCCL)" >/dev/null
+	for d in $(B)/bzip2-root $(MR); do \
+		install -D -m644 $(B)/bzip2-$(BZIP2_VER)/bzlib.h $$d/usr/include/bzlib.h && \
+		install -D -m755 $(B)/bzip2-$(BZIP2_VER)/libbz2.so.$(BZIP2_VER) \
+			$$d/usr/lib/libbz2.so.$(BZIP2_VER) && \
+		ln -sf libbz2.so.$(BZIP2_VER) $$d/usr/lib/libbz2.so.1.0 && \
+		ln -sf libbz2.so.$(BZIP2_VER) $$d/usr/lib/libbz2.so || exit 1; done
+	touch $@
+
+$(P)/bzip2.stamp: $(MR)/usr/lib/libbz2.so
+	rm -rf $(P)/bzip2
+	mkdir -p $(P)/bzip2/usr/lib
+	cp -P $(B)/bzip2-root/usr/lib/libbz2.so.* $(P)/bzip2/usr/lib/
+	llvm-strip$(LLVM_SUFFIX) --strip-unneeded $(P)/bzip2/usr/lib/libbz2.so.$(BZIP2_VER)
+	touch $@
+$(eval $(call package,bzip2,$(BZIP2_VER),r0,bzip2's compression library,bzip2-1.0.6,https://sourceware.org/bzip2/))
+
+CLEAN += $(B)/bzip2-$(BZIP2_VER) $(B)/bzip2-root

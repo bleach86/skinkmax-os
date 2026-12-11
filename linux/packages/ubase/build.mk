@@ -26,7 +26,7 @@ $(P)/ubase.stamp: $(B)/ubase/.built $(P)/sbase.stamp
 	rm $(P)/ubase/usr/bin/clear $(P)/ubase/usr/share/man/man1/clear.1
 	chmod 4755 $(P)/ubase/usr/bin/su $(P)/ubase/usr/bin/passwd
 	touch $@
-$(eval $(call package,ubase,0_git20251230,r0,suckless's Linux tools,MIT,https://git.suckless.org/ubase))
+$(eval $(call package,ubase,0_git20251230,r1,suckless's Linux tools,MIT,https://git.suckless.org/ubase))
 
 CLEAN += $(B)/ubase/.patched $(B)/ubase/.built
 CLEAN_MAKE += $(B)/ubase

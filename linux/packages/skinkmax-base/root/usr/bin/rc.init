@@ -17,6 +17,11 @@ mount /proc
 mkdir -p /dev/pts
 mount -a
 
+# The time: the kernel set it from the hardware clock as UTC, but MiSTer
+# sends the clock local time, so it's set again as local time, in the
+# zone /etc/localtime names (with none, UTC: no change).
+hwclock -l -s /dev/rtc0
+
 # The kernel makes every device root's alone (0600, no udev). The
 # framebuffer goes to group video, the sound devices, ALSA's and the
 # OPL3's, to group audio, and the input devices (the mouse, the pads and

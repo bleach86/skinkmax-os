@@ -22,7 +22,7 @@ $(P)/skinkmax-base.stamp: $(ROOT_FILES) $(B)/bootlog $(B)/pppfresh packages/skin
 	cp $(B)/bootlog $(B)/pppfresh $(P)/skinkmax-base/usr/sbin/
 	chmod 700 $(P)/skinkmax-base/root
 	touch $@
-$(eval $(call package,skinkmax-base,1,r9,Skink Max's directories and settings,GPL-2.0-only,,shadow,\
+$(eval $(call package,skinkmax-base,1,r10,Skink Max's directories and settings,GPL-2.0-only,,shadow,\
 	--script post-upgrade:packages/skinkmax-base/post-upgrade))
 
 # pppd's connect program for the link to the MiSTer (packages/skinkmax-base/pppfresh.c)

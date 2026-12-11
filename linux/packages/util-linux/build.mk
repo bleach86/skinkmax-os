@@ -13,7 +13,11 @@ $(eval $(call tarball,util-linux,UTIL_LINUX,tar.xz))
 # run as root. The packages below take what the system has of it: its
 # libuuid (for Python's uuid and e2fsprogs), libblkid, libsmartcols,
 # libfdisk and libmount (cfdisk's); fdisk, sfdisk and cfdisk; partx, addpart, delpart and
-# resizepart; and cal, column, flock, kill, logger, renice, rev and setsid.
+# resizepart; and the rest of its programs, those no other package has
+# (ubase's, coreutils', e2fsprogs' fsck), as Debian's util-linux has them:
+# not the filesystems' tools Debian moved to util-linux-extra (minix,
+# cramfs, bfs), uuidd (a daemon of its own user), lastb (a link to last,
+# ubase's), or lastlog2 and lslogins, which need liblastlog2 and SQLite.
 # (Its --disable-all-programs turns off flock, renice, rev, setsid and
 # column, which have no switch to turn them on again.) The libraries go
 # into the sysroot by hand
@@ -55,23 +59,35 @@ $(eval $(call ul_lib,smartcols,util-linux's table and tree output library,LGPL-2
 $(eval $(call ul_lib,fdisk,util-linux's partition table library,LGPL-2.1-or-later,r1))
 $(eval $(call ul_lib,mount,util-linux's mount library (cfdisk's),LGPL-2.1-or-later,r0))
 
-# A programs' package: $(1) its name, $(2) its programs, $(3) what it is,
-# $(4) the folder in /usr they're in (bin or sbin), $(5) their manual
-# pages' section, $(6) its release, $(7) more for mkpkg
+# A programs' package: $(1) its name, $(2) its programs, each from /usr/bin
+# or /usr/sbin, where util-linux puts it, with its manual page, if it has
+# one (linux32 and the rest of setarch's links have none), $(3) what it
+# is, $(4) its release, $(5) more for mkpkg
 define ul_prog
 $(P)/$(1).stamp: $(MR)/usr/lib/libuuid.so
 	rm -rf $(P)/$(1)
-	mkdir -p $(P)/$(1)/usr/$(4) $(P)/$(1)/usr/share/man/man$(5)
-	cd $(UL_ROOT)/usr && for p in $(2); do cp $(4)/$$$$p $(P)/$(1)/usr/$(4)/ && \
-		cp share/man/man$(5)/$$$$p.$(5) $(P)/$(1)/usr/share/man/man$(5)/ || exit 1; done
-	llvm-strip$(LLVM_SUFFIX) $(addprefix $(P)/$(1)/usr/$(4)/,$(2))
+	cd $(UL_ROOT)/usr && for p in $(2); do \
+		d=$$$$(for d in bin sbin; do test -e $$$$d/$$$$p && echo $$$$d; done); \
+		test -n "$$$$d" || { echo "$$$$p: util-linux didn't build it" >&2; exit 1; }; \
+		mkdir -p $(P)/$(1)/usr/$$$$d && cp -P $$$$d/$$$$p $(P)/$(1)/usr/$$$$d/ || exit 1; \
+		for m in share/man/man*/$$$$p.[1-9]; do test -e $$$$m || continue; \
+			mkdir -p $(P)/$(1)/usr/$$$${m%/*} && cp $$$$m $(P)/$(1)/usr/$$$$m || exit 1; done; \
+	done
+	cd $(P)/$(1)/usr && llvm-strip$(LLVM_SUFFIX) $$$$(find bin sbin -type f 2>/dev/null)
 	touch $$@
-$$(eval $$(call package,$(1),$(UTIL_LINUX_VER),$(6),$(3),GPL-2.0-or-later,https://github.com/util-linux/util-linux,,$(7)))
+$$(eval $$(call package,$(1),$(UTIL_LINUX_VER),$(4),$(3),GPL-2.0-or-later,https://github.com/util-linux/util-linux,,$(5)))
 endef
-$(eval $(call ul_prog,fdisk,fdisk sfdisk cfdisk,util-linux's partition table editors,sbin,8,r1))
-$(eval $(call ul_prog,partx,partx addpart delpart resizepart,util-linux's tools telling the kernel of partitions,sbin,8,r0))
-# These take over sbase's (its cols as column)
-$(eval $(call ul_prog,util-linux,cal column flock kill logger renice rev setsid,util-linux's everyday tools,bin,1,r0,\
-	-I replaces:sbase))
+$(eval $(call ul_prog,fdisk,fdisk sfdisk cfdisk,util-linux's partition table editors,r1))
+$(eval $(call ul_prog,partx,partx addpart delpart resizepart,util-linux's tools telling the kernel of partitions,r0))
+# cal, column, flock, kill, logger, renice, rev and setsid take over
+# sbase's (its cols as column)
+UL_PROGS := agetty bits blkid blkpr blkzone blockdev cal chcpu chmem choom chrt colcrt colrm column \
+	copyfilerange coresched enosys exch fadvise fincore findfs findmnt flock fstrim getino getopt \
+	hardlink hexdump ionice ipcmk ipcrm ipcs irqtop isosize kill ldattach linux32 linux64 logger look \
+	losetup lsblk lsclocks lscpu lsfd lsipc lsirq lslocks lsmem lsns mcookie mkfs more namei nsenter \
+	pipesz prlimit readprofile rename renice rev rfkill rtcwake script scriptlive scriptreplay setarch \
+	setpgid setsid setterm sulogin taskset uclampset ul uname26 utmpdump uuidgen uuidparse waitpid \
+	wall wdctl whereis wipefs zramctl
+$(eval $(call ul_prog,util-linux,$(UL_PROGS),util-linux's tools,r1,-I replaces:sbase))
 
 CLEAN += $(B)/util-linux-$(UTIL_LINUX_VER) $(B)/util-linux-build $(UL_ROOT) $(B)/libuuid-build $(B)/libuuid-root

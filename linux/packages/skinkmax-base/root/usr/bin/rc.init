@@ -84,6 +84,12 @@ fi
 chmod 600 $seed
 dd if=/dev/urandom of=$seed count=1 bs=512 2>/dev/null
 
+# The system's log: syslogd, sysklogd's, which takes what programs send
+# to /dev/log and the kernel's messages (/dev/kmsg) into /var/log, as its
+# /etc/syslog.conf has it, once the system has its name, which it puts
+# in each line, and before the programs that log to it start.
+command -v syslogd >/dev/null && syslogd
+
 # Who's logged in, which login and getty keep (utmp(5)), and the locks
 # on serial ports (pppd's): /run is a new tmpfs each start, so they start
 # empty
@@ -101,13 +107,18 @@ pppd call mister
 # The SSH server, OpenSSH's sshd, as its stock sshd_config has it: each
 # user's keys in ~/.ssh/authorized_keys, root's login by key only. Its
 # host keys, those missing, made first, into /etc/ssh; what it says to
-# /var/log/sshd.log (-E), with no syslog daemon here. Started by its full
-# path, which it runs itself again by for each connection.
+# the system's log (auth.log), or with no syslogd, to /var/log/sshd.log
+# (-E). Started by its full path, which it runs itself again by for each
+# connection.
 # Not while /etc/ssh/sshd_not_to_be_run is there, as on Debian, which
 # skinkmax-config's SSH off makes.
 if [ ! -e /etc/ssh/sshd_not_to_be_run ]; then
 	ssh-keygen -A >/dev/null
-	/usr/sbin/sshd -E /var/log/sshd.log
+	if command -v syslogd >/dev/null; then
+		/usr/sbin/sshd
+	else
+		/usr/sbin/sshd -E /var/log/sshd.log
+	fi
 fi
 
 # A login prompt on the console, run again each time the session ends

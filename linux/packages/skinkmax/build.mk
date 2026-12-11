@@ -2,9 +2,9 @@
 # upgrade brings all of them up to date
 SYSTEM := skinkmax-base skinkmax-kernel musl sinit sbase ubase dash bash ncurses libedit zlib \
 	openssl apk-tools iputils iproute2 openssh shadow sudo vim nano less mandoc ppp \
-	alsa-lib alsa-tools alsa-utils htop fastfetch tzdata skinkmax-config
+	alsa-lib alsa-tools alsa-utils htop fastfetch tzdata skinkmax-config dosfstools
 $(P)/skinkmax.stamp:
 	rm -rf $(P)/skinkmax
 	mkdir -p $(P)/skinkmax
 	touch $@
-$(eval $(call package,skinkmax,1,r6,Skink Max's system,GPL-2.0-only,,$(SYSTEM)))
+$(eval $(call package,skinkmax,1,r7,Skink Max's system,GPL-2.0-only,,$(SYSTEM)))

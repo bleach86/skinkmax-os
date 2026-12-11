@@ -20,12 +20,18 @@ echo Shutting down
 # The seed for the next boot (rc.init).
 dd if=/dev/urandom of=/var/lib/random-seed count=1 bs=512 2>/dev/null
 
+# Every process but init, this one and pppd hung up on first, as a
+# terminal closing does: an interactive shell ignores TERM, and bash writes
+# its history (~/.bash_history) as a hang-up ends it, as the console's
+# login shell has no other way to.
+ppp=$(pidof pppd | tr ' ' ',')
+killall5 ${ppp:+-o "$ppp"} -s HUP
+
 # Every process but init, this one and pppd asked to end, then made to;
 # pppd last, as it carries the network's link to the MiSTer, which the
 # others' last packets need: an ssh session's end, without which its
 # client waits on. Then pppd, given 3 seconds to end the link (LCP's
 # Terminate), and anything left.
-ppp=$(pidof pppd | tr ' ' ',')
 killall5 ${ppp:+-o "$ppp"} -s TERM
 sleep 3
 killall5 ${ppp:+-o "$ppp"} -s KILL

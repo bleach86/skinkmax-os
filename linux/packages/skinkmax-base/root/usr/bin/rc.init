@@ -15,6 +15,20 @@ ctrlaltdel -s
 # pseudo-terminals, goes in it.
 mount /proc
 mkdir -p /dev/pts
+
+# The filesystems /etc/fstab gives a pass of 2 or more (its sixth field)
+# checked before they're mounted, as fsck does at boot: the card's FAT
+# partition by fsck.fat, which repairs what it can (-a) and clears the
+# dirty flag a mount that wasn't ended cleanly leaves, which Linux never
+# clears itself. The root (pass 1) is mounted already, and its ext4
+# journal keeps it whole.
+while read -r dev dir type opts dump pass; do
+	case $pass in [2-9]) ;; *) continue ;; esac
+	case $type in
+	vfat) command -v fsck.fat >/dev/null && fsck.fat -a "$dev" ;;
+	ext[234]) command -v e2fsck >/dev/null && e2fsck -p "$dev" ;;
+	esac
+done </etc/fstab
 mount -a
 
 # The root filesystem grown to fill its partition, once, after

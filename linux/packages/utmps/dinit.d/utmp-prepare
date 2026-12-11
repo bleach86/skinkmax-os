@@ -1,0 +1,4 @@
+# utmps' directories and the records' paths (/usr/libexec/utmps/utmp-prepare)
+type = scripted
+command = /usr/libexec/utmps/utmp-prepare
+depends-on: local.target

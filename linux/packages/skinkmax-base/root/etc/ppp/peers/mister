@@ -1,9 +1,9 @@
 # /etc/ppp/peers/mister: the link to the MiSTer's own pppd, which its OSD's
-# UART menu starts at PPP (pppd(8); rc.init runs "pppd call mister"). Its
-# side, /sbin/uartmode and /media/fat/linux/ppp_options on the MiSTer, gives
-# this end an address on the MiSTer's network, ending in .254, and answers
-# for it there (proxyarp). It takes no login (noauth) and sends no DNS
-# servers.
+# UART menu starts at PPP (pppd(8); dinit's pppd service runs "pppd call
+# mister nodetach"). Its side, /sbin/uartmode and
+# /media/fat/linux/ppp_options on the MiSTer, gives this end an address
+# on the MiSTer's network, ending in .254, and answers for it there
+# (proxyarp). It takes no login (noauth) and sends no DNS servers.
 
 # The serial port (rtl/skinkmax_uart.sv), at the one speed the core's UART
 # menu has: divisor 2 at both ends, 3.125 Mbaud

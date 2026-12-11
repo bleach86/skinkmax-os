@@ -11,14 +11,16 @@ $(eval $(call tarball,procps,PROCPS,tar.xz))
 # translations, or kill: util-linux's is the system's. Its configure can't
 # run its malloc(0) and realloc(p, 0) tests in a cross build, so takes
 # them to return NULL and wants rpl_malloc and rpl_realloc, which nothing
-# has; musl's return a pointer, which configure is told
-$(B)/procps-root/usr/bin/ps: $(B)/dl/procps-$(PROCPS_VER).tar.xz $(MR)/usr/lib/libncursesw.so
+# has; musl's return a pointer, which configure is told. w and uptime read
+# the login records through utmps, linked in as Alpine does
+$(B)/procps-root/usr/bin/ps: $(B)/dl/procps-$(PROCPS_VER).tar.xz $(MR)/usr/lib/libncursesw.so \
+		$(MR)/usr/lib/libutmps.a
 	rm -rf $(B)/procps-ng-$(PROCPS_VER) $(B)/procps-build $(B)/procps-root
 	tar -C $(B) -xf $<
 	mkdir -p $(B)/procps-build
 	cd $(B)/procps-build && PKG_CONFIG_LIBDIR=$(MR)/usr/lib/pkgconfig PKG_CONFIG_SYSROOT_DIR=$(MR) \
 		$(B)/procps-ng-$(PROCPS_VER)/configure --host=riscv64-linux-musl --prefix=/usr \
-		--disable-nls --disable-kill CC="$(UCCL)" CFLAGS=-O2 \
+		--disable-nls --disable-kill CC="$(UCCL)" CFLAGS="-O2 $(UTMPS_CFLAGS)" LIBS="$(UTMPS_LIBS)" \
 		ac_cv_func_malloc_0_nonnull=yes ac_cv_func_realloc_0_nonnull=yes \
 		AR=llvm-ar$(LLVM_SUFFIX) RANLIB=llvm-ranlib$(LLVM_SUFFIX) > $(B)/procps-configure.log
 	$(MAKE) -C $(B)/procps-build -j$(JOBS) >/dev/null
@@ -40,7 +42,7 @@ $(P)/procps.stamp: $(B)/procps-root/usr/bin/ps
 		while read -r f; do head -c 4 $$f | grep -q ELF && echo $$f; done)
 	llvm-strip$(LLVM_SUFFIX) --strip-unneeded $(P)/procps/usr/lib/libproc2.so.*.*
 	touch $@
-$(eval $(call package,procps,$(PROCPS_VER),r0,The /proc tools (ps and top and pgrep and w),\
+$(eval $(call package,procps,$(PROCPS_VER),r1,The /proc tools (ps and top and pgrep and w),\
 	GPL-2.0-or-later AND LGPL-2.1-or-later,https://gitlab.com/procps-ng/procps,,-I replaces:ubase))
 
 CLEAN += $(B)/procps-ng-$(PROCPS_VER) $(B)/procps-build $(B)/procps-root $(B)/procps-configure.log

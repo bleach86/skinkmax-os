@@ -1,0 +1,9 @@
+# The system's log: syslogd, which takes what programs send to /dev/log
+# and the kernel's messages (/dev/kmsg) into /var/log, as /etc/syslog.conf
+# has it, in the foreground (-F), where dinit watches it. Each line with
+# the local time it arrived (-T), not the one it was sent with: musl's
+# syslog() sends UTC (src/misc/syslog.c, gmtime_r), so pppd's and sshd's
+# lines would be hours out from the rest
+type = process
+command = /usr/sbin/syslogd -F -T
+depends-on: local.target

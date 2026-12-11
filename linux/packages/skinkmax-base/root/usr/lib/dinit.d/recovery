@@ -1,0 +1,6 @@
+# What dinit offers if the system can't start: root's shell, after its
+# password, as Chimera's has it
+type = process
+command = /usr/sbin/sulogin
+restart = false
+options: runs-on-console

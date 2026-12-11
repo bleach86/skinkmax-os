@@ -1,0 +1,7 @@
+#!/bin/sh
+# utmps' daemons run as their own user, utmp, in their own group, as
+# Alpine's (its utmps.pre-install): made, with the numbers a new card's
+# have, as system accounts (-r), if the system lacks them
+grep -q '^utmp:' /etc/group || groupadd -r -g 43 utmp
+grep -q '^utmp:' /etc/passwd || useradd -r -u 43 -g utmp -d /run/utmps -s /usr/sbin/nologin -M utmp
+exit 0

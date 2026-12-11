@@ -24,16 +24,15 @@ $(B)/kbd-root/usr/bin/loadkeys: $(B)/dl/kbd-$(KBD_VER).tar.xz $(MR)/usr/lib/libz
 	$(MAKE) -C $(B)/kbd-build -j$(JOBS) >/dev/null
 	$(MAKE) -C $(B)/kbd-build install DESTDIR=$(B)/kbd-root >/dev/null
 
-# kbd as it installs, but for chvt and its manual page, which ubase's are
-# in the system
+# kbd as it installs; its chvt takes over ubase's
 $(P)/kbd.stamp: $(B)/kbd-root/usr/bin/loadkeys
 	rm -rf $(P)/kbd
 	mkdir -p $(P)/kbd
 	cp -R $(B)/kbd-root/. $(P)/kbd/
-	rm $(P)/kbd/usr/bin/chvt $(P)/kbd/usr/share/man/man1/chvt.1
 	cd $(P)/kbd/usr/bin && llvm-strip$(LLVM_SUFFIX) $$(for f in *; do \
 		head -c 4 $$f | grep -q ELF && echo $$f; done)
 	touch $@
-$(eval $(call package,kbd,$(KBD_VER),r0,The console's keyboard and font tools,GPL-2.0-or-later,https://kbd-project.org))
+$(eval $(call package,kbd,$(KBD_VER),r1,The console's keyboard and font tools,GPL-2.0-or-later,https://kbd-project.org,,\
+	-I replaces:ubase))
 
 CLEAN += $(B)/kbd-$(KBD_VER) $(B)/kbd-build $(B)/kbd-root $(B)/kbd-configure.log

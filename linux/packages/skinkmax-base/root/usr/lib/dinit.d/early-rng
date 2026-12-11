@@ -1,0 +1,5 @@
+# The random seed: loaded as the system starts, saved as it stops
+type = scripted
+command = /usr/libexec/skinkmax/rng start
+stop-command = /usr/libexec/skinkmax/rng stop
+depends-on: early-fs

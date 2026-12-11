@@ -37,28 +37,27 @@
 #     files. The root filesystem is what apk installs from them: the
 #     userland, on musl's /usr/lib/libc.so with the dynamic linker's name
 #     for it, everything in /usr, with /bin, /sbin and /lib links to /usr's,
-#     as Debian's and Fedora's are. suckless's sinit is /sbin/init, which
-#     runs /bin/rc.init; dash is /bin/sh, and bash the shell people log in
-#     to, as on Debian; GNU's coreutils, sed, grep, findutils, tar, gzip,
-#     diffutils and the rest have the commands, with mawk for awk, as on
-#     Debian, with util-linux's, procps-ng's and psmisc's and suckless's
-#     ubase's for the system (mount, ps, killall, getty...), coreutils'
-#     and procps-ng's where ubase has one too (dd, df, ps), and their
-#     manual pages; getty and login (ubase's) on the console;
-#     sysklogd's syslogd keeps the system's log in /var/log, and cronie's
-#     crond runs crontabs. Our files are
-#     skinkmax-base's (packages/skinkmax-base/root): rc.init and
-#     rc.shutdown, reboot and poweroff (which signal sinit to run
-#     rc.shutdown), and /etc. /sbin/bootlog, which rc.init runs, puts the
-#     kernel's log and the DDR3 port's counters in the bring-up log. pppd
-#     makes the network's link to the MiSTer over the serial port, after
-#     /sbin/pppfresh has made sure the MiSTer's end is a fresh one; /run is
-#     a tmpfs, with /var/run and /var/lock in it. ncurses is the curses and
-#     terminfo library, with its database and programs (clear, reset,
-#     tput...); dash edits its command lines with libedit, on it. iputils
-#     (ping, tracepath, arping) and iproute2 (ip, ss); OpenSSH, whose sshd
-#     rc.init starts. shadow's useradd and the other tools for accounts and
-#     groups; sudo, for the wheel group. Vim (vi too) and nano; less;
+#     as Debian's and Fedora's are. dinit is /sbin/init, the service
+#     manager, with its services in /usr/lib/dinit.d, as Chimera's are;
+#     dash is /bin/sh, and bash the shell people log in to, as on Debian;
+#     GNU's coreutils, sed, grep, findutils, tar, gzip, diffutils and the
+#     rest have the commands, with mawk for awk, as on Debian, with
+#     util-linux's, procps-ng's and psmisc's for the system (mount, ps,
+#     killall...), and their manual pages; util-linux's agetty and
+#     shadow's login on the console; utmps keeps who's logged in, and the
+#     logins' history; sysklogd's syslogd keeps the system's log in
+#     /var/log, and cronie's crond runs crontabs. Our files are
+#     skinkmax-base's (packages/skinkmax-base/root): dinit's services for
+#     the system as it starts, the console's login and the network, and
+#     /etc. /sbin/bootlog puts the kernel's log and the DDR3 port's
+#     counters in the bring-up log. pppd makes the network's link to the
+#     MiSTer over the serial port, after /sbin/pppfresh has made sure the
+#     MiSTer's end is a fresh one; /run is a tmpfs, with /var/run and
+#     /var/lock in it. ncurses is the curses and terminfo library, with its
+#     database and programs (clear, reset, tput...); dash edits its command
+#     lines with libedit, on it. iputils (ping, tracepath, arping) and
+#     iproute2 (ip, ss); OpenSSH's sshd. shadow's useradd and the other
+#     tools for accounts and groups, and su; sudo, for the wheel group. Vim (vi too) and nano; less;
 #     mandoc's man, with zlib, which it links. ALSA's library and
 #     utilities, and sbiload. htop. tcc, the Tiny C Compiler, with
 #     musl-dev, musl's headers and start-up files. apk-tools' apk, the
@@ -127,7 +126,9 @@ publish: $(REPO)/Packages.adb
 # key, as the card's apk would install it, but for the packages' scripts,
 # which are Skink Max's programs (mandoc's trigger makes its database at
 # the card's first install); then the card's own files (CARD_FILES): its
-# settings for apk and its accounts, /etc/shadow root's alone.
+# settings for apk and its accounts, /etc/shadow root's alone; and sshd
+# enabled, as dinitctl enable sshd does, a link of the card's own, which
+# an upgrade leaves as the admin has it.
 # /boot's files (SKINKMAX.BIN and .PIC) go to build/boot, for the card's
 # FAT32 partition, which is /boot on the card. /dev is devtmpfs, mounted by
 # the kernel.
@@ -139,6 +140,7 @@ $(B)/root.stamp: $(REPO)/Packages.adb $(addprefix $(BASE_ROOT)/,$(CARD_FILES))
 		add skinkmax >/dev/null
 	cd $(BASE_ROOT) && cp --parents $(CARD_FILES) $(B)/root/
 	chmod 600 $(B)/root/etc/shadow
+	ln -s /usr/lib/dinit.d/sshd $(B)/root/etc/dinit.d/boot.d/sshd
 	mkdir -p $(B)/boot
 	mv $(B)/root/boot/SKINKMAX.BIN $(B)/root/boot/SKINKMAX.PIC $(B)/boot/
 	touch $@

@@ -1,6 +1,6 @@
-// /sbin/bootlog, which rc.init runs as the system starts: it reports the DDR3
-// port's counters (rtl/skinkmax_memstat.sv) from power-up to here, the
-// measurement of what the caches' misses cost, and copies the kernel's log
+// /sbin/bootlog, which dinit's bootlog service runs as the system starts: it
+// reports the DDR3 port's counters (rtl/skinkmax_memstat.sv) from power-up to
+// here, the measurement of what the caches' misses cost, and copies the kernel's log
 // into the bring-up log (0x1000_0000, rtl/skinkmax_io.sv) through /dev/mem,
 // as the log has OpenSBI's console up to the point Linux's framebuffer
 // console takes over, and this is the rest.
@@ -101,7 +101,7 @@ static void report_memstat(volatile uint64_t *ms)
 	unsigned long tenths = (unsigned long)(c[MS_CYCLES] ? c[MS_REFILL_WAIT] * 1000 / c[MS_CYCLES] : 0);
 	char line[256];
 	snprintf(line, sizeof line,
-	         "Memory, from power-up to rc.init (the loader too): %lu M cycles\n"
+	         "Memory, from power-up to bootlog (the loader too): %lu M cycles\n"
 	         "  refills: %lu instruction, %lu data (%lu and %lu cycles each); %lu write-backs\n"
 	         "  waiting on refills: %lu.%lu%% of the cycles\n",
 	         (unsigned long)(c[MS_CYCLES] / 1000000), (unsigned long)c[MS_FETCH_REFILLS],

@@ -10,7 +10,7 @@ $(eval $(call tarball,hostname,HOSTNAME,tar.xz))
 
 # hostname, and dnsdomainname, domainname, nisdomainname and ypdomainname
 # (links to it), as its Makefile builds them, into build/hostname-root.
-# rc.init and skinkmax-config set the system's name with it
+# dinit's early-hostname and skinkmax-config set the system's name with it
 $(B)/hostname-root/usr/bin/hostname: $(B)/dl/hostname-$(HOSTNAME_VER).tar.xz $(LIBC)
 	rm -rf $(B)/hostname $(B)/hostname-root
 	tar -C $(B) -xf $<

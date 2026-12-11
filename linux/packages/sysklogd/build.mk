@@ -22,18 +22,20 @@ $(B)/sysklogd-root/usr/sbin/syslogd: $(B)/dl/sysklogd-$(SYSKLOGD_VER).tar.gz $(L
 
 # syslogd, its manual pages and its stock /etc/syslog.conf, with
 # /etc/syslog.d, which that includes. Not libsyslog, which only its own
-# logger uses, or its documents. rc.init starts it
-$(P)/sysklogd.stamp: $(B)/sysklogd-root/usr/sbin/syslogd
+# logger uses, or its documents. With its dinit service,
+# packages/sysklogd/dinit.d, which the package enables
+$(P)/sysklogd.stamp: $(B)/sysklogd-root/usr/sbin/syslogd $(wildcard packages/sysklogd/dinit.d/* packages/sysklogd/dinit.d/*/*)
 	rm -rf $(P)/sysklogd
-	mkdir -p $(P)/sysklogd/usr/sbin $(P)/sysklogd/usr/share/man/man5 $(P)/sysklogd/usr/share/man/man8 \
+	mkdir -p $(P)/sysklogd/usr/sbin $(P)/sysklogd/usr/lib $(P)/sysklogd/usr/share/man/man5 $(P)/sysklogd/usr/share/man/man8 \
 		$(P)/sysklogd/etc/syslog.d
 	cp $(B)/sysklogd-root/usr/sbin/syslogd $(P)/sysklogd/usr/sbin/
 	llvm-strip$(LLVM_SUFFIX) $(P)/sysklogd/usr/sbin/syslogd
 	cp $(B)/sysklogd-root/usr/share/man/man5/syslog.conf.5 $(P)/sysklogd/usr/share/man/man5/
 	cp $(B)/sysklogd-root/usr/share/man/man8/syslogd.8 $(P)/sysklogd/usr/share/man/man8/
 	cp $(B)/sysklogd-$(SYSKLOGD_VER)/syslog.conf $(P)/sysklogd/etc/
+	cp -R packages/sysklogd/dinit.d $(P)/sysklogd/usr/lib/
 	touch $@
-$(eval $(call package,sysklogd,$(SYSKLOGD_VER),r0,The system logging daemon (syslogd),BSD-3-Clause,\
+$(eval $(call package,sysklogd,$(SYSKLOGD_VER),r1,The system logging daemon (syslogd),BSD-3-Clause,\
 	https://github.com/troglobit/sysklogd))
 
 CLEAN += $(B)/sysklogd-$(SYSKLOGD_VER) $(B)/sysklogd-build $(B)/sysklogd-root $(B)/sysklogd-configure.log

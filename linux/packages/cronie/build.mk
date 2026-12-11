@@ -33,8 +33,9 @@ $(B)/cronie-root/usr/sbin/crond: $(B)/dl/cronie-$(CRONIE_VER).tar.gz $(wildcard 
 # it, to write users' crontabs into /var/spool/cron (root's alone);
 # /etc/cron.d for packages' crontabs; and an empty /etc/cron.deny, as
 # Fedora's, which lets every user have a crontab (with neither cron.allow
-# nor cron.deny, only root may). rc.init starts crond
-$(P)/cronie.stamp: $(B)/cronie-root/usr/sbin/crond
+# nor cron.deny, only root may). With crond's dinit service,
+# packages/cronie/dinit.d, which the package enables
+$(P)/cronie.stamp: $(B)/cronie-root/usr/sbin/crond $(wildcard packages/cronie/dinit.d/* packages/cronie/dinit.d/*/*)
 	rm -rf $(P)/cronie
 	mkdir -p $(P)/cronie/etc/cron.d $(P)/cronie/var/spool/cron
 	cp -R $(B)/cronie-root/. $(P)/cronie/
@@ -42,8 +43,9 @@ $(P)/cronie.stamp: $(B)/cronie-root/usr/sbin/crond
 	: > $(P)/cronie/etc/cron.deny
 	chmod 4755 $(P)/cronie/usr/bin/crontab
 	chmod 700 $(P)/cronie/var/spool/cron
+	mkdir -p $(P)/cronie/usr/lib && cp -R packages/cronie/dinit.d $(P)/cronie/usr/lib/
 	touch $@
-$(eval $(call package,cronie,$(CRONIE_VER),r1,The cron daemon (crond and crontab),\
+$(eval $(call package,cronie,$(CRONIE_VER),r2,The cron daemon (crond and crontab),\
 	ISC AND BSD-3-Clause AND GPL-2.0-or-later,https://github.com/cronie-crond/cronie))
 
 CLEAN += $(B)/cronie-$(CRONIE_VER) $(B)/cronie-build $(B)/cronie-root $(B)/cronie-configure.log

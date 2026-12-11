@@ -1,0 +1,2 @@
+# The environment dinit gives the services it starts
+PATH=/usr/sbin:/usr/bin

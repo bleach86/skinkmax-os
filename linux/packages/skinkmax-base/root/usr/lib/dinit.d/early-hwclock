@@ -1,0 +1,6 @@
+# The time: the kernel set it from the hardware clock as UTC, but MiSTer
+# sends the clock local time, so it's set again as local time, in the
+# zone /etc/localtime names (with none, UTC: no change)
+type = scripted
+command = /usr/sbin/hwclock --hctosys --localtime -f /dev/rtc0
+depends-on: early-fs

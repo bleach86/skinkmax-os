@@ -1,0 +1,8 @@
+# The logins' history: utmps-wtmpd, as utmpd, into /var/log/wtmpd/wtmp, as
+# Alpine's wtmpd
+type = process
+command = /usr/bin/s6-ipcserver -1 /run/utmps/.wtmpd-socket /usr/bin/utmps-wtmpd wtmp
+ready-notification = pipefd:1
+run-as = utmp
+working-dir = /var/log/wtmpd
+depends-on: utmp-prepare

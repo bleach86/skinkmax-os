@@ -43,7 +43,6 @@ TITLE="Skink Max Software Configuration Tool (skinkmax-config)"
 ZONEINFO=/usr/share/zoneinfo
 KEYMAPS=/usr/share/keymaps
 VCONSOLE=/etc/vconsole.conf
-NOSSHD=/etc/ssh/sshd_not_to_be_run
 RESIZE_ONCE=/etc/resize2fs_once
 
 # The user the settings are for: who ran sudo, or else the first person's
@@ -123,8 +122,8 @@ do_expand_rootfs() {
   fi
   ASK_TO_REBOOT=1
 
-  # rc.init grows the filesystem at the next boot, while it's mounted, and
-  # removes this (raspi-config's resize2fs_once)
+  # dinit's early-fs grows the filesystem at the next boot, while it's
+  # mounted, and removes this (raspi-config's resize2fs_once)
   : > "$RESIZE_ONCE"
   if [ "$INTERACTIVE" = True ]; then
     dialog --msgbox "Root partition has been resized.\nThe filesystem will be enlarged upon the next reboot" 20 60
@@ -213,16 +212,14 @@ No other symbols, punctuation characters, or blank spaces are permitted.\
 
 # ---- Interface Options ----
 
+# sshd is enabled by its link among the boot service's, which dinitctl
+# enable makes, as raspi-config asks systemctl is-enabled
 get_ssh() {
-  if [ -e "$NOSSHD" ]; then
-    echo 1
-  else
+  if [ -e /etc/dinit.d/boot.d/sshd ]; then
     echo 0
+  else
+    echo 1
   fi
-}
-
-sshd_running() {
-  [ -f /run/sshd.pid ] && kill -0 "$(cat /run/sshd.pid)" 2> /dev/null
 }
 
 do_ssh() {
@@ -238,18 +235,17 @@ do_ssh() {
   else
     RET=$1
   fi
+  # Enabled and started, or disabled and stopped, as raspi-config's
+  # systemctl enable and start, or disable and stop: the server stops
+  # taking connections; those open stay open
   if [ "$RET" -eq 0 ]; then
-    rm -f "$NOSSHD"
-    if ! sshd_running; then
-      ssh-keygen -A > /dev/null &&
-      /usr/sbin/sshd -E /var/log/sshd.log || return 1
+    if [ "$(get_ssh)" -ne 0 ]; then
+      dinitctl --quiet enable sshd || return 1
     fi
     STATUS=enabled
   elif [ "$RET" -eq 1 ]; then
-    : > "$NOSSHD"
-    # The server stops taking connections; those open stay open
-    if sshd_running; then
-      kill "$(cat /run/sshd.pid)"
+    if [ "$(get_ssh)" -eq 0 ]; then
+      dinitctl --quiet disable sshd || return 1
     fi
     STATUS=disabled
   else
@@ -311,7 +307,8 @@ do_configure_keyboard() {
   if ! find "$KEYMAPS" -name "$KEYMAP.map*" | grep -q .; then
     return 1
   fi
-  # The keymap is the kernel's, for every console; rc.init loads it at boot
+  # The keymap is the kernel's, for every console; dinit's early-keyboard
+  # loads it at boot
   loadkeys -q -C /dev/tty0 "$KEYMAP" &&
   echo "KEYMAP=$KEYMAP" > "$VCONSOLE"
 }

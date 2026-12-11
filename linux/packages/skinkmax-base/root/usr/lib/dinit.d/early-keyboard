@@ -1,0 +1,3 @@
+type = scripted
+command = /usr/libexec/skinkmax/keyboard
+depends-on: early-fs

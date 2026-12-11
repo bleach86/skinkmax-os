@@ -8,8 +8,8 @@ DOSFSTOOLS_SHA := 64926eebf90092dca21b14259a5301b7b98e7b1943e8a201c7d726084809b5
 $(eval $(call tarball,dosfstools,DOSFSTOOLS,tar.gz))
 
 # dosfstools, the FAT tools (fsck.fat, mkfs.fat, fatlabel), as upstream
-# builds them, into build/dosfstools-root. rc.init checks the card's FAT
-# partition with fsck.fat before it's mounted
+# builds them, into build/dosfstools-root. dinit's early-fs checks the
+# card's FAT partition with fsck.fat before it's mounted
 $(B)/dosfstools-root/usr/sbin/fsck.fat: $(B)/dl/dosfstools-$(DOSFSTOOLS_VER).tar.gz $(LIBC)
 	rm -rf $(B)/dosfstools-$(DOSFSTOOLS_VER) $(B)/dosfstools-build $(B)/dosfstools-root
 	tar -C $(B) -xf $<

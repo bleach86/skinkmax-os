@@ -1,0 +1,14 @@
+#!/bin/sh
+# openssh's, after an upgrade from a version from before its dinit
+# services, when sinit's rc.init started sshd: sshd enabled, as rc.init
+# had it on, as dinitctl enable sshd does, unless skinkmax-config's SSH had
+# turned it off, by /etc/ssh/sshd_not_to_be_run, which goes
+if [ "$(apk version -t "$2" 10.6_p2-r1)" = "<" ]; then
+	if [ -e /etc/ssh/sshd_not_to_be_run ]; then
+		rm /etc/ssh/sshd_not_to_be_run
+	else
+		mkdir -p /etc/dinit.d/boot.d
+		ln -sfn /usr/lib/dinit.d/sshd /etc/dinit.d/boot.d/sshd
+	fi
+fi
+exit 0

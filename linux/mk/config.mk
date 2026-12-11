@@ -25,3 +25,8 @@ ULDFLAGS := -rtlib=compiler-rt -unwindlib=none -fuse-ld=lld$(LLVM_SUFFIX)
 UMAKE := CC="$(UCC)" AR=llvm-ar$(LLVM_SUFFIX) RANLIB=llvm-ranlib$(LLVM_SUFFIX)
 # For builds whose linking drops LDFLAGS, or flags it doesn't know (libtool)
 UCCL := $(UCC) $(ULDFLAGS) -Qunused-arguments
+# For programs in C++: LLVM's libc++ (packages/llvm-runtimes), and its
+# unwinder, as libc++abi needs it
+UCXX := clang++$(LLVM_SUFFIX) $(TARGET) --sysroot=$(MR) -resource-dir=$(RES) -include stdc-predef.h \
+	-stdlib=libc++
+UCXXL := $(UCXX) -rtlib=compiler-rt -unwindlib=libunwind -fuse-ld=lld$(LLVM_SUFFIX) -Qunused-arguments

@@ -1,0 +1,12 @@
+# A login prompt on the console, run again each time the session ends. A
+# hang-up ends it, as a terminal closing does: an interactive shell
+# ignores TERM, and bash writes its history as a hang-up ends it
+#
+# /etc/issue above the prompt, as Debian has one: with none, agetty takes
+# its text to have changed whenever the network's addresses do, and draws
+# its prompt again under the last (--noclear)
+type = process
+command = /usr/sbin/agetty --noclear tty1 linux
+restart = true
+term-signal = HUP
+depends-on: login.target

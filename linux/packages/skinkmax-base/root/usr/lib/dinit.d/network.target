@@ -1,0 +1,7 @@
+# The network: pppd's link to the MiSTer. A service that needs it
+# depends on this, and is stopped before pppd is: dinit stops a service
+# only after its hard dependents (depends-on), so the SSH sessions' last
+# packets go out before the link does
+type = internal
+depends-on: local.target
+depends-on: pppd

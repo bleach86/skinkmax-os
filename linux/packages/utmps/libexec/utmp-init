@@ -1,0 +1,7 @@
+#!/bin/sh
+# This boot's records, as Alpine's utmp-init (aports main/utmps): an empty
+# utmp, and the boot's time and run level, as sysvinit writes them
+# ("20018 = 256 * 'N' + '2'. Don't ask.")
+install -o utmp -g utmp -m 0644 /dev/null /run/utmps/utmp
+utmps-write -t 2000 -uw -l reboot -p 0 -h "$(uname -r)" -- '~~' BOOT_TIME '~'
+utmps-write -t 2000 -uw -l runlevel -p 20018 -h "$(uname -r)" -- '~~' RUN_LVL '~'

@@ -1,6 +1,6 @@
 # Programs for this machine, for the build: apk, which makes the packages
-# and the repository's index, Lua for apk's build, and Meson's description
-# of the board's compiler.
+# and the repository's index, Lua for apk's build, lzip for GNU ed's
+# release, and Meson's description of the board's compiler.
 
 # apk-tools, Alpine's package manager, its SHA-512 the one in Alpine's
 # APKBUILD for it; also the card's apk (packages/apk-tools)
@@ -14,8 +14,15 @@ LUA_VER     := 5.5.1
 LUA_URL     := https://www.lua.org/ftp/lua-$(LUA_VER).tar.gz
 LUA_SHA     := 1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce
 
+# lzip, by the SHA-256 of the release whose signature checked good, Antonio
+# Diaz Diaz's key 25B62C9821501AA0 (GNU's keyring)
+LZIP_VER    := 1.26
+LZIP_URL    := https://download.savannah.gnu.org/releases/lzip/lzip-$(LZIP_VER).tar.gz
+LZIP_SHA    := 641cf30961525cbe3b340cc883436c8854e9f5032f459f444de4782b621e6572
+
 $(eval $(call tarball,apk-tools,APK,tar.gz))
 $(eval $(call tarball,lua,LUA,tar.gz))
+$(eval $(call tarball,lzip,LZIP,tar.gz))
 
 # Meson's description of the board's compiler, for iputils and apk-tools;
 # pkg-config kept to the sysroot. Replaced only when it changes, so that
@@ -53,6 +60,15 @@ $(HOST_LUA): $(B)/dl/lua-$(LUA_VER).tar.gz
 	tar -C $(B)/lua-host --strip-components=1 -xf $<
 	$(MAKE) -C $(B)/lua-host posix >/dev/null
 
+# lzip for this machine, for GNU ed, whose releases are .tar.lz alone
+HOST_LZIP := $(B)/lzip-host/lzip
+$(HOST_LZIP): $(B)/dl/lzip-$(LZIP_VER).tar.gz
+	rm -rf $(B)/lzip-host
+	mkdir -p $(B)/lzip-host
+	tar -C $(B)/lzip-host --strip-components=1 -xf $<
+	cd $(B)/lzip-host && ./configure >/dev/null
+	$(MAKE) -C $(B)/lzip-host >/dev/null
+
 $(APK_SRC)/meson.build: $(B)/dl/apk-tools-$(APK_VER).tar.gz
 	rm -rf $(APK_SRC)
 	tar -C $(B) -xf $<
@@ -63,4 +79,4 @@ $(APK_HOST): $(APK_SRC)/meson.build $(HOST_LUA)
 	meson setup $(B)/apk-host $(APK_SRC) $(APK_OPTS) >/dev/null
 	ninja -C $(B)/apk-host src/apk >/dev/null
 
-CLEAN += $(B)/meson-cross.ini $(APK_SRC) $(B)/apk-host $(B)/lua-host
+CLEAN += $(B)/meson-cross.ini $(APK_SRC) $(B)/apk-host $(B)/lua-host $(B)/lzip-host

@@ -39,8 +39,11 @@
 #     for it, everything in /usr, with /bin, /sbin and /lib links to /usr's,
 #     as Debian's and Fedora's are. suckless's sinit is /sbin/init, which
 #     runs /bin/rc.init; dash is /bin/sh, and bash the shell people log in
-#     to, as on Debian; suckless's ubase and sbase have the commands,
-#     sbase's where both have one (dd, mknod), and their manual pages.
+#     to, as on Debian; GNU's coreutils, sed, grep, findutils, tar,
+#     diffutils and the rest have the commands, as on Debian, with
+#     util-linux's and suckless's ubase's for the system (mount, ps,
+#     getty...), coreutils' where ubase has one too (dd, df), and their
+#     manual pages.
 #     getty and login (ubase's) on the console. Our files are
 #     skinkmax-base's (packages/skinkmax-base/root): rc.init and
 #     rc.shutdown, reboot and poweroff (which signal sinit to run
@@ -92,7 +95,16 @@ include $(sort $(wildcard packages/*/build.mk))
 
 # ---- The repository ----
 
-$(REPO)/Packages.adb: $(PACKAGES) $(APK_HOST)
+# The index's list of packages, replaced only when it changes, so that a
+# package taken out of packages/ rebuilds the index as well
+$(B)/repo.list: FORCE
+	@mkdir -p $(B)
+	printf '%s\n' $(notdir $(PACKAGES)) > $@.new
+	if cmp -s $@.new $@; then rm $@.new; else mv $@.new $@; fi
+
+FORCE:
+
+$(REPO)/Packages.adb: $(PACKAGES) $(APK_HOST) $(B)/repo.list
 	$(APK_HOST) mkndx --allow-untrusted --output $@ --sign-key $(APK_KEY) $(PACKAGES)
 
 repo: $(REPO)/Packages.adb
@@ -135,7 +147,7 @@ $(B)/card.img: $(B)/root.stamp ../tools/mkcard.sh
 	../tools/mkcard.sh $@ 256 $(B)/boot 1024 $(B)/root
 
 clean:
-	rm -rf $(CLEAN) $(B)/pkg $(B)/repo $(B)/root $(B)/root.stamp $(B)/card.img
+	rm -rf $(CLEAN) $(B)/pkg $(B)/repo $(B)/repo.list $(B)/root $(B)/root.stamp $(B)/card.img
 	-for d in $(CLEAN_MAKE); do $(MAKE) -C $$d clean >/dev/null; done
 
-.PHONY: all card clean musl repo apk-key publish
+.PHONY: all card clean musl repo apk-key publish FORCE

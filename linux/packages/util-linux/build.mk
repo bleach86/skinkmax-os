@@ -7,16 +7,18 @@ UTIL_LINUX_SHA := fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330
 
 $(eval $(call tarball,util-linux,UTIL_LINUX,tar.xz))
 
-# Part of util-linux, as upstream builds it otherwise: its libuuid (for
-# Python's uuid and e2fsprogs), libblkid, libsmartcols and libfdisk; fdisk,
-# sfdisk and cfdisk; and partx, addpart, delpart and resizepart, which tell
-# the running kernel of a partition's new size (skinkmax-config grows the
-# root's this way). Into build/util-linux-root, everything in /usr with
-# the rest, not the /lib and /sbin util-linux picks for prefix /usr.
-# The libraries go into the sysroot by hand, as the install makes empty
-# folders for the programs it didn't build
+# util-linux as upstream builds it by default, into build/util-linux-root,
+# everything in /usr, not the /lib and /sbin util-linux picks for prefix
+# /usr; its install not making anything root's or set-user-ID, as it's not
+# run as root. The packages below take what the system has of it: its
+# libuuid (for Python's uuid and e2fsprogs), libblkid, libsmartcols,
+# libfdisk and libmount (cfdisk's); fdisk, sfdisk and cfdisk; partx, addpart, delpart and
+# resizepart; and cal, column, flock, kill, logger, renice, rev and setsid.
+# (Its --disable-all-programs turns off flock, renice, rev, setsid and
+# column, which have no switch to turn them on again.) The libraries go
+# into the sysroot by hand
 UL_ROOT := $(B)/util-linux-root
-UL_LIBS := uuid blkid smartcols fdisk
+UL_LIBS := uuid blkid smartcols fdisk mount
 $(MR)/usr/lib/libuuid.so: $(B)/dl/util-linux-$(UTIL_LINUX_VER).tar.xz $(MR)/usr/lib/libncursesw.so \
 		$(MR)/usr/lib/libreadline.so
 	rm -rf $(B)/util-linux-$(UTIL_LINUX_VER) $(B)/util-linux-build $(UL_ROOT)
@@ -24,8 +26,9 @@ $(MR)/usr/lib/libuuid.so: $(B)/dl/util-linux-$(UTIL_LINUX_VER).tar.xz $(MR)/usr/
 	mkdir -p $(B)/util-linux-build
 	cd $(B)/util-linux-build && PKG_CONFIG_LIBDIR=$(MR)/usr/lib/pkgconfig PKG_CONFIG_SYSROOT_DIR=$(MR) \
 		$(B)/util-linux-$(UTIL_LINUX_VER)/configure --host=riscv64-linux-musl \
-		--prefix=/usr --libdir=/usr/lib --bindir=/usr/bin --sbindir=/usr/sbin --disable-all-programs --enable-libuuid --enable-libblkid \
-		--enable-libsmartcols --enable-libfdisk --enable-fdisks --enable-partx \
+		--prefix=/usr --libdir=/usr/lib --bindir=/usr/bin --sbindir=/usr/sbin --disable-nls \
+		--disable-makeinstall-chown --disable-makeinstall-setuid --without-python \
+		--without-systemd --without-udev \
 		CC="$(UCCL)" CFLAGS=-O2 AR=llvm-ar$(LLVM_SUFFIX) RANLIB=llvm-ranlib$(LLVM_SUFFIX) >/dev/null
 	$(MAKE) -C $(B)/util-linux-build -j$(JOBS) >/dev/null
 	$(MAKE) -C $(B)/util-linux-build install DESTDIR=$(UL_ROOT) >/dev/null
@@ -36,7 +39,7 @@ $(MR)/usr/lib/libuuid.so: $(B)/dl/util-linux-$(UTIL_LINUX_VER).tar.xz $(MR)/usr/
 	touch $@
 
 # A library's package: $(1) its name after lib, $(2) what it is, $(3) its
-# licence
+# licence, $(4) its release
 define ul_lib
 $(P)/lib$(1).stamp: $(MR)/usr/lib/libuuid.so
 	rm -rf $(P)/lib$(1)
@@ -44,26 +47,31 @@ $(P)/lib$(1).stamp: $(MR)/usr/lib/libuuid.so
 	cp -P $(UL_ROOT)/usr/lib/lib$(1).so.* $(P)/lib$(1)/usr/lib/
 	llvm-strip$(LLVM_SUFFIX) --strip-unneeded $(P)/lib$(1)/usr/lib/lib$(1).so.*.*
 	touch $$@
-$$(eval $$(call package,lib$(1),$(UTIL_LINUX_VER),r1,$(2),$(3),https://github.com/util-linux/util-linux))
+$$(eval $$(call package,lib$(1),$(UTIL_LINUX_VER),$(4),$(2),$(3),https://github.com/util-linux/util-linux))
 endef
-$(eval $(call ul_lib,uuid,util-linux's UUID library,BSD-3-Clause))
-$(eval $(call ul_lib,blkid,util-linux's block device identification library,LGPL-2.1-or-later))
-$(eval $(call ul_lib,smartcols,util-linux's table and tree output library,LGPL-2.1-or-later))
-$(eval $(call ul_lib,fdisk,util-linux's partition table library,LGPL-2.1-or-later))
+$(eval $(call ul_lib,uuid,util-linux's UUID library,BSD-3-Clause,r2))
+$(eval $(call ul_lib,blkid,util-linux's block device identification library,LGPL-2.1-or-later,r1))
+$(eval $(call ul_lib,smartcols,util-linux's table and tree output library,LGPL-2.1-or-later,r1))
+$(eval $(call ul_lib,fdisk,util-linux's partition table library,LGPL-2.1-or-later,r1))
+$(eval $(call ul_lib,mount,util-linux's mount library (cfdisk's),LGPL-2.1-or-later,r0))
 
-# A programs' package: $(1) its name, $(2) its programs, from sbin, $(3)
-# what it is
+# A programs' package: $(1) its name, $(2) its programs, $(3) what it is,
+# $(4) the folder in /usr they're in (bin or sbin), $(5) their manual
+# pages' section, $(6) its release, $(7) more for mkpkg
 define ul_prog
 $(P)/$(1).stamp: $(MR)/usr/lib/libuuid.so
 	rm -rf $(P)/$(1)
-	mkdir -p $(P)/$(1)/usr/sbin $(P)/$(1)/usr/share/man/man8
-	cd $(UL_ROOT)/usr && for p in $(2); do cp sbin/$$$$p $(P)/$(1)/usr/sbin/ && \
-		cp share/man/man8/$$$$p.8 $(P)/$(1)/usr/share/man/man8/ || exit 1; done
-	llvm-strip$(LLVM_SUFFIX) $(addprefix $(P)/$(1)/usr/sbin/,$(2))
+	mkdir -p $(P)/$(1)/usr/$(4) $(P)/$(1)/usr/share/man/man$(5)
+	cd $(UL_ROOT)/usr && for p in $(2); do cp $(4)/$$$$p $(P)/$(1)/usr/$(4)/ && \
+		cp share/man/man$(5)/$$$$p.$(5) $(P)/$(1)/usr/share/man/man$(5)/ || exit 1; done
+	llvm-strip$(LLVM_SUFFIX) $(addprefix $(P)/$(1)/usr/$(4)/,$(2))
 	touch $$@
-$$(eval $$(call package,$(1),$(UTIL_LINUX_VER),r0,$(3),GPL-2.0-or-later,https://github.com/util-linux/util-linux))
+$$(eval $$(call package,$(1),$(UTIL_LINUX_VER),$(6),$(3),GPL-2.0-or-later,https://github.com/util-linux/util-linux,,$(7)))
 endef
-$(eval $(call ul_prog,fdisk,fdisk sfdisk cfdisk,util-linux's partition table editors))
-$(eval $(call ul_prog,partx,partx addpart delpart resizepart,util-linux's tools telling the kernel of partitions))
+$(eval $(call ul_prog,fdisk,fdisk sfdisk cfdisk,util-linux's partition table editors,sbin,8,r1))
+$(eval $(call ul_prog,partx,partx addpart delpart resizepart,util-linux's tools telling the kernel of partitions,sbin,8,r0))
+# These take over sbase's (its cols as column)
+$(eval $(call ul_prog,util-linux,cal column flock kill logger renice rev setsid,util-linux's everyday tools,bin,1,r0,\
+	-I replaces:sbase))
 
 CLEAN += $(B)/util-linux-$(UTIL_LINUX_VER) $(B)/util-linux-build $(UL_ROOT) $(B)/libuuid-build $(B)/libuuid-root

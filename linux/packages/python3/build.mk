@@ -47,7 +47,7 @@ $(P)/python3.stamp: $(B)/python3-root/usr/bin/python3
 	find $(P)/python3/usr/lib -name '*.so' -exec llvm-strip$(LLVM_SUFFIX) --strip-unneeded {} +
 	find $(P)/python3/usr/lib -name '*.a' -exec llvm-strip$(LLVM_SUFFIX) --strip-debug {} +
 	touch $@
-$(eval $(call package,python3,$(PYTHON_VER),r0,The Python language,PSF-2.0,https://www.python.org))
+$(eval $(call package,python3,$(PYTHON_VER),r1,The Python language,PSF-2.0,https://www.python.org))
 
 CLEAN += $(B)/python-host $(B)/Python-$(PYTHON_VER) $(B)/python3-build $(B)/python3-root \
 	$(B)/python3-configure.log $(B)/python3-make.log $(B)/python3-install.log

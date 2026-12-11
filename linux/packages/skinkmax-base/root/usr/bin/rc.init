@@ -87,8 +87,11 @@ dd if=/dev/urandom of=$seed count=1 bs=512 2>/dev/null
 # The system's log: syslogd, sysklogd's, which takes what programs send
 # to /dev/log and the kernel's messages (/dev/kmsg) into /var/log, as its
 # /etc/syslog.conf has it, once the system has its name, which it puts
-# in each line, and before the programs that log to it start.
-command -v syslogd >/dev/null && syslogd
+# in each line, and before the programs that log to it start. Each line
+# with the local time it arrived (-T), not the one it was sent with:
+# musl's syslog() sends UTC (src/misc/syslog.c, gmtime_r), so pppd's and
+# sshd's lines would be hours out from the rest.
+command -v syslogd >/dev/null && syslogd -T
 
 # Who's logged in, which login and getty keep (utmp(5)), and the locks
 # on serial ports (pppd's): /run is a new tmpfs each start, so they start

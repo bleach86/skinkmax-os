@@ -22,12 +22,41 @@ $(MR)/usr/lib/libbz2.so: $(B)/dl/bzip2-$(BZIP2_VER).tar.gz $(LIBC)
 		ln -sf libbz2.so.$(BZIP2_VER) $$d/usr/lib/libbz2.so || exit 1; done
 	touch $@
 
-$(P)/bzip2.stamp: $(MR)/usr/lib/libbz2.so
-	rm -rf $(P)/bzip2
-	mkdir -p $(P)/bzip2/usr/lib
-	cp -P $(B)/bzip2-root/usr/lib/libbz2.so.* $(P)/bzip2/usr/lib/
-	llvm-strip$(LLVM_SUFFIX) --strip-unneeded $(P)/bzip2/usr/lib/libbz2.so.$(BZIP2_VER)
+# The library, as Debian's libbz2 has it. It was the bzip2 package's,
+# before the commands were
+$(P)/libbz2.stamp: $(MR)/usr/lib/libbz2.so
+	rm -rf $(P)/libbz2
+	mkdir -p $(P)/libbz2/usr/lib
+	cp -P $(B)/bzip2-root/usr/lib/libbz2.so.* $(P)/libbz2/usr/lib/
+	llvm-strip$(LLVM_SUFFIX) --strip-unneeded $(P)/libbz2/usr/lib/libbz2.so.$(BZIP2_VER)
 	touch $@
-$(eval $(call package,bzip2,$(BZIP2_VER),r0,bzip2's compression library,bzip2-1.0.6,https://sourceware.org/bzip2/))
+$(eval $(call package,libbz2,$(BZIP2_VER),r0,bzip2's compression library,bzip2-1.0.6,https://sourceware.org/bzip2/,,\
+	-I replaces:bzip2))
 
-CLEAN += $(B)/bzip2-$(BZIP2_VER) $(B)/bzip2-root
+# bzip2's commands, by its Makefile's install, in a tree of their own (the
+# library's objects are built for a shared library): bzip2, bunzip2 and
+# bzcat, bzip2recover, bzgrep, bzmore and bzdiff and their other names.
+# Its install makes the links absolute, to build/; they're made again
+# relative. Not its test, which runs bzip2, and can't here
+$(B)/bzip2-cmd-root/usr/bin/bzip2: $(B)/dl/bzip2-$(BZIP2_VER).tar.gz $(LIBC)
+	rm -rf $(B)/bzip2-cmd $(B)/bzip2-cmd-root
+	mkdir -p $(B)/bzip2-cmd
+	tar -C $(B)/bzip2-cmd --strip-components=1 -xf $<
+	$(MAKE) -C $(B)/bzip2-cmd -j$(JOBS) CC="$(UCCL)" AR=llvm-ar$(LLVM_SUFFIX) \
+		RANLIB=llvm-ranlib$(LLVM_SUFFIX) bzip2 bzip2recover >/dev/null
+	$(MAKE) -C $(B)/bzip2-cmd install PREFIX=$(B)/bzip2-cmd-root/usr >/dev/null
+	cd $(B)/bzip2-cmd-root/usr/bin && ln -sf bzgrep bzegrep && ln -sf bzgrep bzfgrep && \
+		ln -sf bzmore bzless && ln -sf bzdiff bzcmp
+
+# The commands, as Debian's bzip2 has them, with their manual pages in
+# /usr/share/man; not the static library and header its install adds
+$(P)/bzip2.stamp: $(B)/bzip2-cmd-root/usr/bin/bzip2
+	rm -rf $(P)/bzip2
+	mkdir -p $(P)/bzip2/usr/share
+	cp -R $(B)/bzip2-cmd-root/usr/bin $(P)/bzip2/usr/
+	cp -R $(B)/bzip2-cmd-root/usr/man $(P)/bzip2/usr/share/
+	llvm-strip$(LLVM_SUFFIX) $(addprefix $(P)/bzip2/usr/bin/,bzip2 bunzip2 bzcat bzip2recover)
+	touch $@
+$(eval $(call package,bzip2,$(BZIP2_VER),r1,bzip2's compressor (bzip2),bzip2-1.0.6,https://sourceware.org/bzip2/))
+
+CLEAN += $(B)/bzip2-$(BZIP2_VER) $(B)/bzip2-root $(B)/bzip2-cmd $(B)/bzip2-cmd-root

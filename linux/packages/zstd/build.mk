@@ -17,12 +17,34 @@ $(MR)/usr/lib/libzstd.so: $(B)/dl/zstd-$(ZSTD_VER).tar.gz $(LIBC)
 	$(MAKE) -C $(B)/zstd-$(ZSTD_VER)/lib $(ZSTD_MAKE) install DESTDIR=$(MR) >/dev/null
 	touch $@
 
-$(P)/zstd.stamp: $(MR)/usr/lib/libzstd.so
-	rm -rf $(P)/zstd
-	mkdir -p $(P)/zstd/usr/lib
-	cp -P $(B)/zstd-root/usr/lib/libzstd.so.* $(P)/zstd/usr/lib/
-	llvm-strip$(LLVM_SUFFIX) --strip-unneeded $(P)/zstd/usr/lib/libzstd.so.$(ZSTD_VER)
+# The library, as Debian's libzstd has it. It was the zstd package's,
+# before the commands were
+$(P)/libzstd.stamp: $(MR)/usr/lib/libzstd.so
+	rm -rf $(P)/libzstd
+	mkdir -p $(P)/libzstd/usr/lib
+	cp -P $(B)/zstd-root/usr/lib/libzstd.so.* $(P)/libzstd/usr/lib/
+	llvm-strip$(LLVM_SUFFIX) --strip-unneeded $(P)/libzstd/usr/lib/libzstd.so.$(ZSTD_VER)
 	touch $@
-$(eval $(call package,zstd,$(ZSTD_VER),r0,Zstandard's compression library,BSD-3-Clause OR GPL-2.0-only,https://facebook.github.io/zstd/))
+$(eval $(call package,libzstd,$(ZSTD_VER),r0,Zstandard's compression library,BSD-3-Clause OR GPL-2.0-only,\
+	https://facebook.github.io/zstd/,,-I replaces:zstd))
 
-CLEAN += $(B)/zstd-$(ZSTD_VER) $(B)/zstd-root
+# Zstandard's commands, by programs/' Makefile, into build/zstd-cmd-root:
+# zstd (with its library built in, as upstream builds it), zstdcat, unzstd
+# and zstdmt, zstdgrep and zstdless. zstd reads and writes gzip and xz too,
+# with zlib and liblzma, which its Makefile finds in the sysroot
+$(B)/zstd-cmd-root/usr/bin/zstd: $(MR)/usr/lib/libzstd.so $(MR)/usr/lib/libz.so $(MR)/usr/lib/liblzma.so
+	rm -rf $(B)/zstd-cmd-root
+	$(MAKE) -C $(B)/zstd-$(ZSTD_VER)/programs -j$(JOBS) $(ZSTD_MAKE) zstd-release >/dev/null
+	$(MAKE) -C $(B)/zstd-$(ZSTD_VER)/programs $(ZSTD_MAKE) install DESTDIR=$(B)/zstd-cmd-root >/dev/null
+
+# The commands, as Debian's zstd has them
+$(P)/zstd.stamp: $(B)/zstd-cmd-root/usr/bin/zstd
+	rm -rf $(P)/zstd
+	mkdir -p $(P)/zstd
+	cp -R $(B)/zstd-cmd-root/. $(P)/zstd/
+	llvm-strip$(LLVM_SUFFIX) $(P)/zstd/usr/bin/zstd
+	touch $@
+$(eval $(call package,zstd,$(ZSTD_VER),r1,Zstandard's compressor (zstd),BSD-3-Clause OR GPL-2.0-only,\
+	https://facebook.github.io/zstd/))
+
+CLEAN += $(B)/zstd-$(ZSTD_VER) $(B)/zstd-root $(B)/zstd-cmd-root

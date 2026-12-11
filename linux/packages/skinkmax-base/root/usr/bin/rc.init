@@ -93,6 +93,11 @@ dd if=/dev/urandom of=$seed count=1 bs=512 2>/dev/null
 # sshd's lines would be hours out from the rest.
 command -v syslogd >/dev/null && syslogd -T
 
+# The cron daemon, cronie's crond: users' crontabs (crontab -e), and
+# /etc/crontab's and /etc/cron.d's, run as they say; what a job prints
+# into the system's log (-s), not mailed, as there's no mail here.
+command -v crond >/dev/null && crond -s
+
 # Who's logged in, which login and getty keep (utmp(5)), and the locks
 # on serial ports (pppd's): /run is a new tmpfs each start, so they start
 # empty

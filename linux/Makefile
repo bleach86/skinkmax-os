@@ -41,10 +41,12 @@
 #     runs /bin/rc.init; dash is /bin/sh, and bash the shell people log in
 #     to, as on Debian; GNU's coreutils, sed, grep, findutils, tar, gzip,
 #     diffutils and the rest have the commands, with mawk for awk, as on
-#     Debian, with util-linux's and suckless's ubase's for the system
-#     (mount, ps, getty...), coreutils' where ubase has one too (dd, df),
-#     and their manual pages; getty and login (ubase's) on the console;
-#     sysklogd's syslogd keeps the system's log in /var/log. Our files are
+#     Debian, with util-linux's, procps-ng's and psmisc's and suckless's
+#     ubase's for the system (mount, ps, killall, getty...), coreutils'
+#     and procps-ng's where ubase has one too (dd, df, ps), and their
+#     manual pages; getty and login (ubase's) on the console;
+#     sysklogd's syslogd keeps the system's log in /var/log, and cronie's
+#     crond runs crontabs. Our files are
 #     skinkmax-base's (packages/skinkmax-base/root): rc.init and
 #     rc.shutdown, reboot and poweroff (which signal sinit to run
 #     rc.shutdown), and /etc. /sbin/bootlog, which rc.init runs, puts the

@@ -4,9 +4,9 @@ SYSTEM := skinkmax-base skinkmax-kernel musl sinit coreutils ubase dash bash ncu
 	libssl3 apk-tools iputils iproute2 openssh shadow sudo vim nano less mandoc ppp \
 	alsa-lib alsa-tools alsa-utils htop fastfetch tzdata skinkmax-config dosfstools \
 	sed grep findutils tar diffutils ed bc which time make hostname getconf util-linux \
-	mawk gzip ca-certificates netbase sysklogd
+	mawk gzip ca-certificates netbase sysklogd procps psmisc cronie patch file cpio bzip2 xz zstd
 $(P)/skinkmax.stamp:
 	rm -rf $(P)/skinkmax
 	mkdir -p $(P)/skinkmax
 	touch $@
-$(eval $(call package,skinkmax,1,r10,Skink Max's system,GPL-2.0-only,,$(SYSTEM)))
+$(eval $(call package,skinkmax,1,r11,Skink Max's system,GPL-2.0-only,,$(SYSTEM)))

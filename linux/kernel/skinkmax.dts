@@ -122,7 +122,7 @@
 		// The sound (rtl/skinkmax_sound.sv), skinkmax_sound.c
 		sound@10006000 {
 			compatible = "skinkmax,sound";
-			reg = <0x0 0x10006000 0x0 0x28>;
+			reg = <0x0 0x10006000 0x0 0x50>;
 			interrupts-extended = <&plic 6>;
 		};
 

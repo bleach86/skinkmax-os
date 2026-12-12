@@ -48,12 +48,10 @@ $MIRROR/user
 @skinkmax $CPORTS/packages/user
 EOF
 A="$APK --root $R --arch riscv64 --keys-dir $CARD/keys --repositories-file $B/repositories --cache-dir $B/cache"
-# musl-mallocng (in world, the system's allocator) needs this: Chimera's
-# way of having it chosen over the hardened one on purpose, an empty
-# package of that name
-$A --initdb add --virtual musl-safety-override
+# musl-mallocng, the system's allocator, needs musl-safety-override, which
+# base-skinkmax provides
 # shellcheck disable=SC2046
-$A add $(cat "$CARD/world")
+$A --initdb add $(cat "$CARD/world")
 
 # The card's own files
 cp "$CARD/fstab" "$R/etc/fstab"

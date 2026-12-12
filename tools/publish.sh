@@ -48,7 +48,7 @@ fi
 {
 	echo "Packages, $(date +%Y-%m-%d)"
 	echo
-	git diff --cached --name-only --diff-filter=A -- '*.apk' |
+	git diff --cached --no-renames --name-only --diff-filter=A -- '*.apk' |
 		sed 's|.*/||; s|\.apk$||' | sort
 } | git commit -q -F -
 git log --oneline -1

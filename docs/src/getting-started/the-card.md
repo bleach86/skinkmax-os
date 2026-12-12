@@ -13,17 +13,22 @@ The root partition is 1 GiB so the image is quick to write. The
 
 ## Getting the image
 
-Card images aren't published yet. Until they are, build one on a Linux PC:
-see [The card image](../building/card-image.md). The result is
-`card/build/card.img`.
+Download `skinkmax-DATE.img.xz` from the newest release on
+[the releases page](https://github.com/bleach86/skinkmax-os/releases/latest).
+`SHA256SUMS` beside it has its checksum, and `packages.txt` lists what's
+on it. A card keeps itself up to date (`doas apk update`, then
+`doas apk upgrade`), so an older image is fine to start from.
+
+To build one yourself, see [The card image](../building/card-image.md).
 
 ## Writing it
 
-Write `card.img` to the whole card with any imaging tool: balenaEtcher,
-Raspberry Pi Imager ("Use custom"), or on Linux:
+Write the image to the whole card with any imaging tool: balenaEtcher or
+Raspberry Pi Imager ("Use custom") take the `.img.xz` as it is. Or on
+Linux:
 
 ```
-dd if=card.img of=/dev/sdX bs=4M conv=fsync status=progress
+xz -dc skinkmax-DATE.img.xz | dd of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
 where `/dev/sdX` is the card, not a partition on it. Writing replaces
@@ -31,9 +36,10 @@ everything on the card.
 
 ## Or a card image from the OSD
 
-With no SD slot, or to try a card without writing one, put `card.img` on
-the MiSTer's SD card and pick it in the core's OSD under **Mount SD card
-image**. It's used in place of the slot's card until it's ejected
+With no SD slot, or to try a card without writing one, uncompress the
+image (7-Zip on Windows, `xz -d` elsewhere), put the `.img` in
+`games/SkinkMax` on the MiSTer's SD card, and pick it in the core's OSD
+under **Mount SD card image**. It's used in place of the slot's card until it's ejected
 (Backspace in the file browser), and the MiSTer mounts it again the next
 time the core loads. Mounting or ejecting restarts Skink Max.
 

@@ -1,6 +1,6 @@
 # The card
 
-The card has two partitions, built into one image on a PC (see
+The card has two partitions, built into one image (see
 [The card image](../building/card-image.md)) and written with any imaging
 tool:
 

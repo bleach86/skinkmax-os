@@ -1,0 +1,98 @@
+# Skink Max's card image: card/ built from the published packages
+# (Chimera's, and ours on skinkmax-packages' GitHub Pages) with Chimera's
+# static apk, as on a PC (docs/src/building/card-image.md).
+#
+# Run by hand (Actions → Card image → Run workflow), it publishes the
+# image as a release, tagged card-YEAR-MONTH-DAY (with .2, .3... for more
+# the same day), with the list of what's installed and the checksums. On a
+# push that changes how the card is made, it's only built, to check it
+# still builds.
+
+name: Card image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "card/**"
+      - "tools/mkcard.sh"
+      - ".github/workflows/card.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: card
+  cancel-in-progress: false
+
+env:
+  APK_URL: https://repo.chimera-linux.org/apk/latest
+  SKINKMAX_REPO: https://${{ github.repository_owner }}.github.io/skinkmax-packages
+
+jobs:
+  card:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      # mkroot.sh runs in a user namespace of its own, which Ubuntu's
+      # AppArmor stops unprivileged users from making
+      - name: Allow user namespaces
+        run: |
+          sudo sysctl kernel.apparmor_restrict_unprivileged_unconfined=0
+          sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Install dependencies
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends qemu-user-static uidmap mtools dosfstools fdisk e2fsprogs xz-utils
+
+      # the packages' riscv64 programs run in the card's root by chroot, so
+      # binfmt_misc must open qemu when registered (the F flag), not look
+      # for it in the root; and --map-auto needs the builder's subordinate
+      # IDs
+      - name: Check qemu and subordinate IDs
+        run: |
+          cat /proc/sys/fs/binfmt_misc/qemu-riscv64
+          grep -q '^flags:.*F' /proc/sys/fs/binfmt_misc/qemu-riscv64
+          for f in /etc/subuid /etc/subgid; do
+            grep -q "^$(id -un):" "$f" || echo "$(id -un):100000:65536" | sudo tee -a "$f"
+          done
+
+      - name: Get Chimera's apk
+        run: |
+          curl -sSf --parallel -LO "$APK_URL/apk-x86_64.static" -LO "$APK_URL/sha256sums.txt"
+          grep apk-x86_64.static sha256sums.txt | sha256sum --check
+          chmod +x apk-x86_64.static
+          ./apk-x86_64.static --version
+
+      - name: Build the card
+        run: make -C card APK="$PWD/apk-x86_64.static" SKINKMAX_REPO="$SKINKMAX_REPO"
+
+      - name: Publish a release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          day=$(date -u +%Y-%m-%d)
+          tag=card-$day
+          n=1
+          while gh release view "$tag" > /dev/null 2>&1; do
+            n=$((n + 1))
+            tag=card-$day.$n
+          done
+          echo "$tag"
+          img=skinkmax-${tag#card-}.img
+          mkdir out
+          mv card/build/card.img "out/$img"
+          xz -T0 -6 "out/$img"
+          cp card/build/packages.txt out/packages.txt
+          (cd out && sha256sum "$img.xz" packages.txt > SHA256SUMS)
+          kernel=$(sed -n 's/^linux-skinkmax-//p' out/packages.txt)
+          gh release create "$tag" out/* --target "$GITHUB_SHA" --title "Skink Max card, ${tag#card-}" --notes-file - <<EOF
+          A whole card for the Skink Max core: write \`$img.xz\` to an SD card with balenaEtcher, Raspberry Pi Imager ("Use custom") or \`xz -dc $img.xz | dd of=/dev/sdX bs=4M conv=fsync\`, or put the image, uncompressed, on the MiSTer and mount it from the core's OSD. The first boot grows the root filesystem to fill the card and sets up your user. See [the docs](https://${{ github.repository_owner }}.github.io/skinkmax-os/getting-started/the-card.html).
+
+          Kernel $kernel. \`packages.txt\` lists every package on it. A running card keeps itself up to date with \`doas apk update && doas apk upgrade\`, so a new card is only needed to start again.
+          EOF

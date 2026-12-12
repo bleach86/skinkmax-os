@@ -15,13 +15,20 @@
 # Needs: qemu-user-static, whose binfmt_misc entry runs the packages'
 # riscv64 programs; uidmap (newuidmap), and a subordinate ID range for the
 # builder in /etc/subuid and /etc/subgid; mtools, dosfstools, fdisk and
-# e2fsprogs for the image; skinkmax-cports's cbuild root (CHIMERA_ROOT),
-# for Chimera's apk, and its packages (CPORTS).
+# e2fsprogs for the image; Chimera's apk (APK): by default the cbuild
+# root's (CHIMERA_ROOT), or Chimera's static one; and Skink Max's packages
+# (SKINKMAX_REPO): by default those skinkmax-cports built here (CPORTS),
+# or the published ones, as CI builds it:
+#
+#   make APK=./apk-x86_64.static \
+#        SKINKMAX_REPO=https://bleach86.github.io/skinkmax-packages
 
-B            := $(CURDIR)/build
-CHIMERA_ROOT ?= $(HOME)/chimera-build
-CPORTS       ?= $(HOME)/projects/skinkmax-cports
-MIRROR       ?= https://repo.chimera-linux.org/current
+B             := $(CURDIR)/build
+CHIMERA_ROOT  ?= $(HOME)/chimera-build
+APK           ?= $(CHIMERA_ROOT)/usr/lib/ld-musl-x86_64.so.1 --library-path $(CHIMERA_ROOT)/usr/lib $(CHIMERA_ROOT)/usr/bin/apk
+CPORTS        ?= $(HOME)/projects/skinkmax-cports
+SKINKMAX_REPO ?= $(CPORTS)/packages
+MIRROR        ?= https://repo.chimera-linux.org/current
 
 # The packages change outside this folder, so the card is made each time
 all: $(B)/card.img
@@ -29,12 +36,12 @@ all: $(B)/card.img
 $(B)/card.img: FORCE
 	mkdir -p $(B)
 	unshare --map-root-user --map-auto --mount --pid --fork \
-		sh $(CURDIR)/mkroot.sh $(B) $(CURDIR) $(CHIMERA_ROOT) $(CPORTS) $(MIRROR)
+		sh $(CURDIR)/mkroot.sh $(B) $(CURDIR) "$(APK)" $(SKINKMAX_REPO) $(MIRROR)
 
 # The root's files belong to the builder's subordinate IDs, so only the
 # namespace can remove them
 clean:
-	unshare --map-root-user --map-auto rm -rf $(B)/root $(B)/boot $(B)/card.img $(B)/repositories
+	unshare --map-root-user --map-auto rm -rf $(B)/root $(B)/boot $(B)/card.img $(B)/repositories $(B)/packages.txt
 
 FORCE:
 

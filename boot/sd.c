@@ -16,8 +16,9 @@
 #include "sd.h"
 #include "skinkmax.h"
 
-#define DIV_INIT 87   // 70 MHz / (2 * 88): 398 kHz, under the 400 kHz limit
-#define DIV_FAST 1    // 70 MHz / 4: 17.5 MHz, the controller's fastest
+// The shifter's clock is 140 MHz, twice the CPU's (rtl/skinkmax_spi.sv)
+#define DIV_INIT 174  // 140 MHz / (2 * 175): 400 kHz, the start-up limit
+#define DIV_FAST 2    // 140 MHz / 6: 23.3 MHz, the controller's fastest
 
 // The card's limits for the engine's waits (SD Physical Layer Simplified
 // Specification 4.6.2): a read's data within 100 ms, a busy card within
@@ -141,11 +142,11 @@ int sd_init(struct sd_info *info)
 	return SD_OK;
 }
 
-// SCK bytes in ms milliseconds, for the engine's timeout. The controller
-// runs at the CPU's clock, which mtime counts at.
+// SCK bytes in ms milliseconds, for the engine's timeout. The shifter runs
+// at twice the CPU's clock, which mtime counts at.
 static uint64_t bytes_in(unsigned ms)
 {
-	return skinkmax_timebase() / (2 * (DIV_FAST + 1)) / 8 * ms / 1000;
+	return 2 * skinkmax_timebase() / (2 * (DIV_FAST + 1)) / 8 * ms / 1000;
 }
 
 // The engine's operation, once it's finished

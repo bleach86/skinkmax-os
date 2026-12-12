@@ -176,10 +176,10 @@ static void fill(uint8_t *p, unsigned n, uint32_t seed)
 int main(void)
 {
 	uint64_t s;
-	*ENG_TIMEOUT = 2000000;   // about a second at 17.5 MHz
+	*ENG_TIMEOUT = 2000000;   // about 0.7 s at 23.3 MHz
 
 	log_printf("1. Start-up through the engine\n");
-	*SPI_SCKDIV = 87;   // 398 kHz
+	*SPI_SCKDIV = 174;  // 140 MHz / (2 * 175): 400 kHz
 	*SPI_CSMODE = SPI_CSMODE_OFF;
 	for (int i = 0; i < 10; i++) byte_out(0xFF);
 	select();
@@ -199,7 +199,7 @@ int main(void)
 	log_printf("  OCR %08x, %s\n", ENG_R3(s), block_addressed ? "SDHC/SDXC" : "SDSC");
 	deselect();
 
-	// The byte path starts it again its own way, and leaves it at 17.5 MHz
+	// The byte path starts it again its own way, and leaves it at 23.3 MHz
 	struct sd_info info;
 	check("the byte path's start-up", sd_init(&info) == SD_OK && info.block_addressed == block_addressed);
 

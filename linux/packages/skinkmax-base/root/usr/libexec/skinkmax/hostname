@@ -1,8 +1,0 @@
-#!/bin/sh
-# early-hostname's: the system's name, from /etc/hostname: its first line
-# that isn't a comment (hostname(5)).
-if [ -r /etc/hostname ]; then
-	name=$(grep -v '^#' /etc/hostname | head -n 1)
-	[ -n "$name" ] && hostname "$name"
-fi
-exit 0

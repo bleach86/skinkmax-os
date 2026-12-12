@@ -1,7 +1,7 @@
 # Skink Max: the toolchain for the bare-metal programs here, included by
-# their Makefiles after LIB is set. LLVM, as linux/ builds the kernel,
-# OpenSBI and init: clang, ld.lld and llvm-objcopy, version 15 or later
-# (LLVM_SUFFIX picks one, -19 by default as linux/'s).
+# their Makefiles after LIB is set. LLVM, as the kernel and OpenSBI are
+# built: clang, ld.lld and llvm-objcopy, version 15 or later (LLVM_SUFFIX
+# picks one, -19 by default).
 #
 # Not Debian's riscv64-unknown-elf-gcc 12.2, which these were built with
 # before: at -O2 its loop invariant motion copies a loop's volatile store to

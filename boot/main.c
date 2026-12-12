@@ -1,8 +1,10 @@
 // Skink Max's boot loader (docs/skink-max.md, "Booting"), the boot1.rom
 // MiSTer loads: it reads SKINKMAX.BIN from the root of the card's first
 // partition (FAT32) into the bottom of RAM and jumps to it. SKINKMAX.BIN is
-// OpenSBI with the device tree and the kernel (linux/), so updating the
-// system is copying one file onto the card, from any computer.
+// OpenSBI with the device tree and the kernel (skinkmax-cports'
+// opensbi-skinkmax and linux-skinkmax, joined by base-skinkmax's kernel
+// hook), so updating the system is copying one file onto the card, from
+// any computer.
 //
 // What it does goes on the screen (8x8 text, as OpenSBI's console) and into
 // the bring-up log. SKINKMAX.PIC, by it on the card (tools/mkpic.py), is a

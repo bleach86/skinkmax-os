@@ -1,6 +1,0 @@
-# /proc, the filesystems /etc/fstab gives a pass of 2 or more checked,
-# then /etc/fstab's mounts. dinit makes its control socket again
-# (starts-rwfs), as /run's tmpfs is mounted over the one it made
-type = scripted
-command = /usr/libexec/skinkmax/fs
-options: starts-rwfs starts-on-console

@@ -1,8 +1,0 @@
-# The SSH sessions, ended as the system stops while the network that
-# carries their last packets is still up: each session's sshd is in a
-# session of its own, which stopping sshd doesn't touch, and once pppd
-# has stopped, a client waits on for an end that never comes
-type = scripted
-command = /usr/bin/true
-stop-command = /usr/lib/ssh/sshd-sessions-stop
-depends-on: network.target

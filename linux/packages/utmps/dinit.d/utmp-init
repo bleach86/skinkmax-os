@@ -1,7 +1,0 @@
-# This boot's records (/usr/libexec/utmps/utmp-init), before anyone logs
-# in
-type = scripted
-command = /usr/libexec/utmps/utmp-init
-depends-on: utmpd
-depends-on: wtmpd
-before: login.target

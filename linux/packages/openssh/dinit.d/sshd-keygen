@@ -1,4 +1,0 @@
-# sshd's host keys, those missing, made into /etc/ssh
-type = scripted
-command = /usr/bin/ssh-keygen -A
-depends-on: local.target

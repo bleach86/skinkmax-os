@@ -1,5 +1,0 @@
-# Reached before logins: services that logins need (utmpd's records)
-# start before it
-type = internal
-depends-on: local.target
-options: runs-on-console

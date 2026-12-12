@@ -1,9 +1,0 @@
-# Who's logged in: utmps-utmpd, one for each program that asks, by
-# s6-ipcserver on its socket, as Alpine's utmpd; started once the socket
-# is there (-1, a line to dinit)
-type = process
-command = /usr/bin/s6-ipcserver -1 /run/utmps/.utmpd-socket /usr/bin/utmps-utmpd
-ready-notification = pipefd:1
-run-as = utmp
-working-dir = /run/utmps
-depends-on: utmp-prepare

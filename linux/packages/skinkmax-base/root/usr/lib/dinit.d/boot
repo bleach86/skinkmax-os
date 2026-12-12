@@ -1,6 +1,0 @@
-# The service dinit starts first, as Chimera's dinit-chimera has it: the
-# system, and the services the admin enables (dinitctl enable, which puts
-# their links in /etc/dinit.d/boot.d)
-type = internal
-depends-on: system
-waits-for.d: /etc/dinit.d/boot.d

@@ -1,9 +1,0 @@
-#!/bin/sh
-# early-keyboard's: the keyboard's keymap, KEYMAP= in /etc/vconsole.conf
-# (as systemd's vconsole.conf(5) has it), which skinkmax-config sets, if
-# kbd's loadkeys is installed; with none, the kernel's own, US.
-if [ -r /etc/vconsole.conf ] && command -v loadkeys >/dev/null; then
-	keymap=$(sed -n 's/^KEYMAP=//p' /etc/vconsole.conf)
-	[ -n "$keymap" ] && loadkeys -q -C /dev/tty0 "$keymap"
-fi
-exit 0

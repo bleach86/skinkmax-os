@@ -1,7 +1,0 @@
-# The system: the console's login and the network, and the services
-# packages enable (their links in /usr/lib/dinit.d/boot.d). The network
-# is waited for, not needed: a system whose pppd can't run still starts
-type = internal
-depends-on: login.target
-waits-for: network.target
-waits-for.d: /usr/lib/dinit.d/boot.d

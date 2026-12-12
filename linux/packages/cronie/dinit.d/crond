@@ -1,8 +1,0 @@
-# The cron daemon: users' crontabs (crontab -e), and /etc/crontab's and
-# /etc/cron.d's, run as they say, in the foreground (-n), where dinit
-# watches it; what a job prints into the system's log (-s), not mailed,
-# as there's no mail here
-type = process
-command = /usr/sbin/crond -n -s
-depends-on: local.target
-after: syslogd

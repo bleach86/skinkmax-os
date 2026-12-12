@@ -1,7 +1,0 @@
-#!/bin/sh
-# utmps' directories, and the records' usual paths linked to where its
-# daemons keep them, as Alpine's utmp-prepare (aports main/utmps)
-install -d -o utmp -g utmp -m 0755 /run/utmps
-install -d -o utmp -g utmp -m 2755 /var/log/wtmpd
-ln -sfn /run/utmps/utmp /var/log/utmp
-ln -sfn wtmpd/wtmp /var/log/wtmp

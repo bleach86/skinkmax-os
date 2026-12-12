@@ -1,9 +1,0 @@
-# The filesystems mounted and the system set up: what rc.init did before
-# it started daemons
-type = internal
-depends-on: early-fs
-waits-for: early-hostname
-waits-for: early-hwclock
-waits-for: early-devices
-waits-for: early-keyboard
-waits-for: early-rng

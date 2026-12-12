@@ -9,8 +9,9 @@ doas apk add fbdoom duke3d rott opentyrian abuse
 
 All five run full screen on the framebuffer, with their music on the
 OPL3 and their sound effects through ALSA. Start them from the console (the
-screen and keyboard), not over SSH, as a user in the `audio`, `video` and
-`input` groups (see [Add User](skinkmax-config.md#add-user)).
+screen and keyboard), or from a terminal on [the desktop](desktop.md), as
+a user in the `audio`, `video` and `input` groups (see
+[Add User](skinkmax-config.md#add-user)).
 
 | Game              | Speed, measured on Skink Max                                         |
 | ----------------- | -------------------------------------------------------------------- |

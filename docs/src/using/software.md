@@ -56,17 +56,18 @@ In Skink Max's repository, installed on every card:
 
 And to install when you want them:
 
-| Package     | What it is                                                  |
-| ----------- | ----------------------------------------------------------- |
-| fbdoom      | Doom, with the shareware episode                            |
-| duke3d      | Duke Nukem 3D (JFDuke3D), with the shareware episode        |
-| rott        | Rise of the Triad (Taradino), with the shareware episode    |
-| opentyrian  | Tyrian 2.1 (OpenTyrian); its data downloaded as it installs |
-| abuse       | Abuse; its sound and music downloaded as it installs        |
-| tcc         | the Tiny C Compiler                                         |
-| micropython | Python for small machines                                   |
-| mawk        | Thomas Dickey's AWK, as `mawk`                              |
-| alsa-tools  | `sbiload`, which loads instruments into the OPL3            |
+| Package          | What it is                                                  |
+| ---------------- | ----------------------------------------------------------- |
+| fbdoom           | Doom, with the shareware episode                            |
+| duke3d           | Duke Nukem 3D (JFDuke3D), with the shareware episode        |
+| rott             | Rise of the Triad (Taradino), with the shareware episode    |
+| opentyrian       | Tyrian 2.1 (OpenTyrian); its data downloaded as it installs |
+| abuse            | Abuse; its sound and music downloaded as it installs        |
+| skinkmax-desktop | X.Org with IceWM: see [The desktop](desktop.md)             |
+| tcc              | the Tiny C Compiler                                         |
+| micropython      | Python for small machines                                   |
+| mawk             | Thomas Dickey's AWK, as `mawk`                              |
+| alsa-tools       | `sbiload`, which loads instruments into the OPL3            |
 
 ### Why bash and opendoas are pinned
 

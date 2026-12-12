@@ -13,6 +13,7 @@
 
 - [Installing and updating software](using/software.md)
 - [skinkmax-config](using/skinkmax-config.md)
+- [The desktop](using/desktop.md)
 - [Games](using/games.md)
 - [Sound](using/sound.md)
 - [The FAT partition](using/fat-partition.md)

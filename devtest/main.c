@@ -439,6 +439,11 @@ static void test_memstat(void)
 	uint64_t s0[NSTAT], s1[NSTAT], d[NSTAT];
 	uint64_t sum = 0;
 
+	// The data prefetcher off (VexiiRiscv's CSR 0x7FF, bit 1): it sees the
+	// sweeps' stride and reads lines past their end, which these counts
+	// would take for the cache's own
+	__asm__ volatile("csrs 0x7ff, %0" ::"r"(2));
+
 	// B written a word a line: the data cache ends full of B's lines, all
 	// dirty (read again, they'd come back clean)
 	for (int i = 0; i < SWEEP; i += LINE) *(volatile uint64_t *)&sweep_b[i] = (uint64_t)i;
@@ -483,6 +488,7 @@ static void test_memstat(void)
 	check("the written lines that don't fit written back, a few either way",
 	      near(d[WRITEBACKS], SWEEP_LINES - DCACHE_LINES, 12));
 	check("WRITEBACK_WAIT at least 8 beats each", d[WRITEBACK_WAIT] >= 8 * d[WRITEBACKS]);
+	__asm__ volatile("csrc 0x7ff, %0" ::"r"(2));
 	(void)sum;
 }
 

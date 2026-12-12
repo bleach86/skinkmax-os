@@ -7,7 +7,7 @@
 #   mkroot.sh BUILD CARD CHIMERA_ROOT CPORTS MIRROR
 #
 # apk installs the system set (world) for riscv64 from Chimera's
-# repositories and ours (CPORTS's packages, as @skinkmax), every package's
+# repositories and ours (CPORTS's packages; main as @skinkmax), every package's
 # scripts and triggers run: the riscv64 programs through qemu-user, which
 # binfmt_misc hands them to. Chimera's apk is the cbuild root's
 # (CHIMERA_ROOT), run with its own dynamic linker. Then the card's own
@@ -45,7 +45,7 @@ cat > "$B/repositories" <<EOF
 $MIRROR/main
 $MIRROR/user
 @skinkmax $CPORTS/packages/main
-@skinkmax $CPORTS/packages/user
+$CPORTS/packages/user
 EOF
 A="$APK --root $R --arch riscv64 --keys-dir $CARD/keys --repositories-file $B/repositories --cache-dir $B/cache"
 # musl-mallocng, the system's allocator, needs musl-safety-override, which

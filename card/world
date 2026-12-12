@@ -23,11 +23,11 @@ openssh
 ppp
 ca-certificates
 opendoas@skinkmax
-doas-sudo-shim@skinkmax
+doas-sudo-shim
 bash@skinkmax
-coreutils@skinkmax
-grep@skinkmax
-sed@skinkmax
+coreutils
+grep
+sed
 chimerautils-extra
 libarchive-progs
 gmake
@@ -46,5 +46,5 @@ psmisc
 cronie
 syslog-ng
 alsa-utils
-base-skinkmax@skinkmax
-skinkmax-config@skinkmax
+base-skinkmax
+skinkmax-config

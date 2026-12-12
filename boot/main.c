@@ -7,9 +7,9 @@
 // any computer.
 //
 // What it does goes on the screen (8x8 text, as OpenSBI's console) and into
-// the bring-up log. SKINKMAX.PIC, by it on the card (tools/mkpic.py), is a
-// picture to show under the text, if it's there; a bar under that shows
-// SKINKMAX.BIN loading.
+// the bring-up log. SKINKMAX.PIC, by it on the card (base-skinkmax's
+// mkpic.py), is a picture to show under the text, if it's there; a bar
+// under that shows SKINKMAX.BIN loading.
 #include <stddef.h>
 #include <stdint.h>
 #include "../lib/font8x8_basic.h"

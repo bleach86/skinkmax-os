@@ -6,17 +6,30 @@ The DE10-Nano's 1 GB of DDR3 is split between the ARM and the FPGA. On the
 MiSTer the ARM's Linux is started with `mem=511M memmap=513M$511M`, so it owns
 0x00000000–0x1FEFFFFF. The FPGA side owns 0x1FF00000–0x3FFFFFFF:
 
-| Range                 | Size     | Use                                                       |
-| --------------------- | -------- | --------------------------------------------------------- |
-| 0x1FF00000–0x1FFFFFFF | 1 MB     | left alone                                                |
-| 0x20000000–0x217FFFFF | 24 MB    | MiSTer's scaler, three 8 MB frames (`sys_top.v`, `ascal`) |
-| 0x21800000–0x2FFFFFFF | ≈ 232 MB | free as far as the framework goes; to be confirmed        |
-| 0x30000000–0x3FFFFFFF | 256 MB   | where cores put their DDR3 data (PSX, N64)                |
+| Range                 | Size   | Use                                                                 |
+| --------------------- | ------ | ------------------------------------------------------------------- |
+| 0x1FF00000–0x1FFFFFFF | 1 MB   | left alone                                                          |
+| 0x20000000–0x217FFFFF | 24 MB  | MiSTer's scaler, three 8 MB frames (`sys_top.v`, `ascal`)           |
+| 0x21800000–0x21FFFFFF | 8 MB   | unused                                                              |
+| 0x22000000–0x237BAFFF | 24 MB  | MiSTer's framebuffers: the ARM Linux's text console, then Main's    |
+| 0x23800000–0x3FFFFFFF | 456 MB | Skink Max's RAM, 0x80000000–0x9C7FFFFF to the CPU                   |
 
-The machine starts with the 256 MB at 0x30000000 as its main RAM. It may grow
-to about 480 MB if the range below turns out to be free. Going past 512 MB
-would mean changing the ARM's `mem=`, which every core would feel and which
-breaks the self-contained rule, so it's off the table.
+The ARM Linux's framebuffer (`MiSTer_fb`, 8 MB at 0x22000000 in its device
+tree) holds its text console, which Ctrl+Alt+F9 shows on any core, so the
+console can be drawn while Skink Max runs. Main_MiSTer maps 24 MB from
+there (`video.cpp`, `FB_ADDR`: three 1920 × 1080 frames of 32-bit pixels),
+the menu core's backgrounds in the rest. Skink Max's RAM starts past all of
+it, at 0x23800000. Nothing else in the MiSTer framework uses the DDR3 past
+512 MB; the rest of Main's addresses there belong to particular cores'
+support code (N64, Minimig, NeoGeo and others), which never runs with
+ours. Going past 512 MB would mean changing the ARM's `mem=`, which every
+core would feel, so it's off the table.
+
+The last 64 KB of RAM, 0x9C7F0000 to the CPU and 0x3FFF0000 in the DDR3,
+holds the bring-up log, which the ARM side reads, so the device tree gives
+Linux the rest: 0x1C7F0000 bytes. The CPU's RAM region (its PMA) ends at
+0x9C800000 exactly, so an access past the end faults rather than reaching
+the DDR3 beyond the window.
 
 The core reaches the DDR3 through MiSTer's `DDRAM_*` port, 64 bits wide.
 

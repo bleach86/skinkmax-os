@@ -1,7 +1,7 @@
 /* Skink Max's boot loader. MiSTer's loader puts it at the bottom of RAM
    (0x80000000), where what it loads has to go, so it runs from 0x8F800000:
-   start.S copies it there first. Its stack is the 1M above it; the window's
-   last 64K, from 0x8FFF0000, is the log's. */
+   start.S copies it there first. Its stack is the 1M above it. (RAM's last
+   64K, from 0x9C7F0000, is the log's.) */
 OUTPUT_ARCH("riscv")
 ENTRY(_start)
 

@@ -7,7 +7,7 @@
 | 0x0C00_0000 | PLIC: device interrupts              |
 | 0x1000_0000 | our devices, below                   |
 | 0x6000_0000 | SDRAM, video memory                  |
-| 0x8000_0000 | main RAM, the DDR3 window            |
+| 0x8000_0000 | main RAM, the DDR3 window, 456 MB    |
 
 Our devices each have a 4K page, and most an interrupt through the PLIC:
 

@@ -7,7 +7,7 @@
 #   samples.bin   the same samples one to a byte (0 or 1), oldest first,
 #                 for NIST's SP 800-90B tool: ea_non_iid samples.bin 1
 #   words.bin     the folded words, 64-bit little-endian
-# The CPU's RAM at 0x80000000 is the FPGA's DDR3 window at 0x30000000, which
+# The CPU's RAM at 0x80000000 is the FPGA's DDR3 window at 0x23800000, which
 # the ARM side reaches through /dev/mem, as tools/readlog.sh does.
 set -e
 : "${2:?usage: tools/rngdump.sh user@mister DIR}"
@@ -23,7 +23,7 @@ if not m:
 count = int(m.group(3))
 out = sys.stdout.buffer
 for a in (int(m.group(1), 16), int(m.group(2), 16)):
-    phys = a - 0x80000000 + 0x30000000
+    phys = a - 0x80000000 + 0x23800000
     base = phys & ~0xFFF
     size = phys - base + count * 8
     mm = mmap.mmap(f, size, mmap.MAP_SHARED, mmap.PROT_READ, offset=base)

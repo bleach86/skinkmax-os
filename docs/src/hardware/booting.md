@@ -3,8 +3,8 @@
 1. The MiSTer loads the core, then `boot1.rom`, our boot loader (8 KB), at
    the bottom of RAM, and the CPU starts there. It has to fit the core's
    16 KB copy of `boot1.rom`, which a reboot replays.
-2. The boot loader moves itself to the top of the first 256 MB, out of the
-   way, and starts the card. It reads `SKINKMAX.BIN` from the root of the
+2. The boot loader moves itself up to 0x8F800000, out of the way, and
+   starts the card. It reads `SKINKMAX.BIN` from the root of the
    card's first partition (FAT32) into the bottom of RAM and jumps to it.
    It reads through the card engine, as Linux's driver does: each run of
    consecutive clusters is one multiple-block read (CMD18, stopped by

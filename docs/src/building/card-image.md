@@ -57,7 +57,7 @@ Beside the image, `card/build/packages.txt` lists every package on it.
 The **Card image** workflow (`.github/workflows/card.yml`) builds the card
 on GitHub from the published packages, with Chimera's static `apk`. Run by
 hand (Actions → Card image → Run workflow), it publishes a release tagged
-`card-YEAR-MONTH-DAY`, holding `skinkmax-DATE.img.xz`, `packages.txt` and
+`card-YEAR-MONTH-DAY`, holding `skinkmax-DATE.zip`, `packages.txt` and
 `SHA256SUMS`. A push to `main` that changes `card/` or `tools/mkcard.sh`
 only builds it, to check it still builds.
 

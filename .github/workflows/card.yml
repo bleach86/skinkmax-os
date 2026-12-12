@@ -47,7 +47,7 @@ jobs:
         run: |
           sudo rm -f /var/lib/man-db/auto-update
           sudo apt-get update
-          sudo apt-get install --no-install-recommends qemu-user-static uidmap mtools dosfstools fdisk e2fsprogs xz-utils
+          sudo apt-get install --no-install-recommends qemu-user-static uidmap mtools dosfstools fdisk e2fsprogs zip
 
       # the packages' riscv64 programs run in the card's root by chroot, so
       # binfmt_misc must open qemu when registered (the F flag), not look
@@ -84,15 +84,17 @@ jobs:
             tag=card-$day.$n
           done
           echo "$tag"
-          img=skinkmax-${tag#card-}.img
+          # zip, which every Windows and macOS opens by itself, as do
+          # balenaEtcher and Raspberry Pi Imager
+          name=skinkmax-${tag#card-}
           mkdir out
-          mv card/build/card.img "out/$img"
-          xz -T0 -6 "out/$img"
+          mv card/build/card.img "$name.img"
+          zip -q -9 "out/$name.zip" "$name.img"
           cp card/build/packages.txt out/packages.txt
-          (cd out && sha256sum "$img.xz" packages.txt > SHA256SUMS)
+          (cd out && sha256sum "$name.zip" packages.txt > SHA256SUMS)
           kernel=$(sed -n 's/^linux-skinkmax-//p' out/packages.txt)
           gh release create "$tag" out/* --target "$GITHUB_SHA" --title "Skink Max card, ${tag#card-}" --notes-file - <<EOF
-          A whole card for the Skink Max core: write \`$img.xz\` to an SD card with balenaEtcher, Raspberry Pi Imager ("Use custom") or \`xz -dc $img.xz | dd of=/dev/sdX bs=4M conv=fsync\`, or put the image, uncompressed, on the MiSTer and mount it from the core's OSD. The first boot grows the root filesystem to fill the card and sets up your user. See [the docs](https://${{ github.repository_owner }}.github.io/skinkmax-os/getting-started/the-card.html).
+          A whole card for the Skink Max core: write \`$name.zip\` to an SD card with balenaEtcher, Raspberry Pi Imager ("Use custom") or \`unzip -p $name.zip | dd of=/dev/sdX bs=4M conv=fsync\`, or unzip it, put \`$name.img\` in \`games/SkinkMax\` on the MiSTer and mount it from the core's OSD. The first boot grows the root filesystem to fill the card and sets up your user. See [the docs](https://${{ github.repository_owner }}.github.io/skinkmax-os/getting-started/the-card.html).
 
           Kernel $kernel. \`packages.txt\` lists every package on it. A running card keeps itself up to date with \`doas apk update && doas apk upgrade\`, so a new card is only needed to start again.
           EOF

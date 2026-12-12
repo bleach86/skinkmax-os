@@ -81,6 +81,7 @@ On the Chimera Linux base, December 2026:
 | --------------------------------------------------------- | ----------------------------------- |
 | Doom, `fbdoom -timedemo demo1`                            | 35.25 fps (5,026 tics in 4,990)     |
 | Rise of the Triad, demos, seconds 65–185 (`ROTT_BENCH`)   | 33.73, 33.63 fps (two runs)         |
+| Tyrian, first demo, seconds 45–145 (`TYRIAN_BENCH`)       | 34.78 fps (3,478 frames in 100 s)   |
 | Raw card read, `dd` of 64 MiB from `/dev/mmcblk0`         | 2.28 MB/s                           |
 | HTTPS download over PPP, 2.7 MB (`wget`)                  | 257 KB/s                            |
 | SSH over PPP, 16 MB up, AES-128-GCM / ChaCha20-Poly1305   | 273 / 257 KB/s, board CPU 57% / 60% |
@@ -89,3 +90,6 @@ On the Chimera Linux base, December 2026:
 Doom's game runs at 35 tics a second, so a timedemo at 35 fps or more is
 full speed. Rise of the Triad's runs at 35 too. Its demos start about a
 minute in, after the title and credits, so its count starts at 65 seconds.
+Tyrian's game runs a frame every two ticks of a 69.57 Hz timer, 34.8 fps.
+Run with `--no-xmas` and left alone, its title screen plays the first demo
+from 43 seconds in, so its count starts at 45.

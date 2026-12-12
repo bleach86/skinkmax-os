@@ -18,16 +18,16 @@ with a few packages of Skink Max's own.
 
 ## At a glance
 
-| Part     | What it is                                                     |
-| -------- | -------------------------------------------------------------- |
-| CPU      | VexiiRiscv, RV64IMAFDC with an MMU, 70 MHz, 32 KB caches       |
-| Memory   | 456 MB of the DE10-Nano's DDR3; 128 MB SDRAM for video         |
-| Video    | 640×480 at 60 Hz; 8-, 16- and 32-bit pixels; 320×240 doubled   |
-| Sound    | 48 kHz stereo by DMA, and a YMF262 (OPL3) FM synthesiser       |
-| Storage  | the I/O board's SD card slot, or a card image from the OSD     |
-| Input    | the MiSTer's keyboard, mouse and six pads                      |
-| Network  | PPP through the MiSTer's own UART PPP mode                     |
-| Software | Linux 6.18, Chimera Linux's userland, apk packages             |
+| Part     | What it is                                                                         |
+| -------- | ---------------------------------------------------------------------------------- |
+| CPU      | VexiiRiscv, RV64IMAFDC with an MMU, bit manipulation and AES, 70 MHz, 32 KB caches |
+| Memory   | 456 MB of the DE10-Nano's DDR3; 128 MB SDRAM for video                             |
+| Video    | 640×480 at 60 Hz; 8-, 16- and 32-bit pixels; 320×240 doubled                       |
+| Sound    | 48 kHz stereo by DMA, and a YMF262 (OPL3) FM synthesiser                           |
+| Storage  | the I/O board's SD card slot, or a card image from the OSD                         |
+| Input    | the MiSTer's keyboard, mouse and six pads                                          |
+| Network  | PPP through the MiSTer's own UART PPP mode                                         |
+| Software | Linux 6.18, Chimera Linux's userland, apk packages                                 |
 
 ## Where to start
 

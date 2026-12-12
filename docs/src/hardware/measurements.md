@@ -77,12 +77,15 @@ follows MiSTer's source and the kernel's `mousedev`.
 
 On the Chimera Linux base, December 2026:
 
-| Measure                                                   | Result                          |
-| --------------------------------------------------------- | ------------------------------- |
-| Doom, `fbdoom -timedemo demo1`                            | 35.25 fps (5,026 tics in 4,990) |
-| Duke Nukem 3D, first demo, seconds 5–65 (`DUKE3D_BENCH`)  | 25.90 fps (1,554 frames)        |
-| Raw card read, `dd` of 64 MiB from `/dev/mmcblk0`         | 2.28 MB/s                       |
-| HTTPS download over PPP, 2.7 MB (`wget`)                  | 257 KB/s                        |
+| Measure                                                   | Result                              |
+| --------------------------------------------------------- | ----------------------------------- |
+| Doom, `fbdoom -timedemo demo1`                            | 35.25 fps (5,026 tics in 4,990)     |
+| Rise of the Triad, demos, seconds 65–185 (`ROTT_BENCH`)   | 33.73, 33.63 fps (two runs)         |
+| Raw card read, `dd` of 64 MiB from `/dev/mmcblk0`         | 2.28 MB/s                           |
+| HTTPS download over PPP, 2.7 MB (`wget`)                  | 257 KB/s                            |
+| SSH over PPP, 16 MB up, AES-128-GCM / ChaCha20-Poly1305   | 273 / 257 KB/s, board CPU 57% / 60% |
+| SSH over PPP, 16 MB down, AES-128-GCM / ChaCha20-Poly1305 | 229 / 228 KB/s, board CPU 86% / 92% |
 
 Doom's game runs at 35 tics a second, so a timedemo at 35 fps or more is
-full speed.
+full speed. Rise of the Triad's runs at 35 too. Its demos start about a
+minute in, after the title and credits, so its count starts at 65 seconds.

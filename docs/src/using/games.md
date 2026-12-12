@@ -1,21 +1,21 @@
 # Games
 
-Two games are packaged, each with its shareware episode, so they play as
+Three games are packaged, each with its shareware episode, so they play as
 soon as they're installed:
 
 ```
-doas apk add fbdoom duke3d
+doas apk add fbdoom duke3d rott
 ```
 
-Both run full screen on the framebuffer, with their music on the OPL3 and
-their sound effects through ALSA. Start them from the console (the screen
-and keyboard), not over SSH, as a user in the `audio`, `video` and `input`
-groups (see [Add User](skinkmax-config.md#add-user)).
+All three run full screen on the framebuffer, with their music on the
+OPL3 and their sound effects through ALSA. Start them from the console (the
+screen and keyboard), not over SSH, as a user in the `audio`, `video` and
+`input` groups (see [Add User](skinkmax-config.md#add-user)).
 
-| Game         | Speed, measured on Skink Max                                     |
-| ------------ | ---------------------------------------------------------------- |
-| Doom         | 35.25 fps in `-timedemo demo1`: Doom's full speed is 35          |
-| Duke Nukem 3D | 25.9 fps over its first demo                                   |
+| Game              | Speed, measured on Skink Max                                 |
+| ----------------- | ------------------------------------------------------------ |
+| Doom              | 35.25 fps in `-timedemo demo1`: Doom's full speed is 35      |
+| Rise of the Triad | 33.7 fps over two minutes of its demos: its full speed is 35 |
 
 ## Doom
 
@@ -57,3 +57,22 @@ into `~/.jfduke3d`. That folder is searched before the shareware one, so
 the full game is used.
 
 Settings, saved games and its log are in `~/.jfduke3d`.
+
+## Rise of the Triad
+
+```
+rott
+```
+
+[Taradino](https://github.com/fabiangreffrath/taradino), Fabian
+Greffrath's port, with the same OPL3 music code as Duke Nukem 3D. Its
+shareware episode, The HUNT Begins, comes from the `rott-shareware`
+package, in `/usr/share/games/rott`. `rott DEMOEXIT` plays the demos and
+quits after them.
+
+**The full game.** Copy its `DARKWAR.WAD`, `DARKWAR.RTL`, `DARKWAR.RTC` and
+`REMOTE1.RTS` into `~/.local/share/games/rott`. The full game is used
+whenever its `DARKWAR.WAD` is found, in that folder or the shareware's.
+
+Settings and saved games are in `~/.local/share/taradino`, a folder for
+each episode (`huntbgin`, `darkwar`).

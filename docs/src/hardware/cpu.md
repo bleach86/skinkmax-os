@@ -13,13 +13,50 @@ measured below were:
 
 The core as built adds 32 KB caches of 8 ways (see [Caches](memory.md#caches)),
 64-bit memory buses to match the DDR3 port, the cycle and instret counters,
-`--with-rvZcbm`, and the address map as its memory regions: RAM cached and
-executable, everything else uncached. `rtl/vexii/generate.sh` in the core's
-repository makes it, from VexiiRiscv commit 0896e24a.
+`--with-rvZcbm`, the address map as its memory regions (RAM cached and
+executable, everything else uncached), and the extensions below.
+`rtl/vexii/generate.sh` in the core's repository makes it, from VexiiRiscv
+commit 0896e24a with one option of ours added (`relaxed-bitmanip.patch`).
 
 VexiiRiscv ships with forwarding off. Without `--allow-bypass-from=0`, an
 instruction that needs the previous one's result waits for it to be written
 back, and CoreMark drops from 3.06 to 2.10 per MHz.
+
+## Extensions
+
+On top of RV64IMAFDC and Zicbom:
+
+- **Sstc**, the supervisor's own timer compare (`stimecmp`). Linux sets its
+  next timer interrupt itself, without a call into OpenSBI, so an idle
+  kernel sleeps until it's needed (`NO_HZ_IDLE`).
+- **A radix-4 divider**, two bits a cycle (`--div-radix=4`). Measured on the
+  board, loop included: a 64-bit divide went from 74.2 to 38.6 cycles, a
+  32-bit one from 40 to 22.4. A multiply takes 5.1.
+- **Zbb, Zbc and Zbkb**, the bit-manipulation instructions, and **Zkne and
+  Zknd**, the AES rounds (Zbc brings Zbkc with it). OpenSSL finds them at
+  run time and uses them for AES-GCM and SHA-2. Linux uses Zbc for CRC32
+  and Zbb for its string functions.
+
+`openssl speed -seconds 2 -bytes 16384 -evp`, in thousands of bytes a
+second:
+
+| Cipher            | Before   | With the extensions |
+| ----------------- | -------- | ------------------- |
+| AES-128-GCM       | 663.55k  | 6,109.01k           |
+| ChaCha20-Poly1305 | 1441.79k | 1441.79k            |
+| SHA-256           | 1116.72k | 1622.02k            |
+
+ChaCha20 uses none of them. Over SSH the cipher makes no difference: the
+PPP link carries about 230–270 KB/s either way, and AES saves only a few
+points of the board's CPU (see [Measurements](measurements.md#programs)).
+
+The bit-manipulation results come a stage later than VexiiRiscv puts them
+(`--relaxed-bitmanip`, our option). In the first stage they lengthened the
+forwarding path, and the CPU's clock missed 70 MHz by 0.309 ns. The
+extensions took the core from 77% of the FPGA's ALMs to 81%, and the HDMI
+scaler's 148.5 MHz paths then missed by 0.145 ns, so the scaler is built
+without its adaptive scanline filter (`MISTER_DISABLE_ADAPTIVE`). As
+built, every clock meets timing, at 80%.
 
 ## How it was chosen
 
@@ -54,7 +91,8 @@ clock advantage. The 64-bit VexiiRiscv was chosen for:
 - **Room to spare.** 30% of the FPGA leaves plenty for video, sound and the
   rest.
 
-The relaxed options made it slower on both counts, so they stay off.
+The relaxed options made it slower on both counts, so they stay off,
+except our own one for the bit-manipulation results (see below).
 
 Ruled out earlier:
 

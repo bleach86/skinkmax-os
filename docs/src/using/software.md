@@ -64,6 +64,7 @@ And to install when you want them:
 | opentyrian       | Tyrian 2.1 (OpenTyrian); its data downloaded as it installs |
 | abuse            | Abuse; its sound and music downloaded as it installs        |
 | skinkmax-desktop | X.Org with IceWM: see [The desktop](desktop.md)             |
+| ace-of-penguins  | card games, for [the desktop](desktop.md#card-games)        |
 | tcc              | the Tiny C Compiler                                         |
 | micropython      | Python for small machines                                   |
 | mawk             | Thomas Dickey's AWK, as `mawk`                              |

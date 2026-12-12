@@ -33,6 +33,35 @@ The games start from a terminal on the desktop as they do from the
 console. Each takes a screen of its own while it runs, and the desktop
 comes back when you quit.
 
+## Card games
+
+DJ Delorie's [Ace of Penguins](http://www.delorie.com/store/ace/), a set
+of small games for the desktop, is a package of its own:
+
+```
+doas apk add ace-of-penguins
+```
+
+| Command       | Game                                   |
+| ------------- | -------------------------------------- |
+| `solitaire`   | Klondike                               |
+| `freecell`    | FreeCell                               |
+| `spider`      | Spider                                 |
+| `golf`        | Golf                                   |
+| `canfield`    | Canfield                               |
+| `thornq`      | Thornq, Martin Thornquist's solitaire  |
+| `minesweeper` | Minesweeper                            |
+| `mastermind`  | Mastermind                             |
+| `merlin`      | Merlin, a puzzle of nine cells         |
+| `pegged`      | Peg solitaire                          |
+| `taipei`      | Taipei, a mahjong solitaire            |
+| `taipedit`    | Taipei's layout editor                 |
+| `penguins`    | Not a game: it lays out the whole deck |
+
+They're in IceWM's menu, in the Game folder, each named "Penguin" and the
+game, or start them from a terminal. F1 or H shows a game's rules (all
+but Canfield's).
+
 ## Your own session
 
 `startx` runs `~/.xinitrc` if you have one, and IceWM if you don't. To

@@ -13,6 +13,8 @@ screen and keyboard), or from a terminal on [the desktop](desktop.md), as
 a user in the `audio`, `video` and `input` groups (see
 [Add User](skinkmax-config.md#add-user)).
 
+The card games run on the desktop: see [Card games](desktop.md#card-games).
+
 | Game              | Speed, measured on Skink Max                                         |
 | ----------------- | -------------------------------------------------------------------- |
 | Doom              | 35.25 fps in `-timedemo demo1`: Doom's full speed is 35              |

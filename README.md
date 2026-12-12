@@ -3,8 +3,7 @@
 Skink Max is a computer that runs on the [MiSTer FPGA](https://github.com/MiSTer-devel/Wiki_MiSTer/wiki):
 a 64-bit RISC-V CPU with its own video, sound, card slot and input, running
 the stock Linux kernel and [Chimera Linux](https://chimera-linux.org)'s
-userland. Nothing is installed on the MiSTer's side, and `apk upgrade`
-keeps it up to date, the kernel included.
+userland. `apk upgrade` keeps it up to date, the kernel included.
 
 This repository holds its software outside the packages: the boot loader,
 the card image, the hardware tests and the documentation.

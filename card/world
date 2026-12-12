@@ -2,6 +2,7 @@ base-files
 base-bootstrap
 chimera-repo-user
 musl-mallocng
+musl-safety-override
 dinit-chimera
 udev
 procps

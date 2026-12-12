@@ -1,13 +1,13 @@
 # Games
 
-Four games are packaged, so they play as soon as they're installed: three
-with their shareware episode, and Tyrian, which is freeware in full:
+Five games are packaged, so they play as soon as they're installed: three
+with their shareware episode, and Tyrian and Abuse, which are free in full:
 
 ```
-doas apk add fbdoom duke3d rott opentyrian
+doas apk add fbdoom duke3d rott opentyrian abuse
 ```
 
-All four run full screen on the framebuffer, with their music on the
+All five run full screen on the framebuffer, with their music on the
 OPL3 and their sound effects through ALSA. Start them from the console (the
 screen and keyboard), not over SSH, as a user in the `audio`, `video` and
 `input` groups (see [Add User](skinkmax-config.md#add-user)).
@@ -17,6 +17,7 @@ screen and keyboard), not over SSH, as a user in the `audio`, `video` and
 | Doom              | 35.25 fps in `-timedemo demo1`: Doom's full speed is 35              |
 | Rise of the Triad | 33.7 fps over two minutes of its demos: its full speed is 35         |
 | Tyrian            | 34.78 fps over 100 seconds of its first demo: its full speed is 34.8 |
+| Abuse             | 15.07 fps over ten seconds of play: its full speed is 15             |
 
 ## Doom
 
@@ -104,3 +105,36 @@ Removing `tyrian-data` leaves the downloaded files behind. Remove them
 with `doas rm -r /usr/share/games/tyrian`.
 
 Settings and saved games are in `~/.config/opentyrian`.
+
+## Abuse
+
+```
+abuse
+```
+
+[Abuse](https://github.com/Xenoveritas/abuse), Crack dot Com's run and
+gun, which its makers released into the public domain, all but its sound.
+Move with the arrow keys or WASD and aim with the mouse: the left button
+fires, the right one uses your special power and the wheel changes
+weapons. A pad works as well: the d-pad or left stick moves, the right
+stick aims, the right shoulder button fires and the left one uses the
+special power; A is up (jump), B is down, X and Y change weapons, Start
+is Enter and Select is Esc. The first time you play, it asks you to pick
+the darkest grey you can see on your screen.
+
+**The sound effects and music.** These are Bobby Prince's, and weren't
+put in the public domain with the rest of the game: he allows them to be
+copied unchanged, but not clearly in a package. So the `abuse-sfx` package (installed with
+`abuse`) downloads them while it installs: Abuse 0.8's release from
+[abuse.zoy.org](http://abuse.zoy.org/wiki/download), checked and unpacked
+into `/usr/share/games/abuse`. That needs the network. If the download
+fails, the install says so; try again with:
+
+```
+doas apk fix abuse-sfx
+```
+
+Removing `abuse-sfx` leaves the downloaded files behind. Remove them with
+`doas rm -r /usr/share/games/abuse/sfx /usr/share/games/abuse/music`.
+
+Settings and saved games are in `~/.abuse`.

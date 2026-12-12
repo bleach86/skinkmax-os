@@ -62,6 +62,7 @@ And to install when you want them:
 | duke3d      | Duke Nukem 3D (JFDuke3D), with the shareware episode        |
 | rott        | Rise of the Triad (Taradino), with the shareware episode    |
 | opentyrian  | Tyrian 2.1 (OpenTyrian); its data downloaded as it installs |
+| abuse       | Abuse; its sound and music downloaded as it installs        |
 | tcc         | the Tiny C Compiler                                         |
 | micropython | Python for small machines                                   |
 | mawk        | Thomas Dickey's AWK, as `mawk`                              |

@@ -21,9 +21,6 @@ B=$1 CARD=$2 CR=$3 CPORTS=$4 MIRROR=$5
 R=$B/root
 APK="$CR/usr/lib/ld-musl-x86_64.so.1 --library-path $CR/usr/lib $CR/usr/bin/apk"
 
-# The old card's root password, as linux/packages/skinkmax-base had it
-ROOT_HASH='$6$skinkmaxroot$wUgZtNA0evK07GPhOLGtUVHvBs2vLiONVn8nXN.WTa0B66DgD.PomU.OVuHn8NR7SfgYpWcgqraCn3cMHQTuG/'
-
 # The last build's root, whose files only this namespace can remove
 rm -rf -- "${B:?}/root" "${B:?}/boot" "${B:?}/card.img"
 mkdir -p "$B/cache" "$R/usr/lib" "$R/usr/bin" "$R/dev" "$R/proc"
@@ -48,15 +45,20 @@ $MIRROR/user
 $CPORTS/packages/user
 EOF
 A="$APK --root $R --arch riscv64 --keys-dir $CARD/keys --repositories-file $B/repositories --cache-dir $B/cache"
-# musl-mallocng, the system's allocator, needs musl-safety-override, which
-# base-skinkmax provides
+# musl-mallocng, the system's allocator, needs musl-safety-override, our
+# own empty package of that name, listed in world
 # shellcheck disable=SC2046
 $A --initdb add $(cat "$CARD/world")
 
 # The card's own files
 cp "$CARD/fstab" "$R/etc/fstab"
 echo skinkmax > "$R/etc/hostname"
-chroot "$R" usermod -p "$ROOT_HASH" -s /bin/bash root
+# root without a password, as on Raspberry Pi OS: no login by one, at the
+# console or over SSH ("*" matches none, and isn't a locked account, so a
+# key of root's own still works); the first user, made by the first
+# boot's setup (skinkmax-config --first-boot), is the administrator
+chroot "$R" usermod -p '*' -s /bin/bash root
+touch "$R/etc/skinkmax-first-boot"
 # sshd on at boot: the link dinitctl enable makes
 ln -s /usr/lib/dinit.d/sshd "$R/etc/dinit.d/boot.d/sshd"
 

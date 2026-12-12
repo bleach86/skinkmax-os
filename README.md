@@ -57,3 +57,8 @@ for the packages and the card.
   them on GitHub Pages, on each push that changes `docs/`.
 - **Card image** (`.github/workflows/card.yml`): builds the card from the
   published packages. Run by hand, it publishes a release.
+
+## Licence
+
+GPL-3.0-or-later: see [LICENSE](LICENSE). `lib/font8x8_basic.h` is
+Daniel Hepper's public domain 8×8 font.

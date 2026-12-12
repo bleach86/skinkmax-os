@@ -8,8 +8,10 @@
 #                tree and the kernel), which the boot loader loads, and its
 #                picture, SKINKMAX.PIC; and room for files to and from
 #                other computers
-#   partition 2  ext4, the root filesystem, ROOT_DIR's contents, all owned
-#                by root, if ROOT_MiB is given
+#   partition 2  ext4, the root filesystem, ROOT_DIR's contents, if
+#                ROOT_MiB is given: owned as they are when run as root (or
+#                a user namespace's root, as card/mkroot.sh runs it), else
+#                all by root
 #
 # Each filesystem is made in a file of its own (mkfs.fat and mtools; mke2fs
 # -d), and dd puts them into the image at their partitions' places.
@@ -40,11 +42,13 @@ dd if="$TMP/fat" of="$OUT" bs=1M seek=1 conv=notrunc status=none
 if [ "$ROOT" -gt 0 ]; then
 	truncate -s "${ROOT}M" "$TMP/root"
 	mke2fs -q -t ext4 -L skinkmax-root -E root_owner=0:0 -d "$DIR" "$TMP/root"
-	# mke2fs -d keeps the files' owners, here the builder's; everything on
-	# the card belongs to root
-	(cd "$DIR" && find . -mindepth 1) | sed 's|^\.||' | while read -r f; do
-		printf 'sif "%s" uid 0\nsif "%s" gid 0\n' "$f" "$f"
-	done > "$TMP/owners"
-	debugfs -w -f "$TMP/owners" "$TMP/root" >/dev/null 2>&1
+	# mke2fs -d keeps the files' owners. Not root, they're the builder's,
+	# and everything on the card belongs to root
+	if [ "$(id -u)" -ne 0 ]; then
+		(cd "$DIR" && find . -mindepth 1) | sed 's|^\.||' | while read -r f; do
+			printf 'sif "%s" uid 0\nsif "%s" gid 0\n' "$f" "$f"
+		done > "$TMP/owners"
+		debugfs -w -f "$TMP/owners" "$TMP/root" >/dev/null 2>&1
+	fi
 	dd if="$TMP/root" of="$OUT" bs=1M seek=$((1 + FAT)) conv=notrunc status=none
 fi

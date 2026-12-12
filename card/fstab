@@ -1,0 +1,9 @@
+# See fstab(5).
+#
+# The card: the root, and the FAT partition with what the boot loader
+# loads (SKINKMAX.BIN, the kernel hook's). quiet: Chimera's kernel setup
+# copies to /boot with rsync -a, and FAT can't take owners or modes
+#
+# <file system> <dir> <type> <options> <dump> <pass>
+/dev/mmcblk0p2  /      ext4  defaults        0  1
+/dev/mmcblk0p1  /boot  vfat  defaults,quiet  0  2

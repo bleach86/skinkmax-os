@@ -1,0 +1,53 @@
+// The docs site: Starlight, published on GitHub Pages under /skinkmax-os
+// (.github/workflows/docs.yml). The sidebar lists every page, in order.
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+const pages = (dir, names) => names.map((n) => `${dir}/${n}`);
+
+export default defineConfig({
+	site: 'https://bleach86.github.io',
+	base: '/skinkmax-os',
+	integrations: [
+		starlight({
+			title: 'Skink Max',
+			description: 'A RISC-V computer for the MiSTer FPGA, running Linux',
+			logo: { src: './src/assets/skink.png' },
+			favicon: '/favicon.png',
+			social: [
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/bleach86/skinkmax-os' },
+			],
+			customCss: ['./src/styles/skinkmax.css'],
+			components: { ThemeProvider: './src/components/ThemeProvider.astro' },
+			expressiveCode: { themes: ['ayu-dark', 'github-light'] },
+			lastUpdated: false,
+			pagination: true,
+			sidebar: [
+				{
+					label: 'Getting started',
+					items: pages('getting-started', ['what-you-need', 'setting-up', 'first-boot', 'network']),
+				},
+				{
+					label: 'Using Skink Max',
+					items: pages('using', [
+						'basics', 'software', 'settings', 'files', 'desktop', 'games', 'sound',
+						'controllers', 'troubleshooting',
+					]),
+				},
+				{
+					label: 'Programming reference',
+					collapsed: true,
+					items: pages('reference', [
+						'machine', 'address-map', 'booting', 'video', 'card', 'input', 'sound',
+						'clock', 'random', 'serial', 'counters',
+					]),
+				},
+				{
+					label: 'Building it',
+					collapsed: true,
+					items: pages('building', ['core', 'boot-loader', 'packages', 'card-image', 'docs']),
+				},
+			],
+		}),
+	],
+});

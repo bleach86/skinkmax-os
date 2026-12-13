@@ -19,7 +19,7 @@ the card image, the hardware tests and the documentation.
 Download the newest card image, write it to an SD card with balenaEtcher
 or Raspberry Pi Imager, put it in the MiSTer I/O board's slot and load the
 core. The first boot grows the filesystem to fill the card and sets up
-your user. See [Getting started](https://bleach86.github.io/skinkmax-os/getting-started/what-you-need.html).
+your user. See [Getting started](https://bleach86.github.io/skinkmax-os/getting-started/what-you-need/).
 
 ## What's here
 
@@ -27,7 +27,7 @@ your user. See [Getting started](https://bleach86.github.io/skinkmax-os/getting-
 | ---------- | -------------------------------------------------------------------------- |
 | `boot/`    | the boot loader, `boot1.rom`: loads `SKINKMAX.BIN` from the card           |
 | `card/`    | the card image, built from the packages without root (`make`)              |
-| `docs/`    | the documentation, an [mdBook](https://rust-lang.github.io/mdBook/)        |
+| `docs/`    | the documentation, a [Starlight](https://starlight.astro.build) site       |
 | `tools/`   | `mkcard.sh`, which makes the image, and helpers for the tests              |
 | `lib/`     | the toolchain settings and small C library the bare-metal programs share   |
 | `*test/`   | bare-metal tests of the hardware, run in place of the boot loader          |
@@ -48,7 +48,7 @@ The tests:
 The bare-metal programs build with LLVM (clang and ld.lld, 15 or later):
 `make` in the folder gives `build/boot1.rom`, which goes in the core's
 games folder, `games/SkinkMax`. See
-[Building it](https://bleach86.github.io/skinkmax-os/building/packages.html)
+[Building it](https://bleach86.github.io/skinkmax-os/building/packages/)
 for the packages and the card.
 
 ## CI

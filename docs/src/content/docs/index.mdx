@@ -1,0 +1,70 @@
+---
+title: Skink Max
+description: A RISC-V computer for the MiSTer FPGA, running Linux
+template: splash
+hero:
+  tagline: A 64-bit RISC-V computer for the MiSTer FPGA, running Linux from its own SD card.
+  image:
+    file: ../../assets/skink.png
+  actions:
+    - text: Get started
+      link: /skinkmax-os/getting-started/what-you-need/
+      icon: right-arrow
+    - text: Download
+      link: https://github.com/bleach86/skinkmax-os/releases/latest
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Load the Skink Max core and the MiSTer becomes a computer of its own, with
+its own screen, sound, keyboard, mouse and pads. It runs
+[Chimera Linux](https://chimera-linux.org)'s software: a full Linux system,
+kept up to date with `apk upgrade`. Nothing is installed on the MiSTer
+itself, and loading another core puts it back as it was.
+
+<CardGrid>
+	<Card title="A real Linux system" icon="laptop">
+		bash, six consoles, nano and vim, SSH, and thousands of packages, each
+		installed with one command.
+	</Card>
+	<Card title="Games" icon="star">
+		Doom, Duke Nukem 3D, Rise of the Triad, Tyrian and Abuse, with their
+		music on an OPL3 synthesiser rebuilt in the FPGA.
+	</Card>
+	<Card title="A desktop" icon="seti:image">
+		X with the IceWM window manager, when you want windows and a mouse.
+	</Card>
+	<Card title="Its own hardware" icon="setting">
+		A 64-bit RISC-V CPU at 70 MHz, 456 MB of memory, 640×480 video,
+		48 kHz sound, all documented down to the register.
+	</Card>
+</CardGrid>
+
+## The docs
+
+<CardGrid>
+	<LinkCard
+		title="Getting started"
+		description="What you need, writing the card, the first boot and the network."
+		href="/skinkmax-os/getting-started/what-you-need/"
+	/>
+	<LinkCard
+		title="Using Skink Max"
+		description="Software, settings, moving files, the desktop, games, sound and troubleshooting."
+		href="/skinkmax-os/using/basics/"
+	/>
+	<LinkCard
+		title="Programming reference"
+		description="The address map and every device's registers, for code that drives the hardware."
+		href="/skinkmax-os/reference/machine/"
+	/>
+	<LinkCard
+		title="Building it"
+		description="The core, the boot loader, the packages, the card image and these docs."
+		href="/skinkmax-os/building/core/"
+	/>
+</CardGrid>
+
+<small>The skink is jimmiet's [lizard](https://openclipart.org/detail/178417), from Openclipart, in the public domain.</small>

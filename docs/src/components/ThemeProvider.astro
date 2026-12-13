@@ -1,0 +1,21 @@
+---
+// Starlight's ThemeProvider with dark, not the system's choice, as the
+// default: the site's colours are Ayu's dark ones. A first visit stores
+// "dark", so the theme menu shows it; the menu can still pick light or
+// auto.
+---
+
+{/* Inlined to avoid a flash of the wrong theme. */}
+<script is:inline>
+	(() => {
+		let theme = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		if (theme === null) {
+			theme = 'dark';
+			try {
+				localStorage.setItem('starlight-theme', theme);
+			} catch {}
+		}
+		if (!theme) theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>

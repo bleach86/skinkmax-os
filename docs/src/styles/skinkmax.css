@@ -1,0 +1,49 @@
+/* Ayu's dark colours (as mdBook's Ayu theme has them) for the dark theme,
+   the default; Starlight's own light theme with Ayu's orange. This file
+   is outside Starlight's cascade layers, so it wins over them whatever
+   the selectors: the dark colours are scoped to the dark theme. */
+
+:root {
+	--sl-content-width: 54rem;
+}
+
+:root[data-theme='dark'] {
+	--sl-color-accent-low: #3a2a12;
+	--sl-color-accent: #ffb454;
+	--sl-color-accent-high: #ffd39a;
+	--sl-color-white: #f3f4f5;
+	--sl-color-gray-1: #e6e1cf;
+	--sl-color-gray-2: #c5c5c5;
+	--sl-color-gray-3: #8a9199;
+	--sl-color-gray-4: #5c6773;
+	--sl-color-gray-5: #2d3640;
+	--sl-color-gray-6: #14191f;
+	--sl-color-black: #0f1419;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #ffe6c7;
+	--sl-color-accent: #b35f00;
+	--sl-color-accent-high: #6b3800;
+}
+
+/* Register tables: full width, offsets and names on one line */
+.sl-markdown-content table {
+	display: table;
+	width: 100%;
+}
+
+.sl-markdown-content td:first-child code {
+	white-space: nowrap;
+}
+
+/* The landing page's cards: one colour, not Starlight's rainbow */
+.card {
+	--sl-card-border: var(--sl-color-accent);
+	--sl-card-bg: var(--sl-color-accent-low);
+}
+
+/* The landing page's skink */
+.hero img {
+	max-width: 22rem;
+}

@@ -1,0 +1,32 @@
+---
+title: "Address map"
+---
+
+| Address     | Size   | What                                     |
+| ----------- | ------ | ---------------------------------------- |
+| 0x0200_0000 | 64 KB  | CLINT: see [The machine](/skinkmax-os/reference/machine/#interrupts-and-the-timer) |
+| 0x0C00_0000 | 64 MB  | PLIC: see [The machine](/skinkmax-os/reference/machine/#interrupts-and-the-timer)  |
+| 0x1000_0000 | 4 KB each | the devices, below                    |
+| 0x6000_0000 | 128 MB | video memory                             |
+| 0x8000_0000 | 456 MB | RAM                                      |
+
+There's nothing at 0x0000_0000: the CPU starts in RAM (see
+[Booting](/skinkmax-os/reference/booting/)).
+
+## Devices
+
+| Address     | Device                                   | PLIC source | Device tree           | Linux driver      |
+| ----------- | ---------------------------------------- | ----------- | --------------------- | ----------------- |
+| 0x1000_0000 | [the log, timebase and reset](/skinkmax-os/reference/booting/#the-system-registers) | none | none            | none              |
+| 0x1000_1000 | [video](/skinkmax-os/reference/video/)                        | 1           | `skinkmax,video`      | `skinkmax_fb`     |
+| 0x1000_2000 | [the card](/skinkmax-os/reference/card/)                      | 2           | `skinkmax,sd`         | `skinkmax_sd`     |
+| 0x1000_3000 | [the clock](/skinkmax-os/reference/clock/)                    | 3           | `google,goldfish-rtc` | `rtc-goldfish`    |
+| 0x1000_4000 | [the keyboard](/skinkmax-os/reference/input/#the-keyboard)    | 4           | `altr,ps2-1.0`        | `altera_ps2`, `atkbd` |
+| 0x1000_5000 | [the mouse and pads](/skinkmax-os/reference/input/#the-mouse-and-pads) | 5  | `skinkmax,input`      | `skinkmax_input`  |
+| 0x1000_6000 | [sound](/skinkmax-os/reference/sound/)                        | 6           | `skinkmax,sound`      | `skinkmax_sound`  |
+| 0x1000_7000 | [random numbers](/skinkmax-os/reference/random/)              | none        | `skinkmax,rng`        | `skinkmax_rng`    |
+| 0x1000_8000 | [the serial port](/skinkmax-os/reference/serial/)             | 7           | `snps,dw-apb-uart`    | `8250_dw`         |
+| 0x1000_9000 | [memory counters](/skinkmax-os/reference/counters/)           | none        | none                  | none              |
+| 0x1000_A000 | [the OPL3](/skinkmax-os/reference/sound/#the-opl3)            | 8           | `skinkmax,opl3`       | `skinkmax_opl3`   |
+
+The rest of 0x1000_0000–0x1FFF_FFFF faults.

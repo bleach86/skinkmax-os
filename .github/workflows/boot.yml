@@ -1,0 +1,36 @@
+# The boot loader, boot/: built on a push that changes it, to check it
+# still builds and still fits the core's 16 KB copy of boot1.rom, which a
+# reboot replays (docs/src/hardware/booting.md). It's published with each
+# card release (card.yml).
+
+name: Boot loader
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "boot/**"
+      - "lib/**"
+      - ".github/workflows/boot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  boot:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install LLVM
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends clang-19 lld-19 llvm-19
+
+      - name: Build the boot loader
+        run: |
+          make -C boot
+          size=$(stat -c %s boot/build/boot1.rom)
+          echo "boot1.rom: $size bytes"
+          test "$size" -le 16384

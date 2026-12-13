@@ -4,9 +4,10 @@
 #
 # Run by hand (Actions → Card image → Run workflow), it publishes the
 # image as a release, tagged card-YEAR-MONTH-DAY (with .2, .3... for more
-# the same day), with the list of what's installed and the checksums. On a
-# push that changes how the card is made, it's only built, to check it
-# still builds.
+# the same day), with the boot loader (boot1.rom, built from boot/ here),
+# the list of what's installed and the checksums. On a push that changes how
+# the card is made, it's only built, to check it still builds (boot.yml
+# checks the boot loader).
 
 name: Card image
 
@@ -47,7 +48,7 @@ jobs:
         run: |
           sudo rm -f /var/lib/man-db/auto-update
           sudo apt-get update
-          sudo apt-get install --no-install-recommends qemu-user-static uidmap mtools dosfstools fdisk e2fsprogs zip
+          sudo apt-get install --no-install-recommends qemu-user-static uidmap mtools dosfstools fdisk e2fsprogs zip clang-19 lld-19 llvm-19
 
       # the packages' riscv64 programs run in the card's root by chroot, so
       # binfmt_misc must open qemu when registered (the F flag), not look
@@ -71,6 +72,15 @@ jobs:
       - name: Build the card
         run: make -C card APK="$PWD/apk-x86_64.static" SKINKMAX_REPO="$SKINKMAX_REPO"
 
+      # It has to fit the core's 16 KB copy of boot1.rom, which a reboot
+      # replays
+      - name: Build the boot loader
+        run: |
+          make -C boot
+          size=$(stat -c %s boot/build/boot1.rom)
+          echo "boot1.rom: $size bytes"
+          test "$size" -le 16384
+
       - name: Publish a release
         if: github.event_name == 'workflow_dispatch'
         env:
@@ -91,10 +101,13 @@ jobs:
           mv card/build/card.img "$name.img"
           zip -q -9 "out/$name.zip" "$name.img"
           cp card/build/packages.txt out/packages.txt
-          (cd out && sha256sum "$name.zip" packages.txt > SHA256SUMS)
+          cp boot/build/boot1.rom out/boot1.rom
+          (cd out && sha256sum "$name.zip" boot1.rom packages.txt > SHA256SUMS)
           kernel=$(sed -n 's/^linux-skinkmax-//p' out/packages.txt)
           gh release create "$tag" out/* --target "$GITHUB_SHA" --title "Skink Max card, ${tag#card-}" --notes-file - <<EOF
-          A whole card for the Skink Max core: write \`$name.zip\` to an SD card with balenaEtcher, Raspberry Pi Imager ("Use custom") or \`unzip -p $name.zip | dd of=/dev/sdX bs=4M conv=fsync\`, or unzip it, put \`$name.img\` in \`games/SkinkMax\` on the MiSTer and mount it from the core's OSD. The first boot grows the root filesystem to fill the card and sets up your user. See [the docs](https://${{ github.repository_owner }}.github.io/skinkmax-os/getting-started/the-card.html).
+          A whole card for the Skink Max core: write \`$name.zip\` to an SD card with balenaEtcher, Raspberry Pi Imager ("Use custom") or \`unzip -p $name.zip | dd of=/dev/sdX bs=4M conv=fsync\`, or unzip it, put \`$name.img\` in \`games/SkinkMax\` on the MiSTer and mount it from the core's OSD. The first boot grows the root filesystem to fill the card and sets up your user. See [the docs](https://${{ github.repository_owner }}.github.io/skinkmax-os/getting-started/setting-up/).
+
+          \`boot1.rom\` is the boot loader the core starts: it goes in \`games/SkinkMax\` on the MiSTer, beside the image if you use one.
 
           Kernel $kernel. \`packages.txt\` lists every package on it. A running card keeps itself up to date with \`doas apk update && doas apk upgrade\`, so a new card is only needed to start again.
           EOF

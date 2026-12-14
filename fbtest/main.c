@@ -7,8 +7,11 @@
 //    each size (byte, half, word) in one word, read back as a whole word.
 // 2. The frame rate: vblanks counted against mtime.
 // 3. A test card in each mode: XRGB8888, RGB565 and 8-bit indexed at
-//    640x480, then indexed at 320x240 and 320x200, doubled. Each is drawn in
-//    RAM and copied to the SDRAM (that copy timed), then shown.
+//    640x480, then indexed at 320x240 and 320x200, doubled. Then in the
+//    400-line frame at 70 Hz: indexed 320x400 (each line once), indexed
+//    640x400, RGB565 640x350 and indexed 320x200, doubled; and that frame's
+//    rate. Each is drawn in RAM and copied to the SDRAM (that copy timed),
+//    then shown.
 // 4. Page flipping: a square bouncing round a 320x240 indexed screen, drawn
 //    into the hidden one of two buffers each frame and flipped at vblank.
 //
@@ -153,13 +156,13 @@ static void wait_vblank(void)
 	}
 }
 
-static void frame_rate(void)
+static void frame_rate(const char *frame)
 {
 	wait_vblank();
 	uint64_t t0 = now();
 	for (int i = 0; i < RATE_VBL; i++) wait_vblank();
 	uint64_t ticks = now() - t0;
-	log_printf("Frame rate: ");
+	log_printf("Frame rate, %s: ", frame);
 	print_fixed2(RATE_VBL * timebase * 100 / ticks);
 	log_printf(" Hz (%d vblanks)\n", RATE_VBL);
 }
@@ -312,13 +315,18 @@ static void hold(void)
 struct card {
 	const char *name;
 	unsigned fmt, doubled, lines;
+	unsigned more;   // MODE's other bits: VIDEO_LINES_ONCE, VIDEO_70HZ
 };
 static const struct card cards[] = {
-	{"XRGB8888 640x480", VIDEO_XRGB8888, 0, 480},
-	{"RGB565 640x480", VIDEO_RGB565, 0, 480},
-	{"Indexed 640x480", VIDEO_C8, 0, 480},
-	{"Indexed 320x240", VIDEO_C8, 1, 240},
-	{"Indexed 320x200", VIDEO_C8, 1, 200},
+	{"XRGB8888 640x480", VIDEO_XRGB8888, 0, 480, 0},
+	{"RGB565 640x480", VIDEO_RGB565, 0, 480, 0},
+	{"Indexed 640x480", VIDEO_C8, 0, 480, 0},
+	{"Indexed 320x240", VIDEO_C8, 1, 240, 0},
+	{"Indexed 320x200", VIDEO_C8, 1, 200, 0},
+	{"Indexed 320x400 70 Hz", VIDEO_C8, 1, 400, VIDEO_LINES_ONCE | VIDEO_70HZ},
+	{"Indexed 640x400 70 Hz", VIDEO_C8, 0, 400, VIDEO_70HZ},
+	{"RGB565 640x350 70 Hz", VIDEO_RGB565, 0, 350, VIDEO_70HZ},
+	{"Indexed 320x200 70 Hz", VIDEO_C8, 1, 200, VIDEO_70HZ},
 };
 #define NCARDS (sizeof cards / sizeof cards[0])
 
@@ -333,7 +341,7 @@ static void show_card(const struct card *c, int report)
 	uint64_t t0 = now();
 	copy_out(screen, DRAW_BUF, bytes);
 	uint64_t us = us_since(t0);
-	show(c->fmt | (c->doubled ? VIDEO_DOUBLED : 0), screen, s.pitch, s.h);
+	show(c->fmt | (c->doubled ? VIDEO_DOUBLED : 0) | c->more, screen, s.pitch, s.h);
 	if (report) {
 		log_printf("%s: %luK copied in ", c->name, (uint64_t)bytes >> 10);
 		print_fixed2(us / 10);
@@ -386,10 +394,11 @@ int main(void)
 	log_printf("\n");
 
 	set_palette();
-	frame_rate();
+	frame_rate("640x480's");
 	log_printf("\n");
 
 	for (unsigned i = 0; i < NCARDS; i++) show_card(&cards[i], 1);
+	frame_rate("the 400-line one");   // the last card's
 	flipping(1);
 	log_printf("\nDone.\n");
 

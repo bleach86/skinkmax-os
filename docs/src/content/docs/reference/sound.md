@@ -2,8 +2,8 @@
 title: "Sound"
 ---
 
-Two devices, mixed into the MiSTer's audio output: the sound device,
-which plays samples, and the OPL3.
+Three devices, mixed into the MiSTer's audio output: the sound device,
+which plays samples, the OPL3 and the GUS.
 
 ## The sound device
 
@@ -65,3 +65,69 @@ Writes go into a FIFO of 64; while it's full, the store waits. So no
 delays are needed between writes, as they are on the real chip. Clear the
 timer interrupt through bank 0 register 4, as on the real chip. A reset
 resets the chip. The clip counters count from power-up and wrap.
+
+## The GUS
+
+The Gravis Ultrasound's GF1 chip, rebuilt in the FPGA (nukeykt's
+[LPC-GUS](https://github.com/nukeykt/LPC-GUS)): 32 voices playing 8- or
+16-bit samples from the card's own 1 MB of memory. Its output is mixed with
+the sound device's and the OPL3's.
+
+**Base:** 0x1000_B000. **Memory:** 0x67F0_0000, 1 MB. **Interrupt:** PLIC
+source 9. **Linux:** `skinkmax_gus` (`skinkmax,gus`), which gives
+`/dev/gus`.
+
+The registers are the GF1's, as in Gravis's UltraSound SDK. The ports are
+bytes of the page, as an ISA card has them at 0x240 and 0x340:
+
+| Offset | Port  | What |
+| ------ | ----- | ---- |
+| 0x00 | 0x240 | mixer control, write only: bit 3 lets the IRQ out; the other bits do nothing |
+| 0x06 | 0x246 | IRQ status |
+| 0x08 | 0x248 | timer control |
+| 0x09 | 0x249 | timer data |
+| 0x0A, 0x0C, 0x0E | 0x24A, 0x24C, 0x24E | the GF1's registers at those ports |
+| 0x12 | 0x342 | voice select |
+| 0x13 | 0x343 | register select |
+| 0x14 | 0x344 | data, low byte; reads of the 8-bit registers 0x41, 0x45 and 0x4C |
+| 0x15 | 0x345 | data, high byte, or an 8-bit register |
+| 0x17 | 0x347 | memory: the byte at the address in registers 0x43 and 0x44 |
+
+The ports take 8-bit accesses only. Other offsets fault.
+
+The chip runs at 9.8784 MHz: with 14 voices it plays at 44.1 kHz. It
+starts held in reset. To start it, write register 0x4C three times: 0,
+then 1, then 3 (DAC on) or 7 (DAC and IRQs on).
+
+The chip has no DMA. Load samples through port 0x347, or write them to the
+memory at 0x67F0_0000, where byte n is the chip's address n. The chip
+sees what's written there once it's started: write samples while it's held
+in reset, or reset and start it afterwards.
+
+### /dev/gus
+
+One program at a time; another open fails with `EBUSY`. Opening and
+closing it hold the chip in reset with its IRQ off.
+
+| Call | What |
+| ---- | ---- |
+| `mmap`, shared | offset 0: the ports' page. Offset 4096 on: the memory. 4096 + 1 MB from offset 0 maps both |
+| `read`, 4 bytes | waits for the IRQ and gives the count so far; `poll` waits for it too |
+| `write`, 4 bytes | nonzero lets the IRQ out, zero stops it |
+
+When the IRQ comes, the driver clears the mixer control's bit 3. Clear the
+IRQ's cause, then write 1.
+
+### Voice IRQs
+
+A voice with control bit 5 set raises the IRQ at the end of its sample or
+loop and sets control bit 7. Handle it in this order:
+
+1. Read the IRQ status (0x246).
+2. For each voice with bits 5 and 7 set, write its control with bit 7
+   clear, twice, with a few port reads between: one write can be lost.
+3. Read register 0x8F until bits 7 and 6 are both set.
+4. Write 1 to `/dev/gus`.
+
+If 0x8F is read before bit 7 is cleared, the chip can raise the same
+voice's IRQ again.

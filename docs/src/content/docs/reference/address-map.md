@@ -7,7 +7,8 @@ title: "Address map"
 | 0x0200_0000 | 64 KB  | CLINT: see [The machine](/skinkmax-os/reference/machine/#interrupts-and-the-timer) |
 | 0x0C00_0000 | 64 MB  | PLIC: see [The machine](/skinkmax-os/reference/machine/#interrupts-and-the-timer)  |
 | 0x1000_0000 | 4 KB each | the devices, below                    |
-| 0x6000_0000 | 128 MB | video memory                             |
+| 0x6000_0000 | 127 MB | video memory                             |
+| 0x67F0_0000 | 1 MB   | [the GUS's memory](/skinkmax-os/reference/sound/#the-gus) |
 | 0x8000_0000 | 456 MB | RAM                                      |
 
 There's nothing at 0x0000_0000: the CPU starts in RAM (see
@@ -28,5 +29,6 @@ There's nothing at 0x0000_0000: the CPU starts in RAM (see
 | 0x1000_8000 | [the serial port](/skinkmax-os/reference/serial/)             | 7           | `snps,dw-apb-uart`    | `8250_dw`         |
 | 0x1000_9000 | [memory counters](/skinkmax-os/reference/counters/)           | none        | none                  | none              |
 | 0x1000_A000 | [the OPL3](/skinkmax-os/reference/sound/#the-opl3)            | 8           | `skinkmax,opl3`       | `skinkmax_opl3`   |
+| 0x1000_B000 | [the GUS](/skinkmax-os/reference/sound/#the-gus)              | 9           | `skinkmax,gus`        | `skinkmax_gus`    |
 
 The rest of 0x1000_0000–0x1FFF_FFFF faults.

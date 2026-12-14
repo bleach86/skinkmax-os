@@ -2,8 +2,8 @@
 title: "Games"
 ---
 
-Five games are packaged. They run at or near their full speed, with their
-music on the OPL3 synthesiser:
+Six games are packaged. They run at or near their full speed, with their
+music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave Story:
 
 | Game                | Package      | Command      | Comes with                          |
 | ------------------- | ------------ | ------------ | ----------------------------------- |
@@ -12,11 +12,12 @@ music on the OPL3 synthesiser:
 | Rise of the Triad   | `rott`       | `rott`       | the shareware episode               |
 | Tyrian 2.1          | `opentyrian` | `opentyrian` | the whole game, downloaded as it installs |
 | Abuse               | `abuse`      | `abuse`      | the whole game; its sound downloaded as it installs |
+| Cave Story          | `cavestory`  | `cavestory`  | the whole game, downloaded as it installs |
 
 Install the ones you want:
 
 ```
-doas apk add fbdoom duke3d rott opentyrian abuse
+doas apk add fbdoom duke3d rott opentyrian abuse cavestory
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -93,12 +94,44 @@ The first time it runs, it asks you to pick the darkest grey you can see.
 
 Settings and saved games are in `~/.abuse`.
 
+## Cave Story
+
+The game is freeware, but its data can't be shipped in a package, so
+installing `cavestory` downloads it from
+[cavestory.one](https://www.cavestory.one). If that failed:
+
+```
+doas apk fix cavestory-data
+```
+
+The arrow keys move, Z jumps, X fires, A and S change weapons, Q opens the
+inventory, W the map, and Esc the menu. A pad works once you give it its
+buttons in the menu's Options, Controls.
+
+Settings and saved games are in `~/.local/share/nxengine`.
+
+## Second Reality
+
+Future Crew's 1993 demo is packaged too:
+
+```
+doas apk add secondreality
+secondreality
+```
+
+It plays in VGA's 400-line modes at 70 Hz, as it did on a PC (see
+[Video](/skinkmax-os/reference/video/) for what that needs of an HDMI
+screen), with its music on the Gravis Ultrasound. Esc quits; at the end
+it scrolls its closing text until you do. `secondreality 2` to
+`secondreality 5` start further in.
+
 ## Removing the downloaded data
 
-Removing `opentyrian` or `abuse` leaves the downloaded files behind. To
-remove them as well:
+Removing `opentyrian`, `abuse` or `cavestory` leaves the downloaded files
+behind. To remove them as well:
 
 ```
 doas rm -r /usr/share/games/tyrian
 doas rm -r /usr/share/games/abuse/sfx /usr/share/games/abuse/music
+doas rm -r /usr/share/games/cavestory
 ```

@@ -33,7 +33,7 @@ The CPU starts at 0x8000_0000 in machine mode.
 | Region      | Size   | Cached | Executable | What                       |
 | ----------- | ------ | ------ | ---------- | -------------------------- |
 | 0x8000_0000 | 456 MB | yes    | yes        | RAM                        |
-| 0x6000_0000 | 128 MB | no     | no         | video memory (the SDRAM)   |
+| 0x6000_0000 | 128 MB | no     | no         | the SDRAM: video memory and the GUS's |
 | 0x1000_0000 | 256 MB | no     | no         | devices                    |
 | 0x0C00_0000 | 64 MB  | no     | no         | PLIC                       |
 | 0x0200_0000 | 64 KB  | no     | no         | CLINT                      |
@@ -96,3 +96,4 @@ sources are level-triggered.
 | 6 | [sound](/skinkmax-os/reference/sound/) |
 | 7 | [the serial port](/skinkmax-os/reference/serial/) |
 | 8 | [the OPL3](/skinkmax-os/reference/sound/#the-opl3) |
+| 9 | [the GUS](/skinkmax-os/reference/sound/#the-gus) |

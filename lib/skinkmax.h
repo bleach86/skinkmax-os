@@ -28,6 +28,8 @@
 #define VIDEO_XRGB8888 2u
 #define VIDEO_DOUBLED  4u
 #define VIDEO_ON       8u
+#define VIDEO_LINES_ONCE 16u
+#define VIDEO_70HZ     32u
 
 // The card's SPI controller (rtl/skinkmax_spi.sv), SiFive's registers
 #define SPI_BASE      0x10002000ul

@@ -3,13 +3,15 @@ title: "Sound"
 ---
 
 Sound comes out wherever the MiSTer's sound goes: HDMI, or the I/O
-board's audio jack. Skink Max has two sound devices, both mixed into it:
+board's audio jack. Skink Max has three sound devices, all mixed into it:
 
 - **The sound card:** 48 kHz stereo. Programs that play sound on Linux
   (through ALSA) play through it.
 - **The OPL3:** a Yamaha YMF262 FM synthesiser, the chip on Sound Blaster
   cards, rebuilt in the FPGA. The games play their music on it, and it can
   play MIDI files.
+- **The GUS:** a Gravis Ultrasound's GF1, which plays 32 voices of samples
+  from its own memory, for programs written for it.
 
 ## Volume and playing sound
 

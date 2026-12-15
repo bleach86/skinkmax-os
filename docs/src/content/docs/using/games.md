@@ -2,12 +2,13 @@
 title: "Games"
 ---
 
-Nine games are packaged. They run at or near their full speed, with their
+Ten games are packaged. They run at or near their full speed, with their
 music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave Story
 and The Ur-Quan Masters:
 
 | Game                | Package      | Command      | Comes with                          |
 | ------------------- | ------------ | ------------ | ----------------------------------- |
+| Wolfenstein 3D      | `wolf3d`     | `wolf3d`     | the shareware episode               |
 | Doom                | `fbdoom`     | `fbdoom`     | the shareware episode               |
 | Duke Nukem 3D       | `duke3d`     | `duke3d`     | the shareware episode               |
 | Rise of the Triad   | `rott`       | `rott`       | the shareware episode               |
@@ -21,7 +22,7 @@ and The Ur-Quan Masters:
 Install the ones you want:
 
 ```
-doas apk add fbdoom duke3d rott heretic hexen opentyrian abuse cavestory urquan
+doas apk add wolf3d fbdoom duke3d rott heretic hexen opentyrian abuse cavestory urquan
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -31,9 +32,22 @@ Users made by the first boot or by skinkmax-config can play them. A user
 added another way needs the groups for sound, the screen and the pads:
 see [Users](/skinkmax-os/using/settings/#users).
 
-For the full versions of Doom, Duke Nukem 3D, Rise of the Triad,
-Heretic and Hexen, copy your own game files in as below: copy them over
+For the full versions of Wolfenstein 3D, Doom, Duke Nukem 3D, Rise of
+the Triad, Heretic and Hexen, copy your own game files in as below: copy them over
 the network or on the card (see [Moving files](/skinkmax-os/using/files/)).
+
+## Wolfenstein 3D
+
+For the full game, copy its `.WL6` files into
+`~/.local/share/games/wolf3d`; `wolf3d` plays it in place of the
+shareware. Spear of Destiny's `.SOD` files go there too; start it with
+`wolf3d --game sod`.
+
+Its sound is a PC's with an AdLib and a Sound Blaster: the music and
+sound effects on the OPL3, the voices and gunfire on the Gravis
+Ultrasound.
+
+Settings and saved games are in `~/.local/share/intenseflow`.
 
 ## Doom
 

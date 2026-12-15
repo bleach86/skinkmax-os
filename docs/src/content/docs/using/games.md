@@ -2,7 +2,7 @@
 title: "Games"
 ---
 
-Ten games are packaged. They run at or near their full speed, with their
+Eleven games are packaged. They run at or near their full speed, with their
 music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave Story
 and The Ur-Quan Masters:
 
@@ -14,6 +14,7 @@ and The Ur-Quan Masters:
 | Rise of the Triad   | `rott`       | `rott`       | the shareware episode               |
 | Heretic             | `heretic`    | `heretic`    | the shareware episode               |
 | Hexen               | `hexen`      | `hexen`      | the four-level demo, downloaded as it installs |
+| Strife              | `strife`     | `strife`     | nothing: it needs your own game files |
 | Tyrian 2.1          | `opentyrian` | `opentyrian` | the whole game, downloaded as it installs |
 | Abuse               | `abuse`      | `abuse`      | the whole game; its sound downloaded as it installs |
 | Cave Story          | `cavestory`  | `cavestory`  | the whole game, downloaded as it installs |
@@ -22,7 +23,7 @@ and The Ur-Quan Masters:
 Install the ones you want:
 
 ```
-doas apk add wolf3d fbdoom duke3d rott heretic hexen opentyrian abuse cavestory urquan
+doas apk add wolf3d fbdoom duke3d rott heretic hexen strife opentyrian abuse cavestory urquan
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -93,6 +94,20 @@ Both are played with the keyboard and mouse; pads aren't supported. As
 well as Doom's keys: `[` and `]` pick from the inventory and Enter uses
 it, Page Down, Delete and End look up, down and ahead, and Page Up,
 Insert and Home fly up, down and level. In Hexen, `/` jumps.
+
+Settings and saved games are in `~/.local/share/chocolate-doom`.
+
+## Strife
+
+Strife needs the full game's `strife1.wad` and `voices.wad` (its spoken
+dialogue): Strife: Veteran Edition, sold on Steam and GOG, has both in
+its folder. Copy them into `~/.local/share/games/doom`. Its shareware
+demo isn't a version Chocolate Strife plays.
+
+As well as Doom's keys: A jumps, Page Up and Page Down look up and
+down, Insert and Delete pick from the inventory, Enter uses it and
+Backspace drops it, H uses a health item, W shows your mission and K
+your keys.
 
 Settings and saved games are in `~/.local/share/chocolate-doom`.
 

@@ -2,22 +2,26 @@
 title: "Games"
 ---
 
-Six games are packaged. They run at or near their full speed, with their
-music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave Story:
+Nine games are packaged. They run at or near their full speed, with their
+music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave Story
+and The Ur-Quan Masters:
 
 | Game                | Package      | Command      | Comes with                          |
 | ------------------- | ------------ | ------------ | ----------------------------------- |
 | Doom                | `fbdoom`     | `fbdoom`     | the shareware episode               |
 | Duke Nukem 3D       | `duke3d`     | `duke3d`     | the shareware episode               |
 | Rise of the Triad   | `rott`       | `rott`       | the shareware episode               |
+| Heretic             | `heretic`    | `heretic`    | the shareware episode               |
+| Hexen               | `hexen`      | `hexen`      | the four-level demo, downloaded as it installs |
 | Tyrian 2.1          | `opentyrian` | `opentyrian` | the whole game, downloaded as it installs |
 | Abuse               | `abuse`      | `abuse`      | the whole game; its sound downloaded as it installs |
 | Cave Story          | `cavestory`  | `cavestory`  | the whole game, downloaded as it installs |
+| The Ur-Quan Masters | `urquan`     | `urquan`     | the whole game                      |
 
 Install the ones you want:
 
 ```
-doas apk add fbdoom duke3d rott opentyrian abuse cavestory
+doas apk add fbdoom duke3d rott heretic hexen opentyrian abuse cavestory urquan
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -27,8 +31,8 @@ Users made by the first boot or by skinkmax-config can play them. A user
 added another way needs the groups for sound, the screen and the pads:
 see [Users](/skinkmax-os/using/settings/#users).
 
-For the full versions of Doom, Duke Nukem 3D and
-Rise of the Triad, copy your own game files in as below: copy them over
+For the full versions of Doom, Duke Nukem 3D, Rise of the Triad,
+Heretic and Hexen, copy your own game files in as below: copy them over
 the network or on the card (see [Moving files](/skinkmax-os/using/files/)).
 
 ## Doom
@@ -56,6 +60,27 @@ For the full game (The Dark War), copy its `DARKWAR.WAD`, `DARKWAR.RTL`,
 `DARKWAR.RTC` and `REMOTE1.RTS` into `~/.local/share/games/rott`.
 
 Settings and saved games are in `~/.local/share/taradino`.
+
+## Heretic and Hexen
+
+Hexen's demo can't be shipped in a package, so installing `hexen`
+downloads it from [idgames](https://www.gamers.org/pub/idgames/idstuff/hexen/).
+If that failed:
+
+```
+doas apk fix hexen-demo
+```
+
+For the full games, copy `heretic.wad` or `hexen.wad` into
+`~/.local/share/games/doom`. That folder is searched before the
+shareware's and the demo's.
+
+Both are played with the keyboard and mouse; pads aren't supported. As
+well as Doom's keys: `[` and `]` pick from the inventory and Enter uses
+it, Page Down, Delete and End look up, down and ahead, and Page Up,
+Insert and Home fly up, down and level. In Hexen, `/` jumps.
+
+Settings and saved games are in `~/.local/share/chocolate-doom`.
 
 ## Tyrian
 
@@ -110,6 +135,17 @@ buttons in the menu's Options, Controls.
 
 Settings and saved games are in `~/.local/share/nxengine`.
 
+## The Ur-Quan Masters
+
+The free release of Star Control II. Its music and sound effects play
+on the Gravis Ultrasound, as on DOS. Pads work as soon as they're
+plugged in; keys and buttons can be changed in the game's Setup.
+
+Battles zoom in steps, as on the PC. Setup offers the 3DO version's
+smooth zoom, but it stalls battles here, so leave it on PC.
+
+Settings and saved games are in `~/.uqm`.
+
 ## Second Reality
 
 Future Crew's 1993 demo is packaged too:
@@ -127,11 +163,12 @@ it scrolls its closing text until you do. `secondreality 2` to
 
 ## Removing the downloaded data
 
-Removing `opentyrian`, `abuse` or `cavestory` leaves the downloaded files
-behind. To remove them as well:
+Removing `opentyrian`, `abuse`, `cavestory` or `hexen` leaves the
+downloaded files behind. To remove them as well:
 
 ```
 doas rm -r /usr/share/games/tyrian
 doas rm -r /usr/share/games/abuse/sfx /usr/share/games/abuse/music
 doas rm -r /usr/share/games/cavestory
+doas rm -r /usr/share/games/hexen
 ```

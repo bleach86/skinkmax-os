@@ -2,12 +2,13 @@
 title: "Games"
 ---
 
-Eleven games are packaged. They run at or near their full speed, with their
+Twelve games are packaged. They run at or near their full speed, with their
 music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave Story
 and The Ur-Quan Masters:
 
 | Game                | Package      | Command      | Comes with                          |
 | ------------------- | ------------ | ------------ | ----------------------------------- |
+| Commander Keen 4    | `keen4`      | `keen4`      | the shareware episode               |
 | Wolfenstein 3D      | `wolf3d`     | `wolf3d`     | the shareware episode               |
 | Doom                | `fbdoom`     | `fbdoom`     | the shareware episode               |
 | Duke Nukem 3D       | `duke3d`     | `duke3d`     | the shareware episode               |
@@ -23,7 +24,7 @@ and The Ur-Quan Masters:
 Install the ones you want:
 
 ```
-doas apk add wolf3d fbdoom duke3d rott heretic hexen strife opentyrian abuse cavestory urquan
+doas apk add keen4 wolf3d fbdoom duke3d rott heretic hexen strife opentyrian abuse cavestory urquan
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -33,9 +34,29 @@ Users made by the first boot or by skinkmax-config can play them. A user
 added another way needs the groups for sound, the screen and the pads:
 see [Users](/skinkmax-os/using/settings/#users).
 
-For the full versions of Wolfenstein 3D, Doom, Duke Nukem 3D, Rise of
-the Triad, Heretic and Hexen, copy your own game files in as below: copy them over
-the network or on the card (see [Moving files](/skinkmax-os/using/files/)).
+For the full versions of Commander Keen 4, Wolfenstein 3D, Doom, Duke
+Nukem 3D, Rise of the Triad, Heretic and Hexen, copy your own game files
+in as below: copy them over the network or on the card (see [Moving files](/skinkmax-os/using/files/)).
+
+## Commander Keen 4
+
+Secret of the Oracle, the first episode of Goodbye, Galaxy!, played by
+Omnispeak. For the full game, copy its `GAMEMAPS.CK4`, `EGAGRAPH.CK4`
+and `AUDIO.CK4` into `~/.local/share/games/keen4`; `keen4` plays it in
+place of the shareware. They must be Apogee's version 1.4: Omnispeak
+doesn't play FormGen's.
+
+The arrow keys move, Ctrl jumps, Alt pogoes, Space fires and Enter
+shows the status screen; F5 and F9 save and load quickly. With a pad:
+the d-pad or left stick moves, A jumps, B pogoes, X fires, Back shows
+the status screen and Y opens the menu. Keys and buttons can be
+changed in the menu's Configure.
+
+Its music and sound effects are on the OPL3, as with an AdLib; if you
+pick the PC speaker for the effects, they play on the Gravis
+Ultrasound.
+
+Settings and saved games are in `~/.local/share/omnispeak`.
 
 ## Wolfenstein 3D
 

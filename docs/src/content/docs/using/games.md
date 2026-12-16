@@ -2,9 +2,9 @@
 title: "Games"
 ---
 
-Twelve games are packaged. They run at or near their full speed, with their
-music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave Story
-and The Ur-Quan Masters:
+Fourteen games are packaged. They run at or near their full speed, with
+their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
+Story and The Ur-Quan Masters:
 
 | Game                | Package      | Command      | Comes with                          |
 | ------------------- | ------------ | ------------ | ----------------------------------- |
@@ -20,11 +20,13 @@ and The Ur-Quan Masters:
 | Abuse               | `abuse`      | `abuse`      | the whole game; its sound downloaded as it installs |
 | Cave Story          | `cavestory`  | `cavestory`  | the whole game, downloaded as it installs |
 | The Ur-Quan Masters | `urquan`     | `urquan`     | the whole game                      |
+| Ultima IV           | `xu4`        | `xu4`        | nothing: it needs your own game files |
+| NetHack             | `nethack`    | `nethack`    | the whole game                      |
 
 Install the ones you want:
 
 ```
-doas apk add keen4 wolf3d fbdoom duke3d rott heretic hexen strife opentyrian abuse cavestory urquan
+doas apk add keen4 wolf3d fbdoom duke3d rott heretic hexen strife opentyrian abuse cavestory urquan xu4 nethack
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -195,6 +197,34 @@ Battles zoom in steps, as on the PC. Setup offers the 3DO version's
 smooth zoom, but it stalls battles here, so leave it on PC.
 
 Settings and saved games are in `~/.uqm`.
+
+## Ultima IV
+
+Quest of the Avatar, played by xu4. It needs the DOS version's files,
+the folder with `AVATAR.EXE` in it: GOG sells the game. Copy that
+folder into `~/.local/share/xu4` as `ultima4`, or its zip as
+`ultima4.zip`.
+
+Its music is the Apple II version's score, on the OPL3. Ultima IV is
+played with the keyboard: the arrow keys move and each letter is a
+command (A attacks, T talks, and so on), as in the manual. With a pad:
+the d-pad or left stick moves, A is Enter, B is Esc and X is Space.
+Pause pauses; Alt+X quits.
+
+Esc at the title screen's menu opens the game browser. There,
+U4-Upgrade plays the game with the fan-made VGA upgrade's graphics,
+which comes with the package; Ultima-IV goes back to the original's.
+
+Settings and saved games are in `~/.config/xu4`.
+
+## NetHack
+
+NetHack 5.0 plays in a console, or in a terminal on the desktop (its
+menu entry opens one). Its options go in `~/.nethackrc`, as the
+[Guidebook](https://www.nethack.org/v500/Guidebook.html) describes.
+
+Saved games and the high scores are in `~/.local/share/nethack`, each
+player's own.
 
 ## Second Reality
 

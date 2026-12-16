@@ -2,7 +2,7 @@
 title: "Games"
 ---
 
-Sixteen games are packaged. They run at or near their full speed, with
+Seventeen games are packaged. They run at or near their full speed, with
 their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
 Story and The Ur-Quan Masters:
 
@@ -19,6 +19,7 @@ Story and The Ur-Quan Masters:
 | Hexen               | `hexen`      | `hexen`      | the four-level demo, downloaded as it installs |
 | Strife              | `strife`     | `strife`     | nothing: it needs your own game files |
 | Tyrian 2.1          | `opentyrian` | `opentyrian` | the whole game, downloaded as it installs |
+| Raptor: Call of the Shadows | `raptor` | `raptor` | the shareware episode               |
 | Abuse               | `abuse`      | `abuse`      | the whole game; its sound downloaded as it installs |
 | Cave Story          | `cavestory`  | `cavestory`  | the whole game, downloaded as it installs |
 | The Ur-Quan Masters | `urquan`     | `urquan`     | the whole game                      |
@@ -28,7 +29,7 @@ Story and The Ur-Quan Masters:
 Install the ones you want:
 
 ```
-doas apk add keen4 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian abuse cavestory urquan xu4 nethack
+doas apk add keen4 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor abuse cavestory urquan xu4 nethack
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -39,7 +40,7 @@ added another way needs the groups for sound, the screen and the pads:
 see [Users](/skinkmax-os/using/settings/#users).
 
 For the full versions of Commander Keen 4, Wolfenstein 3D, Doom, Duke
-Nukem 3D, Rise of the Triad, Shadow Warrior, Heretic and Hexen, copy your own game files
+Nukem 3D, Rise of the Triad, Shadow Warrior, Heretic, Hexen and Raptor, copy your own game files
 in as below: copy them over the network or on the card (see [Moving files](/skinkmax-os/using/files/)).
 
 ## Commander Keen 4
@@ -173,6 +174,23 @@ In December it asks whether to play its Christmas version;
 `opentyrian --no-xmas` skips the question.
 
 Settings and saved games are in `~/.config/opentyrian`.
+
+## Raptor: Call of the Shadows
+
+For the full game, copy its `FILE0000.GLB` to `FILE0004.GLB` into
+`~/.local/share/Raptor`. That folder is searched before the
+shareware's. They must be version 1.2 or later.
+
+The arrow keys move, Ctrl fires, Alt fires the special weapon, Space
+changes it and Right Shift drops a mega bomb. To play with the mouse or
+a pad, set `Control=1` (mouse) or `Control=2` (pad) under `[Setup]` in
+`~/.local/share/Raptor/SETUP.INI`; it's written the first time the game
+runs. DOS Raptor's setup program isn't included.
+
+Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
+Quitting shows the game's closing text screen in the console.
+
+Settings and saved games are in `~/.local/share/Raptor`.
 
 ## Abuse
 

@@ -2,13 +2,15 @@
 title: "Games"
 ---
 
-Seventeen games are packaged. They run at or near their full speed, with
+Nineteen games are packaged. They run at or near their full speed, with
 their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
 Story and The Ur-Quan Masters:
 
 | Game                | Package      | Command      | Comes with                          |
 | ------------------- | ------------ | ------------ | ----------------------------------- |
 | Commander Keen 4    | `keen4`      | `keen4`      | the shareware episode               |
+| Commander Keen 5    | `keen5`      | `keen5`      | nothing: it needs your own game files |
+| Commander Keen 6    | `keen6`      | `keen6`      | nothing: it needs your own game files |
 | Wolfenstein 3D      | `wolf3d`     | `wolf3d`     | the shareware episode               |
 | Doom                | `fbdoom`     | `fbdoom`     | the shareware episode               |
 | Freedoom            | `freedoom`   | `freedoom1`, `freedoom2` | both whole games        |
@@ -29,7 +31,7 @@ Story and The Ur-Quan Masters:
 Install the ones you want:
 
 ```
-doas apk add keen4 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor abuse cavestory urquan xu4 nethack
+doas apk add keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor abuse cavestory urquan xu4 nethack
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -43,13 +45,20 @@ For the full versions of Commander Keen 4, Wolfenstein 3D, Doom, Duke
 Nukem 3D, Rise of the Triad, Shadow Warrior, Heretic, Hexen and Raptor, copy your own game files
 in as below: copy them over the network or on the card (see [Moving files](/skinkmax-os/using/files/)).
 
-## Commander Keen 4
+## Commander Keen 4, 5 and 6
 
-Secret of the Oracle, the first episode of Goodbye, Galaxy!, played by
-Omnispeak. For the full game, copy its `GAMEMAPS.CK4`, `EGAGRAPH.CK4`
-and `AUDIO.CK4` into `~/.local/share/games/keen4`; `keen4` plays it in
-place of the shareware. They must be Apogee's version 1.4: Omnispeak
-doesn't play FormGen's.
+Goodbye, Galaxy!, played by Omnispeak: Secret of the Oracle (`keen4`),
+The Armageddon Machine (`keen5`) and Aliens Ate My Baby Sitter!
+(`keen6`). Keen 4 comes with its shareware episode. For a full game,
+copy its `GAMEMAPS`, `EGAGRAPH` and `AUDIO` files (`.CK4`, `.CK5` or
+`.CK6`) into `~/.local/share/games/keen4`, `keen5` or `keen6`.
+
+They must be the EGA versions Omnispeak plays: version 1.4 of Keen 4
+and 5, as in GOG's and Steam's Commander Keen Complete Pack, and version
+1.4 or 1.5 of Keen 6, which isn't in the pack. Other versions crash.
+
+Keen 6 asks the original's copy-protection question as a game starts;
+`keen6 /NOCOPY` skips it.
 
 The arrow keys move, Ctrl jumps, Alt pogoes, Space fires and Enter
 shows the status screen; F5 and F9 save and load quickly. With a pad:

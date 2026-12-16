@@ -2,7 +2,7 @@
 title: "Games"
 ---
 
-Fourteen games are packaged. They run at or near their full speed, with
+Sixteen games are packaged. They run at or near their full speed, with
 their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
 Story and The Ur-Quan Masters:
 
@@ -11,8 +11,10 @@ Story and The Ur-Quan Masters:
 | Commander Keen 4    | `keen4`      | `keen4`      | the shareware episode               |
 | Wolfenstein 3D      | `wolf3d`     | `wolf3d`     | the shareware episode               |
 | Doom                | `fbdoom`     | `fbdoom`     | the shareware episode               |
+| Freedoom            | `freedoom`   | `freedoom1`, `freedoom2` | both whole games        |
 | Duke Nukem 3D       | `duke3d`     | `duke3d`     | the shareware episode               |
 | Rise of the Triad   | `rott`       | `rott`       | the shareware episode               |
+| Shadow Warrior      | `sw`         | `sw`         | the shareware episode, downloaded as it installs |
 | Heretic             | `heretic`    | `heretic`    | the shareware episode               |
 | Hexen               | `hexen`      | `hexen`      | the four-level demo, downloaded as it installs |
 | Strife              | `strife`     | `strife`     | nothing: it needs your own game files |
@@ -26,7 +28,7 @@ Story and The Ur-Quan Masters:
 Install the ones you want:
 
 ```
-doas apk add keen4 wolf3d fbdoom duke3d rott heretic hexen strife opentyrian abuse cavestory urquan xu4 nethack
+doas apk add keen4 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian abuse cavestory urquan xu4 nethack
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -37,7 +39,7 @@ added another way needs the groups for sound, the screen and the pads:
 see [Users](/skinkmax-os/using/settings/#users).
 
 For the full versions of Commander Keen 4, Wolfenstein 3D, Doom, Duke
-Nukem 3D, Rise of the Triad, Heretic and Hexen, copy your own game files
+Nukem 3D, Rise of the Triad, Shadow Warrior, Heretic and Hexen, copy your own game files
 in as below: copy them over the network or on the card (see [Moving files](/skinkmax-os/using/files/)).
 
 ## Commander Keen 4
@@ -85,6 +87,13 @@ fbdoom -iwad doom2.wad
 
 Settings and saved games are in `~/.fbdoom`.
 
+## Freedoom
+
+Two complete games made for Doom's engine, free to share: Phase 1, four
+episodes as in Doom, and Phase 2, one long campaign as in Doom II.
+`freedoom1` and `freedoom2` start them in fbdoom, and both have menu
+entries. They share fbdoom's settings and saved games in `~/.fbdoom`.
+
 ## Duke Nukem 3D
 
 For the full game, copy its `DUKE3D.GRP`, and `DUKE.RTS` if you have
@@ -98,6 +107,21 @@ For the full game (The Dark War), copy its `DARKWAR.WAD`, `DARKWAR.RTL`,
 `DARKWAR.RTC` and `REMOTE1.RTS` into `~/.local/share/games/rott`.
 
 Settings and saved games are in `~/.local/share/taradino`.
+
+## Shadow Warrior
+
+Its shareware episode can't be shipped in a package, so installing `sw`
+downloads it from a mirror of [3D Realms' site](https://www.gamers.org/pub/mirrors/ftp.3drealms.com/share/).
+If that failed:
+
+```
+doas apk fix sw-shareware
+```
+
+For the full game, copy its `SW.GRP` into `~/.jfsw`. That folder is
+searched before the shareware's.
+
+Settings and saved games are in `~/.jfsw`.
 
 ## Heretic and Hexen
 
@@ -243,7 +267,7 @@ it scrolls its closing text until you do. `secondreality 2` to
 
 ## Removing the downloaded data
 
-Removing `opentyrian`, `abuse`, `cavestory` or `hexen` leaves the
+Removing `opentyrian`, `abuse`, `cavestory`, `hexen` or `sw` leaves the
 downloaded files behind. To remove them as well:
 
 ```
@@ -251,4 +275,5 @@ doas rm -r /usr/share/games/tyrian
 doas rm -r /usr/share/games/abuse/sfx /usr/share/games/abuse/music
 doas rm -r /usr/share/games/cavestory
 doas rm -r /usr/share/games/hexen
+doas rm -r /usr/share/games/jfsw
 ```

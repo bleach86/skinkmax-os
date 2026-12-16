@@ -250,6 +250,44 @@ menu entry opens one). Its options go in `~/.nethackrc`, as the
 Saved games and the high scores are in `~/.local/share/nethack`, each
 player's own.
 
+## ScummVM
+
+ScummVM plays the classic point-and-click adventure games. Eleven that
+their makers released as freeware are packaged, each on its own:
+
+| Game                                | Package                      |
+| ----------------------------------- | ---------------------------- |
+| Beneath a Steel Sky                 | `beneath-a-steel-sky`        |
+| Flight of the Amazon Queen          | `flight-of-the-amazon-queen` |
+| Lure of the Temptress               | `lure-of-the-temptress`      |
+| Drascula: The Vampire Strikes Back  | `drascula`                   |
+| DreamWeb                            | `dreamweb`                   |
+| Nippon Safes, Inc.                  | `nippon-safes`               |
+| Sołtys                              | `soltys`                     |
+| Sfinx                               | `sfinx`                      |
+| The Griffon Legend                  | `griffon-legend`             |
+| God of Thunder                      | `god-of-thunder`             |
+| Mystery House                       | `mystery-house`              |
+
+Installing one installs ScummVM too, and downloads the game from
+[scummvm.org](https://www.scummvm.org/games/):
+
+```
+doas apk add beneath-a-steel-sky
+```
+
+Each game has a menu entry, and appears in ScummVM's own list the next
+time `scummvm` starts; removing its package takes it off the list. If a
+download failed, `doas apk fix` with the game's package tries again.
+
+ScummVM and its games take a while to start; once running, they play at
+full speed, with AdLib music on the OPL3. Ctrl+F5 opens ScummVM's menu
+in any game, to save, load or quit.
+
+For a game you own, click Add Game in ScummVM's list and pick the folder
+you copied its files into. Settings are in `~/.config/scummvm`, saved
+games in `~/.local/share/scummvm/saves`.
+
 ## Second Reality
 
 Future Crew's 1993 demo is packaged too:
@@ -267,8 +305,9 @@ it scrolls its closing text until you do. `secondreality 2` to
 
 ## Removing the downloaded data
 
-Removing `opentyrian`, `abuse`, `cavestory`, `hexen` or `sw` leaves the
-downloaded files behind. To remove them as well:
+Removing `opentyrian`, `abuse`, `cavestory`, `hexen`, `sw` or one of
+ScummVM's games leaves the downloaded files behind. To remove them as
+well:
 
 ```
 doas rm -r /usr/share/games/tyrian
@@ -276,4 +315,10 @@ doas rm -r /usr/share/games/abuse/sfx /usr/share/games/abuse/music
 doas rm -r /usr/share/games/cavestory
 doas rm -r /usr/share/games/hexen
 doas rm -r /usr/share/games/jfsw
+```
+
+For one of ScummVM's games, its folder is named after its package:
+
+```
+doas rm -r /usr/share/games/beneath-a-steel-sky
 ```

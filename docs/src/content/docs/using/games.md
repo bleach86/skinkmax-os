@@ -2,12 +2,15 @@
 title: "Games"
 ---
 
-Nineteen games are packaged. They run at or near their full speed, with
+Twenty-two games are packaged. They run at or near their full speed, with
 their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
 Story and The Ur-Quan Masters:
 
 | Game                | Package      | Command      | Comes with                          |
 | ------------------- | ------------ | ------------ | ----------------------------------- |
+| Commander Keen 1    | `keen1`      | `keen1`      | the whole game                      |
+| Commander Keen 2    | `keen2`      | `keen2`      | nothing: it needs your own game files |
+| Commander Keen 3    | `keen3`      | `keen3`      | nothing: it needs your own game files |
 | Commander Keen 4    | `keen4`      | `keen4`      | the shareware episode               |
 | Commander Keen 5    | `keen5`      | `keen5`      | nothing: it needs your own game files |
 | Commander Keen 6    | `keen6`      | `keen6`      | nothing: it needs your own game files |
@@ -31,7 +34,7 @@ Story and The Ur-Quan Masters:
 Install the ones you want:
 
 ```
-doas apk add keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor abuse cavestory urquan xu4 nethack
+doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor abuse cavestory urquan xu4 nethack
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -44,6 +47,24 @@ see [Users](/skinkmax-os/using/settings/#users).
 For the full versions of Commander Keen 4, Wolfenstein 3D, Doom, Duke
 Nukem 3D, Rise of the Triad, Shadow Warrior, Heretic, Hexen and Raptor, copy your own game files
 in as below: copy them over the network or on the card (see [Moving files](/skinkmax-os/using/files/)).
+
+## Commander Keen 1, 2 and 3
+
+Invasion of the Vorticons, played by Chocolate Keen: Marooned on Mars
+(`keen1`), The Earth Explodes (`keen2`) and Keen Must Die! (`keen3`).
+Keen 1 comes whole. For Keen 2 or 3, copy `KEEN2.EXE` and the `.CK2`
+files, or `KEEN3.EXE` and the `.CK3` files, into
+`~/.local/share/games/keen2` or `keen3`. They must be version 1.31, as
+in GOG's and Steam's Commander Keen Complete Pack.
+
+The arrow keys move, Ctrl jumps, Alt pogoes and both together fire;
+Enter picks from the menus and Esc asks whether to quit. F1 shows the
+help, F2 turns the sound on or off, F3 changes the keys and F5 saves
+the game.
+
+Its sound is the PC speaker's beeps, played on the Gravis Ultrasound.
+
+Settings and saved games are in `~/.local/share/chocolate-keen`.
 
 ## Commander Keen 4, 5 and 6
 

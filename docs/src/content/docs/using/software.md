@@ -72,7 +72,7 @@ Skink Max's own:
 | Package            | What it is                                                     |
 | ------------------ | -------------------------------------------------------------- |
 | `skinkmax-desktop` | a windowed desktop: see [The desktop](/skinkmax-os/using/desktop/)              |
-| `keen1`, `keen2`, `keen3`, `keen4`, `keen5`, `keen6`, `wolf3d`, `fbdoom`, `freedoom`, `duke3d`, `rott`, `sw`, `heretic`, `hexen`, `strife`, `opentyrian`, `raptor`, `abuse`, `cavestory`, `urquan`, `xu4`, `nethack`, `curseofwar`, `scummvm` and its games | games: see [Games](/skinkmax-os/using/games/)    |
+| `keen1`, `keen2`, `keen3`, `keen4`, `keen5`, `keen6`, `wolf3d`, `fbdoom`, `freedoom`, `duke3d`, `rott`, `sw`, `heretic`, `hexen`, `strife`, `opentyrian`, `raptor`, `abuse`, `cavestory`, `urquan`, `xu4`, `nethack`, `curseofwar`, `vanillatd`, `scummvm` and its games | games: see [Games](/skinkmax-os/using/games/)    |
 | `ace-of-penguins`  | card games for the desktop                                     |
 | `tcc`              | the Tiny C Compiler: small, and compiles quickly               |
 | `micropython`      | a small Python                                                 |

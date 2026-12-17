@@ -2,7 +2,7 @@
 title: "Games"
 ---
 
-Twenty-two games are packaged. They run at or near their full speed, with
+Twenty-three games are packaged. They run at or near their full speed, with
 their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
 Story and The Ur-Quan Masters:
 
@@ -30,11 +30,12 @@ Story and The Ur-Quan Masters:
 | The Ur-Quan Masters | `urquan`     | `urquan`     | the whole game                      |
 | Ultima IV           | `xu4`        | `xu4`        | nothing: it needs your own game files |
 | NetHack             | `nethack`    | `nethack`    | the whole game                      |
+| Curse of War        | `curseofwar` | `curseofwar` | the whole game                      |
 
 Install the ones you want:
 
 ```
-doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor abuse cavestory urquan xu4 nethack
+doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor abuse cavestory urquan xu4 nethack curseofwar
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -297,6 +298,18 @@ menu entry opens one). Its options go in `~/.nethackrc`, as the
 
 Saved games and the high scores are in `~/.local/share/nethack`, each
 player's own.
+
+## Curse of War
+
+Curse of War is a real-time strategy game that plays in a console, or in
+a terminal on the desktop (its menu entry opens one). Its keys are
+listed at the foot of the screen.
+
+On the console the map is 19 tiles wide, so that it fits; a terminal
+with room for more gets the full 21. `-W` and `-H` choose other sizes,
+and `curseofwar -h` lists the other options. Normal speed and slower
+run as they should; the faster speeds are limited by the CPU, and
+Fastest runs at about a quarter of its rate.
 
 ## ScummVM
 

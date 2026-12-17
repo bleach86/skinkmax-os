@@ -2,9 +2,9 @@
 title: "Games"
 ---
 
-Twenty-four games are packaged. They run at or near their full speed, with
+Twenty-five games are packaged. They run at or near their full speed, with
 their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
-Story, The Ur-Quan Masters and Command & Conquer:
+Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 
 | Game                | Package      | Command      | Comes with                          |
 | ------------------- | ------------ | ------------ | ----------------------------------- |
@@ -32,11 +32,12 @@ Story, The Ur-Quan Masters and Command & Conquer:
 | NetHack             | `nethack`    | `nethack`    | the whole game                      |
 | Curse of War        | `curseofwar` | `curseofwar` | the whole game                      |
 | Command & Conquer   | `vanillatd`  | `vanillatd`  | nothing: it needs the freeware game files |
+| Red Alert           | `vanillara`  | `vanillara`  | nothing: it needs the freeware game files |
 
 Install the ones you want:
 
 ```
-doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor abuse cavestory urquan xu4 nethack curseofwar vanillatd
+doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor abuse cavestory urquan xu4 nethack curseofwar vanillatd vanillara
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -312,14 +313,16 @@ and `curseofwar -h` lists the other options. Normal speed and slower
 run as they should; the faster speeds are limited by the CPU, and
 Fastest runs at about a quarter of its rate.
 
-## Command & Conquer
+## Command & Conquer and Red Alert
 
-Tiberian Dawn, played by Vanilla Conquer; the package and command are
-`vanillatd`, its name for it. EA made the game freeware in 2007. Download
-`vanilla-conquer-data-installer-td-freeware.zip` from
+Command & Conquer (Tiberian Dawn) and Red Alert, played by Vanilla
+Conquer; the packages and commands are `vanillatd` and `vanillara`, its
+names for them. EA made both games freeware. Download
+`vanilla-conquer-data-installer-td-freeware.zip` for Command & Conquer,
+or `vanilla-conquer-data-installer-ra-freeware.zip` for Red Alert, from
 [CNCData](https://github.com/OmniBlade/CNCData/releases) on your PC and
-unzip it. The `vanillatd` folder in it goes in `~/.local/share/games`,
-so make that folder on Skink Max:
+unzip it. The `vanillatd` or `vanillara` folder in it goes in
+`~/.local/share/games`, so make that folder on Skink Max:
 
 ```
 mkdir -p ~/.local/share/games
@@ -329,21 +332,23 @@ then copy it over the network, from your PC:
 
 ```
 scp -r vanillatd ann@192.168.1.254:.local/share/games/
+scp -r vanillara ann@192.168.1.254:.local/share/games/
 ```
 
-It's 940 MB, most of it the two discs' movies, so this takes about an
-hour; the card's drive hasn't room for it.
+Each game is about 940 MB, most of it the two discs' movies, so each takes
+about an hour; the card's drive hasn't room for them.
 
-Play it with the mouse, as on the PC. With a pad: the left stick or the
+Play them with the mouse, as on the PC. With a pad: the left stick or the
 d-pad moves the pointer and the right stick scrolls the map; A clicks,
 B right-clicks, X and Y are the G and F keys, LB is Ctrl and RB is Alt,
 Back is Esc and Start is Enter. Exit Game in the main menu quits.
 
-Its music, sound and speech are on the Gravis Ultrasound. Missions run
-at their full speed at the default game speed, and the movies at their
-full 15 frames a second.
+Their music, sound and speech are on the Gravis Ultrasound. Missions
+run at their full speed at the default game speed, and the movies at
+their full 15 frames a second.
 
-Settings and saved games are in `~/.config/vanilla-conquer/vanillatd`.
+Settings and saved games are in `~/.config/vanilla-conquer/vanillatd`
+and `~/.config/vanilla-conquer/vanillara`.
 
 ## ScummVM
 

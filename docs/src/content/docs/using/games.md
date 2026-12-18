@@ -2,7 +2,7 @@
 title: "Games"
 ---
 
-Twenty-five games are packaged. They run at or near their full speed, with
+Twenty-six games are packaged. They run at or near their full speed, with
 their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
 Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 
@@ -25,6 +25,7 @@ Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 | Strife              | `strife`     | `strife`     | nothing: it needs your own game files |
 | Tyrian 2.1          | `opentyrian` | `opentyrian` | the whole game, downloaded as it installs |
 | Raptor: Call of the Shadows | `raptor` | `raptor` | the shareware episode               |
+| Cosmo's Cosmic Adventure | `cosmo` | `cosmo`   | the shareware episode               |
 | Abuse               | `abuse`      | `abuse`      | the whole game; its sound downloaded as it installs |
 | Cave Story          | `cavestory`  | `cavestory`  | the whole game, downloaded as it installs |
 | The Ur-Quan Masters | `urquan`     | `urquan`     | the whole game                      |
@@ -37,7 +38,7 @@ Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 Install the ones you want:
 
 ```
-doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor abuse cavestory urquan xu4 nethack curseofwar vanillatd vanillara
+doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor cosmo abuse cavestory urquan xu4 nethack curseofwar vanillatd vanillara
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -48,7 +49,7 @@ added another way needs the groups for sound, the screen and the pads:
 see [Users](/skinkmax-os/using/settings/#users).
 
 For the full versions of Commander Keen 4, Wolfenstein 3D, Doom, Duke
-Nukem 3D, Rise of the Triad, Shadow Warrior, Heretic, Hexen and Raptor, copy your own game files
+Nukem 3D, Rise of the Triad, Shadow Warrior, Heretic, Hexen, Raptor and Cosmo, copy your own game files
 in as below: copy them over the network or on the card (see [Moving files](/skinkmax-os/using/files/)).
 
 ## Commander Keen 1, 2 and 3
@@ -230,6 +231,26 @@ Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
 Quitting shows the game's closing text screen in the console.
 
 Settings and saved games are in `~/.local/share/Raptor`.
+
+## Cosmo's Cosmic Adventure
+
+Played by Cosmo-Engine. For episodes 2 and 3, copy `COSMO2.STN` and
+`COSMO2.VOL`, or `COSMO3.STN` and `COSMO3.VOL`, into
+`~/.local/share/games/cosmo`, and start them with `cosmo -ep2` or
+`cosmo -ep3`.
+
+The arrow keys move, Ctrl jumps and Alt drops a bomb; with a pad, the
+d-pad or stick moves, A jumps, B drops a bomb and Start opens the menu.
+Esc or F1 opens the menu, to save, load or quit. Cosmo-Engine also binds
+keys it uses for testing: during play, the B key adds a bomb, G turns god
+mode on or off, W warps to another level and H turns its hack mover on or
+off.
+
+Its music is on the OPL3 and its sound effects, the PC speaker's beeps,
+on the Gravis Ultrasound. Quitting shows the game's closing text screen.
+
+Settings, high scores and saved games are in
+`~/.local/share/cosmo-engine`.
 
 ## Abuse
 

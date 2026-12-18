@@ -2,7 +2,7 @@
 title: "Games"
 ---
 
-Twenty-seven games are packaged. They run at or near their full speed, with
+Twenty-eight games are packaged. They run at or near their full speed, with
 their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
 Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 
@@ -32,6 +32,7 @@ Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 | The Ur-Quan Masters | `urquan`     | `urquan`     | the whole game                      |
 | Ultima IV           | `xu4`        | `xu4`        | nothing: it needs your own game files |
 | NetHack             | `nethack`    | `nethack`    | the whole game                      |
+| Zork I, II and III  | `zork`       | `zork1`, `zork2`, `zork3` | all three whole games  |
 | Curse of War        | `curseofwar` | `curseofwar` | the whole game                      |
 | Command & Conquer   | `vanillatd`  | `vanillatd`  | nothing: it needs the freeware game files |
 | Red Alert           | `vanillara`  | `vanillara`  | nothing: it needs the freeware game files |
@@ -39,7 +40,7 @@ Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 Install the ones you want:
 
 ```
-doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor cosmo xargon abuse cavestory urquan xu4 nethack curseofwar vanillatd vanillara
+doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor cosmo xargon abuse cavestory urquan xu4 nethack zork curseofwar vanillatd vanillara
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -344,6 +345,27 @@ menu entry opens one). Its options go in `~/.nethackrc`, as the
 Saved games and the high scores are in `~/.local/share/nethack`, each
 player's own.
 
+## Zork and other text adventures
+
+Zork I, II and III, Infocom's text adventures, come whole, as Microsoft
+released them in 2025. `zork1`, `zork2` and `zork3` start them, in a
+console, or in a terminal on the desktop (each has a menu entry).
+Typing `save` in a game saves it in `~/.local/share/zork`, each
+player's own.
+
+Frotz plays them, and also Infocom's other games and the many written
+since for the same Z-machine. For those, copy in the story file (such
+as `ZORK1.DAT`, or a `.z3`, `.z5` or `.z8` file) and start it with
+Frotz:
+
+```
+frotz story.z5
+```
+
+Saving then offers a file named after the story, in the folder you
+started Frotz from. Options go in `~/.frotzrc`, as `man frotz`
+describes. Frotz will not run as root.
+
 ## Curse of War
 
 Curse of War is a real-time strategy game that plays in a console, or in
@@ -430,23 +452,6 @@ in any game, to save, load or quit.
 For a game you own, click Add Game in ScummVM's list and pick the folder
 you copied its files into. Settings are in `~/.config/scummvm`, saved
 games in `~/.local/share/scummvm/saves`.
-
-## Zork and other text adventures
-
-Frotz plays Infocom's text adventures, Zork among them, and the many
-games written since for the same Z-machine. None come with it: copy in
-your own story file (`ZORK1.DAT`, or a `.z3`, `.z5` or `.z8` file) and
-start it with Frotz:
-
-```
-doas apk add frotz
-frotz zork1.dat
-```
-
-It plays in a console, or in a terminal on the desktop. Typing `save`
-in a game offers a file named after the story, `zork1.qzl`, in the
-folder you started Frotz from. Options go in `~/.frotzrc`, as
-`man frotz` describes. Frotz will not run as root.
 
 ## Second Reality
 

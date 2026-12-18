@@ -72,7 +72,7 @@ Skink Max's own:
 | Package            | What it is                                                     |
 | ------------------ | -------------------------------------------------------------- |
 | `skinkmax-desktop` | a windowed desktop: see [The desktop](/skinkmax-os/using/desktop/)              |
-| `keen1`, `keen2`, `keen3`, `keen4`, `keen5`, `keen6`, `wolf3d`, `fbdoom`, `freedoom`, `duke3d`, `rott`, `sw`, `heretic`, `hexen`, `strife`, `opentyrian`, `raptor`, `cosmo`, `xargon`, `abuse`, `cavestory`, `urquan`, `xu4`, `nethack`, `curseofwar`, `vanillatd`, `vanillara`, `scummvm` and its games | games: see [Games](/skinkmax-os/using/games/)    |
+| `keen1`, `keen2`, `keen3`, `keen4`, `keen5`, `keen6`, `wolf3d`, `fbdoom`, `freedoom`, `duke3d`, `rott`, `sw`, `heretic`, `hexen`, `strife`, `opentyrian`, `raptor`, `cosmo`, `xargon`, `abuse`, `cavestory`, `urquan`, `xu4`, `nethack`, `zork`, `curseofwar`, `vanillatd`, `vanillara`, `scummvm` and its games | games: see [Games](/skinkmax-os/using/games/)    |
 | `frotz`            | plays Zork and other text adventures: see [Games](/skinkmax-os/using/games/#zork-and-other-text-adventures) |
 | `ace-of-penguins`  | card games for the desktop                                     |
 | `tcc`              | the Tiny C Compiler: small, and compiles quickly               |

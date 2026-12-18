@@ -431,6 +431,23 @@ For a game you own, click Add Game in ScummVM's list and pick the folder
 you copied its files into. Settings are in `~/.config/scummvm`, saved
 games in `~/.local/share/scummvm/saves`.
 
+## Zork and other text adventures
+
+Frotz plays Infocom's text adventures, Zork among them, and the many
+games written since for the same Z-machine. None come with it: copy in
+your own story file (`ZORK1.DAT`, or a `.z3`, `.z5` or `.z8` file) and
+start it with Frotz:
+
+```
+doas apk add frotz
+frotz zork1.dat
+```
+
+It plays in a console, or in a terminal on the desktop. Typing `save`
+in a game offers a file named after the story, `zork1.qzl`, in the
+folder you started Frotz from. Options go in `~/.frotzrc`, as
+`man frotz` describes. Frotz will not run as root.
+
 ## Second Reality
 
 Future Crew's 1993 demo is packaged too:

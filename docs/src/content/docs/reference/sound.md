@@ -61,8 +61,14 @@ them at 0x388:
 
 The ports take 8-bit accesses only. Other offsets and widths fault.
 
-Writes go into a FIFO of 64; while it's full, the store waits. So no
-delays are needed between writes, as they are on the real chip. Clear the
+Writes go into a FIFO of 64; while it's full, the store waits, so no write
+is lost however fast they come. They reach the chip much sooner than on a
+card, though, where each port access took at least 240 ns (two cycles of
+the 8.33 MHz ISA bus). The chip reads a voice's key bit once a sample,
+every 20.1 µs, so a key-off and the next key-on closer together than that
+are never seen, and the note doesn't start again. Programs written for a
+card depend on their delays: keep them, timing each port read the
+original made as one ISA access. Clear the
 timer interrupt through bank 0 register 4, as on the real chip. A reset
 resets the chip. The clip counters count from power-up and wrap.
 

@@ -133,12 +133,16 @@ entries. They share fbdoom's settings and saved games in `~/.fbdoom`.
 For the full game, copy its `DUKE3D.GRP`, and `DUKE.RTS` if you have
 it, into `~/.jfduke3d`. That folder is searched before the shareware's.
 
+Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
+
 Settings and saved games are in `~/.jfduke3d`.
 
 ## Rise of the Triad
 
 For the full game (The Dark War), copy its `DARKWAR.WAD`, `DARKWAR.RTL`,
 `DARKWAR.RTC` and `REMOTE1.RTS` into `~/.local/share/games/rott`.
+
+Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
 
 Settings and saved games are in `~/.local/share/taradino`.
 
@@ -154,6 +158,8 @@ doas apk fix sw-shareware
 
 For the full game, copy its `SW.GRP` into `~/.jfsw`. That folder is
 searched before the shareware's.
+
+Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
 
 Settings and saved games are in `~/.jfsw`.
 

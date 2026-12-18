@@ -78,6 +78,7 @@ Skink Max's own:
 | `micropython`      | a small Python                                                 |
 | `mawk`             | a fast AWK                                                     |
 | `alsa-tools`       | `sbiload`, for playing MIDI on the OPL3: see [Sound](/skinkmax-os/using/sound/) |
+| `adplay`           | plays AdLib music files on the OPL3: see [Sound](/skinkmax-os/using/sound/) |
 
 ## Packages that are part of Skink Max
 

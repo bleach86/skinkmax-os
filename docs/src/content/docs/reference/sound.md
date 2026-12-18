@@ -46,7 +46,8 @@ chip's rate, 49.716 kHz, and its output is mixed with the sound device's.
 **Base:** 0x1000_A000. **Interrupt:** PLIC source 8, from the chip's
 timers. **Linux:** `skinkmax_opl3` (`skinkmax,opl3`), which gives ALSA's
 OPL3 synthesiser and `/dev/opl3`, the page itself, for programs that
-write the chip's ports.
+write the chip's ports (the games, and `adplay` through AdPlug's real
+OPL output).
 
 The chip's four ports are the page's first four bytes, as an ISA card has
 them at 0x388:

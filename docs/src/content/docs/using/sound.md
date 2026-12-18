@@ -9,7 +9,7 @@ board's audio jack. Skink Max has three sound devices, all mixed into it:
   (through ALSA) play through it.
 - **The OPL3:** a Yamaha YMF262 FM synthesiser, the chip on Sound Blaster
   cards, rebuilt in the FPGA. The games play their music on it, and it can
-  play MIDI files.
+  play MIDI files and AdLib music.
 - **The GUS:** a Gravis Ultrasound's GF1, which plays 32 voices of samples
   from its own memory, for programs written for it.
 
@@ -46,8 +46,26 @@ aplaymidi -p 17:0 song.mid
 run again after each boot. `aplaymidi -l` lists the MIDI ports: use the
 OPL3's port number in place of `17:0`.
 
-While a game is playing music on the OPL3, MIDI can't use it, and the
-other way round.
+## AdLib music on the OPL3
+
+`adplay` plays the music files of DOS games and trackers on the OPL3
+itself, as an AdLib or Sound Blaster card played them: RAD, HSC, DRO,
+IMF, KSM, ROL, CMF, S3M's AdLib instruments and many more ([AdPlug's
+site](https://adplug.github.io/) lists them all).
+
+```
+doas apk add adplay
+adplay song.rad
+```
+
+A song loops until Ctrl+C; `-o` plays it once. Some formats need a file
+from their game next to the song: Ken's Labyrinth's KSM songs need its
+`insts.dat`, ROL and AdLib MUS songs a `.bnk` instrument bank
+(`standard.bnk`, or one with the song's name), Sierra's SCI songs the
+game's `patch.003`.
+
+Only one program can use the OPL3 at a time: while a game, `adplay` or
+MIDI is playing on it, the others can't.
 
 ## Users
 

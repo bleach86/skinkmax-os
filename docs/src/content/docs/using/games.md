@@ -2,7 +2,7 @@
 title: "Games"
 ---
 
-Twenty-five games are packaged. They run at or near their full speed, with
+Twenty-eight games are packaged. They run at or near their full speed, with
 their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
 Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 
@@ -25,11 +25,14 @@ Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 | Strife              | `strife`     | `strife`     | nothing: it needs your own game files |
 | Tyrian 2.1          | `opentyrian` | `opentyrian` | the whole game, downloaded as it installs |
 | Raptor: Call of the Shadows | `raptor` | `raptor` | the shareware episode               |
+| Cosmo's Cosmic Adventure | `cosmo` | `cosmo`   | the shareware episode               |
+| Xargon              | `xargon`     | `xargon1`, `xargon2`, `xargon3` | the whole game          |
 | Abuse               | `abuse`      | `abuse`      | the whole game; its sound downloaded as it installs |
 | Cave Story          | `cavestory`  | `cavestory`  | the whole game, downloaded as it installs |
 | The Ur-Quan Masters | `urquan`     | `urquan`     | the whole game                      |
 | Ultima IV           | `xu4`        | `xu4`        | nothing: it needs your own game files |
 | NetHack             | `nethack`    | `nethack`    | the whole game                      |
+| Zork I, II and III  | `zork`       | `zork1`, `zork2`, `zork3` | all three whole games  |
 | Curse of War        | `curseofwar` | `curseofwar` | the whole game                      |
 | Command & Conquer   | `vanillatd`  | `vanillatd`  | nothing: it needs the freeware game files |
 | Red Alert           | `vanillara`  | `vanillara`  | nothing: it needs the freeware game files |
@@ -37,7 +40,7 @@ Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 Install the ones you want:
 
 ```
-doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor abuse cavestory urquan xu4 nethack curseofwar vanillatd vanillara
+doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor cosmo xargon abuse cavestory urquan xu4 nethack zork curseofwar vanillatd vanillara
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -48,7 +51,7 @@ added another way needs the groups for sound, the screen and the pads:
 see [Users](/skinkmax-os/using/settings/#users).
 
 For the full versions of Commander Keen 4, Wolfenstein 3D, Doom, Duke
-Nukem 3D, Rise of the Triad, Shadow Warrior, Heretic, Hexen and Raptor, copy your own game files
+Nukem 3D, Rise of the Triad, Shadow Warrior, Heretic, Hexen, Raptor and Cosmo, copy your own game files
 in as below: copy them over the network or on the card (see [Moving files](/skinkmax-os/using/files/)).
 
 ## Commander Keen 1, 2 and 3
@@ -231,6 +234,41 @@ Quitting shows the game's closing text screen in the console.
 
 Settings and saved games are in `~/.local/share/Raptor`.
 
+## Cosmo's Cosmic Adventure
+
+Played by Cosmo-Engine. For episodes 2 and 3, copy `COSMO2.STN` and
+`COSMO2.VOL`, or `COSMO3.STN` and `COSMO3.VOL`, into
+`~/.local/share/games/cosmo`, and start them with `cosmo -ep2` or
+`cosmo -ep3`.
+
+The arrow keys move, Ctrl jumps and Alt drops a bomb; with a pad, the
+d-pad or stick moves, A jumps, B drops a bomb and Start opens the menu.
+Esc or F1 opens the menu, to save, load or quit. Cosmo-Engine also binds
+keys it uses for testing: during play, the B key adds a bomb, G turns god
+mode on or off, W warps to another level and H turns its hack mover on or
+off.
+
+Its music is on the OPL3 and its sound effects, the PC speaker's beeps,
+on the Gravis Ultrasound. Quitting shows the game's closing text screen.
+
+Settings, high scores and saved games are in
+`~/.local/share/cosmo-engine`.
+
+## Xargon
+
+Played from the game's own source code. Its three volumes are separate
+commands: `xargon1` for Beyond Reality, `xargon2` for The Secret Chamber
+and `xargon3` for Xargon's Fury.
+
+The arrow keys move and climb, Ctrl or Alt jumps and Shift fires. Enter
+shows the inventory, F1 the help and P pauses; Esc opens the menu, to
+save, load or quit. With a pad, the d-pad or stick moves, A jumps, B or X
+fires, Y or Select shows the inventory and Start opens the menu.
+
+Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
+
+Settings and saved games are in `~/.local/share/xargon`.
+
 ## Abuse
 
 Its sound and music can't be shipped in a package either, so installing
@@ -306,6 +344,27 @@ menu entry opens one). Its options go in `~/.nethackrc`, as the
 
 Saved games and the high scores are in `~/.local/share/nethack`, each
 player's own.
+
+## Zork and other text adventures
+
+Zork I, II and III, Infocom's text adventures, come whole, as Microsoft
+released them in 2025. `zork1`, `zork2` and `zork3` start them, in a
+console, or in a terminal on the desktop (each has a menu entry).
+Typing `save` in a game saves it in `~/.local/share/zork`, each
+player's own.
+
+Frotz plays them, and also Infocom's other games and the many written
+since for the same Z-machine. For those, copy in the story file (such
+as `ZORK1.DAT`, or a `.z3`, `.z5` or `.z8` file) and start it with
+Frotz:
+
+```
+frotz story.z5
+```
+
+Saving then offers a file named after the story, in the folder you
+started Frotz from. Options go in `~/.frotzrc`, as `man frotz`
+describes. Frotz will not run as root.
 
 ## Curse of War
 

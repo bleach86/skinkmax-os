@@ -138,3 +138,38 @@ loop and sets control bit 7. Handle it in this order:
 
 If 0x8F is read before bit 7 is cleared, the chip can raise the same
 voice's IRQ again.
+
+### libgus
+
+`libgus` is the libGUS interface DOS programs used, on `/dev/gus`: the
+`gus_*` calls of MikMod's DOS GUS code (`gus_open`, `gus_reset`,
+`gus_memory_alloc`, `gus_do_voice_start` and the rest). The games that
+play on the GUS use it.
+
+```
+doas apk add libgus-devel
+```
+
+Include `<dosgus.h>` and link with `-lgus`. The IRQ is handled in a
+thread of libgus's own, which also runs the `gus_timer_callback`
+function. Call `__gus_lock()` before using libgus and `__gus_unlock()`
+after, where DOS code disabled interrupts. Samples are loaded into the
+card's memory as `gus_memory_alloc` instruments. A looping sample raises
+no voice IRQ.
+
+### MikMod
+
+Skink Max's `libmikmod` has MikMod's GUS driver, `ultra`, on libgus: the
+card's voices play a module's samples from its memory, and the CPU mixes
+nothing. Register it with `MikMod_RegisterDriver(&drv_ultra)` before
+`MikMod_Init`. Its options, given to `MikMod_Init`:
+
+| Option | What |
+| ------ | ---- |
+| `voices` | the card's voices, 14 to 32, fixed. Without it, as many as the module needs: 14, at 44.1 kHz, unless it needs more, which play at a lower rate |
+| `music` | the voices the module may use, from voice 0 (default 32). The rest are left for the program's own sounds |
+
+For example, `MikMod_Init("voices=14,music=8")` keeps voices 8 to 13 for
+sound effects. A module too big for the card's 1 MB is made to fit: its
+16-bit samples become 8-bit, then the highest-rate ones are resampled at
+half the rate.

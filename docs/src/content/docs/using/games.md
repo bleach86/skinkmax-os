@@ -2,7 +2,7 @@
 title: "Games"
 ---
 
-Twenty-six games are packaged. They run at or near their full speed, with
+Twenty-seven games are packaged. They run at or near their full speed, with
 their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
 Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 
@@ -26,6 +26,7 @@ Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 | Tyrian 2.1          | `opentyrian` | `opentyrian` | the whole game, downloaded as it installs |
 | Raptor: Call of the Shadows | `raptor` | `raptor` | the shareware episode               |
 | Cosmo's Cosmic Adventure | `cosmo` | `cosmo`   | the shareware episode               |
+| Xargon              | `xargon`     | `xargon1`, `xargon2`, `xargon3` | the whole game          |
 | Abuse               | `abuse`      | `abuse`      | the whole game; its sound downloaded as it installs |
 | Cave Story          | `cavestory`  | `cavestory`  | the whole game, downloaded as it installs |
 | The Ur-Quan Masters | `urquan`     | `urquan`     | the whole game                      |
@@ -38,7 +39,7 @@ Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 Install the ones you want:
 
 ```
-doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor cosmo abuse cavestory urquan xu4 nethack curseofwar vanillatd vanillara
+doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor cosmo xargon abuse cavestory urquan xu4 nethack curseofwar vanillatd vanillara
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -251,6 +252,21 @@ on the Gravis Ultrasound. Quitting shows the game's closing text screen.
 
 Settings, high scores and saved games are in
 `~/.local/share/cosmo-engine`.
+
+## Xargon
+
+Played from the game's own source code. Its three volumes are separate
+commands: `xargon1` for Beyond Reality, `xargon2` for The Secret Chamber
+and `xargon3` for Xargon's Fury.
+
+The arrow keys move and climb, Ctrl or Alt jumps and Shift fires. Enter
+shows the inventory, F1 the help and P pauses; Esc opens the menu, to
+save, load or quit. With a pad, the d-pad or stick moves, A jumps, B or X
+fires, Y or Select shows the inventory and Start opens the menu.
+
+Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
+
+Settings and saved games are in `~/.local/share/xargon`.
 
 ## Abuse
 

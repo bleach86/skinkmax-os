@@ -46,8 +46,7 @@ chip's rate, 49.716 kHz, and its output is mixed with the sound device's.
 **Base:** 0x1000_A000. **Interrupt:** PLIC source 8, from the chip's
 timers. **Linux:** `skinkmax_opl3` (`skinkmax,opl3`), which gives ALSA's
 OPL3 synthesiser and `/dev/opl3`, the page itself, for programs that
-write the chip's ports (the games, and `adplay` through AdPlug's real
-OPL output).
+write the chip's ports, through [libopl3](#libopl3).
 
 The chip's four ports are the page's first four bytes, as an ISA card has
 them at 0x388:
@@ -72,6 +71,34 @@ card depend on their delays: keep them, timing each port read the
 original made as one ISA access. Clear the
 timer interrupt through bank 0 register 4, as on the real chip. A reset
 resets the chip. The clip counters count from power-up and wrap.
+
+### libopl3
+
+`libopl3` writes the chip's ports with a card's timing. The games that
+play music on the OPL3 use it, and so do jfaudiolib and AdPlug.
+
+```
+doas apk add libopl3-devel
+```
+
+Include `<libopl3.h>` and link with `-lopl3`.
+
+| Call | What |
+| ---- | ---- |
+| `opl3_open()` | maps `/dev/opl3`: 0, or -1 with `errno` set; `EBUSY` while another program has the chip |
+| `opl3_close()` | unmaps it; the kernel resets the chip |
+| `opl3_in(port)`, `opl3_out(port, value)` | port 0 to 3, taking one ISA access's time, 240 ns |
+| `opl3_wait(n)` | n accesses' time: a status port read the original made |
+| `opl3_write(reg, value, addr_wait, data_wait)` | register `reg` (0x100 up for bank 1): the address, `addr_wait` accesses, the data, `data_wait` accesses, under the lock |
+| `opl3_lock()`, `opl3_unlock()` | the lock `opl3_write` takes; recursive. Take it around `opl3_out` writes when more than one thread writes |
+
+Give `opl3_write` the waits the original program had after each port
+write. id's games read the status port 6 times after the address and 35
+after the data: `opl3_write(reg, value, 6, 35)`. AdLib's documentation
+gives 3.3 µs and 23 µs from each write, which is 13 and 95.
+
+When the program exits or is killed, the kernel resets the chip. No
+cleanup is needed.
 
 ## The GUS
 
@@ -138,3 +165,59 @@ loop and sets control bit 7. Handle it in this order:
 
 If 0x8F is read before bit 7 is cleared, the chip can raise the same
 voice's IRQ again.
+
+### libgus
+
+`libgus` is the libGUS interface DOS programs used, on `/dev/gus`: the
+`gus_*` calls of MikMod's DOS GUS code (`gus_open`, `gus_reset`,
+`gus_memory_alloc`, `gus_do_voice_start` and the rest). The games that
+play on the GUS use it.
+
+```
+doas apk add libgus-devel
+```
+
+Include `<dosgus.h>` and link with `-lgus`. The IRQ is handled in a
+thread of libgus's own, which also runs the `gus_timer_callback`
+function. Call `__gus_lock()` before using libgus and `__gus_unlock()`
+after, where DOS code disabled interrupts. Samples are loaded into the
+card's memory as `gus_memory_alloc` instruments. A looping sample raises
+no voice IRQ.
+
+### MikMod
+
+Skink Max's `libmikmod` has MikMod's GUS driver, `ultra`, on libgus: the
+card's voices play a module's samples from its memory, and the CPU mixes
+nothing. Register it with `MikMod_RegisterDriver(&drv_ultra)` before
+`MikMod_Init`. Its options, given to `MikMod_Init`:
+
+| Option | What |
+| ------ | ---- |
+| `voices` | the card's voices, 14 to 32, fixed. Without it, as many as the module needs: 14, at 44.1 kHz, unless it needs more, which play at a lower rate |
+| `music` | the voices the module may use, from voice 0 (default 32). The rest are left for the program's own sounds |
+
+For example, `MikMod_Init("voices=14,music=8")` keeps voices 8 to 13 for
+sound effects. A module too big for the card's 1 MB is made to fit: its
+16-bit samples become 8-bit, then the highest-rate ones are resampled at
+half the rate.
+
+## jfaudiolib
+
+`jfaudiolib` is the Apogee Sound System, Jonathon Fowler's port of it,
+with Skink Max's drivers. Duke Nukem 3D, Shadow Warrior, Rise of the
+Triad, Abuse and xu4 use it.
+
+```
+doas apk add jfaudiolib-devel
+```
+
+Its headers are in `/usr/include/jfaudiolib`. Get the flags from
+`pkg-config jfaudiolib`. The interface is the sound system's own:
+`FX_Init`, `FX_PlayAuto3D` and the rest from `fx_man.h`, and `MUSIC_Init`,
+`MUSIC_PlaySong` and the rest from `music.h`.
+
+| Card (`sndcards.h`) | What |
+| ------------------- | ---- |
+| `ASS_AutoDetect`, to `FX_Init` | the sound effects on the GUS: each a voice of the card's, the card mixing them. Without the GUS, as `ASS_ALSA` |
+| `ASS_ALSA`, to `FX_Init` | the sound effects mixed by the CPU (the sound system's multivoc), through ALSA |
+| `ASS_OPL3`, to `MUSIC_Init` | MIDI music on the OPL3, played by Apogee's AL_MIDI with the General MIDI instruments of Rise of the Triad's source release |

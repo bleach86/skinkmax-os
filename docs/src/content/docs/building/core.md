@@ -42,7 +42,9 @@ To release it, copy it to `releases/SkinkMax_YYYYMMDD.rbf` and commit.
 | `rtl/skinkmax_soc.sv` | the machine: the CPU, its buses and the devices                  |
 | `rtl/skinkmax_*.sv`   | the devices, one file each                                       |
 | `rtl/vexii/`          | the CPU, generated, and the script and patches that generate it  |
+| `rtl/sb16/`           | the Sound Blaster 16's DSP, mixer and DMA, from [ao486_MiSTer](https://github.com/MiSTer-devel/ao486_MiSTer) |
 | `rtl/opl3/`           | the OPL3, Greg Taylor's [opl3_fpga](https://github.com/gtaylormb/opl3_fpga) |
+| `rtl/gus/`            | the GUS's chip, nukeykt's [LPC-GUS](https://github.com/nukeykt/LPC-GUS) |
 | `sys/`                | MiSTer's framework, as the template has it                       |
 | `sim/`                | the Verilator simulator                                          |
 | `releases/`           | the released builds                                              |

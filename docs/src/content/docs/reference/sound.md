@@ -2,54 +2,116 @@
 title: "Sound"
 ---
 
-Three devices, mixed into the MiSTer's audio output: the sound device,
-which plays samples, the OPL3 and the GUS.
+A Sound Blaster 16 with its OPL3, and a Gravis Ultrasound on its line
+input, summed by the Sound Blaster's mixer into the MiSTer's audio
+output.
 
-## The sound device
+## The Sound Blaster 16
 
-Plays 48 kHz, stereo, 16-bit signed samples, exactly 48,000 frames a
-second. Frames go through a FIFO of 2,048 (about 43 ms); stopped, or
-empty, it plays silence. Frames come either from the CPU, two at a time,
-or by DMA from a ring buffer in RAM.
+ao486's Sound Blaster 16, from MiSTer: its DSP (version 4.05) and mixer,
+and the two 8237 DMA controllers a PC has for it. It plays 8- or 16-bit
+samples, mono or stereo, at 4,000 to 48,000 Hz. The core brings them to
+the MiSTer's 48 kHz in a straight line from sample to sample, and plays
+48,000 Hz sample for sample.
 
-With DMA, the device fetches 64-byte lines (16 frames) in turn round the
-ring while it plays, keeping the FIFO topped up to DDEPTH. Each time it
-passes the end of a period, it sets STATUS bit 33, which can interrupt.
+**Base:** 0x1000_C000. **Interrupt:** PLIC source 10. **Linux:**
+`skinkmax_sb` (`skinkmax,sb16`), from kernel 6.18.68-r2 on, which hands the
+card to ALSA's own SB16 driver. ALSA sees an ALS100, the SB16 clone that
+goes to 48 kHz.
 
-**Base:** 0x1000_6000. **Interrupt:** PLIC source 6. **Linux:**
-`skinkmax_sound`, an ALSA driver (`skinkmax,sound`).
+The page is ISA port space, 0x000 to 0xFFF, a byte a port:
 
-All registers are 64-bit. Other offsets fault.
+| Offset | What |
+| ------ | ---- |
+| 0x000–0x00F | the 8-bit DMA controller; channel 1 is there |
+| 0x083, 0x08B | the page registers of channels 1 and 5 |
+| 0x0C0–0x0DF | the 16-bit DMA controller; channel 5 is there |
+| 0x220–0x223, 0x228–0x229, 0x388–0x38B | [the OPL3](#the-opl3)'s ports, the same chip as at its own page |
+| 0x224, 0x225 | the mixer's register address and data |
+| 0x226 | DSP reset: write 1, then 0; 0xAA can then be read |
+| 0x22A | DSP read data |
+| 0x22C | DSP commands and their data; reads 0x7F, as it's never busy |
+| 0x22E | bit 7: there's data to read. Reading it clears the 8-bit interrupt |
+| 0x22F | reading it clears the 16-bit interrupt |
 
-| Offset | Register | Contents |
-| ------ | -------- | -------- |
-| 0x00 | DATA    | write only, 64-bit: two frames, the first in bits 31–0 and the second in bits 63–32, each with left in its low 16 bits and right in its high 16. Dropped if the FIFO is full |
-| 0x08 | STATUS  | bits 10–0: pairs of frames waiting (0–1024). Bit 32: ran dry while playing; reading clears it. Bit 33: a period ended; write 1 to clear |
-| 0x10 | CONTROL | bit 0 play. Bit 1: interrupt while no more than MARK pairs are waiting. Bit 2 DMA. Bit 3: interrupt when a period ends. Writing play as 0 stops, empties the FIFO and sets PLAYED and DPOS to 0 |
-| 0x18 | MARK    | bits 10–0 |
-| 0x20 | PLAYED  | read only: frames played since play was set |
-| 0x28 | DBASE   | the ring's physical address, 64-byte aligned |
-| 0x30 | DSIZE   | the ring's size in bytes, a multiple of 64, at most 1 MB − 64 |
-| 0x38 | DPERIOD | a period in bytes, a multiple of 64 |
-| 0x40 | DPOS    | read only: the ring offset of the next line DMA fetches |
-| 0x48 | DDEPTH  | bits 10–0: DMA fetches a line (8 pairs) while pairs waiting + 8 ≤ DDEPTH |
+Any other port reads 0xFF and ignores writes. The page takes 8-bit
+accesses only; other widths fault.
 
-All are 0 at reset. Clean the ring's lines from the cache before the
-device reads them: see [DMA and the caches](/skinkmax-os/reference/machine/#dma-and-the-caches).
+### The DSP's commands
+
+| Command | What |
+| ------- | ---- |
+| 0x41, 0x42 | the rate in Hz, high byte first. 10,000 after a reset; above 48,000 plays at 48,000 |
+| 0xB0–0xBF | play 16-bit samples, by DMA channel 5 |
+| 0xC0–0xCF | play 8-bit samples, by DMA channel 1 |
+| 0xD0, 0xD5 | pause |
+| 0xD4, 0xD6 | go on |
+| 0xD9, 0xDA | stop auto-init at the end of this block |
+| 0x45, 0x47 | go on with auto-init |
+| 0xE1 | the version: 4, then 5 |
+
+The play commands take three more bytes: the mode (bit 5 stereo, bit 4
+signed), then the block's samples less one, low byte first, counting left
+and right apart. Bit 2 of the command is auto-init, which plays block
+after block with an interrupt at each one's end; without it the block
+plays once.
+
+These are the SB16's own commands. Those of older Sound Blasters (0x10,
+0x14, 0x1C, the time constant and ADPCM) take their bytes and do nothing.
+There's no sound input: the recording commands (bit 3 set) run and store
+nothing.
+
+### DMA
+
+The DMA controllers are programmed as a PC's are. Their 24-bit addresses
+start at 0x9C00_0000, so they reach the last 8 MB of RAM, from there to
+0x9C7F_FFFF. Linux keeps 512 KB at 0x9C00_0000 for them. Clean a buffer's
+lines from the cache before the card reads it: see
+[DMA and the caches](/skinkmax-os/reference/machine/#dma-and-the-caches).
+
+### The mixer
+
+Each sound goes through its own volume, then all through Master. A volume
+is bits 7–3 of its register: 31 is 0 dB, and each step down is 2 dB.
+
+| Register | What |
+| -------- | ---- |
+| 0x00 | a write resets the mixer |
+| 0x30, 0x31 | Master, left and right |
+| 0x32, 0x33 | Voice, the DSP |
+| 0x34, 0x35 | MIDI, the OPL3 |
+| 0x38, 0x39 | Line, the GUS |
+| 0x3C | bit 4 lets the line input's left through, bit 3 its right |
+| 0x81 | the DMA channels, read only: 0x22 |
+| 0x82 | bit 0: the 8-bit interrupt. Bit 1: the 16-bit one |
+
+At reset every volume is 0 dB and the line input is let through, where a
+real card starts lower. The CT1745's other registers read 0, except 0x80,
+whose IRQ setting changes nothing: the interrupt is always the PLIC's
+source 10.
+
+### Whether the card is there
+
+Cores before 20261219 had another sound device, at 0x1000_6000, and no
+Sound Blaster: an access to its page faults there. Read the 64-bit word
+at 0x1000_6008 first. Bits 63–56 are 0 on those cores and 1 on this one.
+The rest of that page reads 0 and ignores writes.
 
 ## The OPL3
 
 Yamaha's YMF262 FM synthesiser, rebuilt in the FPGA (Greg Taylor's
 [opl3_fpga](https://github.com/gtaylormb/opl3_fpga)). It runs at the real
-chip's rate, 49.716 kHz, and its output is mixed with the sound device's.
+chip's rate, 49.716 kHz. It's the Sound Blaster's FM, heard through the
+mixer's MIDI volume.
 
 **Base:** 0x1000_A000. **Interrupt:** PLIC source 8, from the chip's
-timers. **Linux:** `skinkmax_opl3` (`skinkmax,opl3`), which gives ALSA's
-OPL3 synthesiser and `/dev/opl3`, the page itself, for programs that
-write the chip's ports, through [libopl3](#libopl3).
+timers. **Linux:** `skinkmax_sb` gives the card ALSA's OPL3 synthesiser,
+and `/dev/opl3` is this page, for programs that write the chip's ports,
+through [libopl3](#libopl3).
 
 The chip's four ports are the page's first four bytes, as an ISA card has
-them at 0x388:
+them at 0x388. They're also at the Sound Blaster's and the AdLib's ports,
+in [its page](#the-sound-blaster-16).
 
 | Offset | Read | Write |
 | ------ | ---- | ----- |
@@ -57,7 +119,7 @@ them at 0x388:
 | 0x1 | 0xFF | data |
 | 0x2 | 0xFF | bank 1 register address |
 | 0x3 | 0xFF | data |
-| 0x8 | 64-bit: bits 31–0 samples clipped in the chip's own mix; bits 63–32 samples clipped where the OPL3 is added to the sound device | |
+| 0x8 | 64-bit: bits 31–0 samples clipped in the chip's own mix; bits 63–32 samples clipped where the mixer sums the Sound Blaster, the OPL3 and the GUS | |
 
 The ports take 8-bit accesses only. Other offsets and widths fault.
 
@@ -75,7 +137,8 @@ resets the chip. The clip counters count from power-up and wrap.
 ### libopl3
 
 `libopl3` writes the chip's ports with a card's timing. The games that
-play music on the OPL3 use it, and so do jfaudiolib and AdPlug.
+play music on the OPL3 use it, and so do jfaudiolib, libchipplay and
+AdPlug.
 
 ```
 doas apk add libopl3-devel
@@ -104,8 +167,8 @@ cleanup is needed.
 
 The Gravis Ultrasound's GF1 chip, rebuilt in the FPGA (nukeykt's
 [LPC-GUS](https://github.com/nukeykt/LPC-GUS)): 32 voices playing 8- or
-16-bit samples from the card's own 1 MB of memory. Its output is mixed with
-the sound device's and the OPL3's.
+16-bit samples from the card's own 1 MB of memory. It's heard through the
+Sound Blaster's line input, as a GUS cabled to one was.
 
 **Base:** 0x1000_B000. **Memory:** 0x67F0_0000, 1 MB. **Interrupt:** PLIC
 source 9. **Linux:** `skinkmax_gus` (`skinkmax,gus`), which gives
@@ -166,6 +229,14 @@ loop and sets control bit 7. Handle it in this order:
 If 0x8F is read before bit 7 is cleared, the chip can raise the same
 voice's IRQ again.
 
+### Loops
+
+The chip plays between samples by blending each with the next one in
+memory. A looped voice goes back by its end less its start once it reaches
+the end, so the sample at the end address is never played, but the one
+before it is blended with it. Make it a copy of the loop's first sample,
+or the loop clicks each time round.
+
 ### libgus
 
 `libgus` is the libGUS interface DOS programs used, on `/dev/gus`: the
@@ -182,7 +253,19 @@ thread of libgus's own, which also runs the `gus_timer_callback`
 function. Call `__gus_lock()` before using libgus and `__gus_unlock()`
 after, where DOS code disabled interrupts. Samples are loaded into the
 card's memory as `gus_memory_alloc` instruments. A looping sample raises
-no voice IRQ.
+no voice IRQ. Its `loop_end` is the end address, so the sample there is
+part of `size`: the copy of the loop's first sample (see [Loops](#loops)).
+
+Two more headers are Skink Max's own:
+
+- **`<gusvoice.h>`** drives the voices and the memory directly, for a
+  program with a player of its own: `gus_voice_open(voices)`,
+  `gus_voice_memory` for the card's memory, `gus_voice_play` and the rest.
+- **`<gusspeaker.h>`** plays the PC speaker on a voice, for DOS games that
+  beep. `gus_speaker_open()` opens the card for it alone, or
+  `gus_speaker_start(voice, program)` puts it on a voice of a card the
+  program has already opened; `gus_speaker_tone(hz)` sounds a tone, and 0
+  stops it.
 
 ### MikMod
 
@@ -199,13 +282,15 @@ nothing. Register it with `MikMod_RegisterDriver(&drv_ultra)` before
 For example, `MikMod_Init("voices=14,music=8")` keeps voices 8 to 13 for
 sound effects. A module too big for the card's 1 MB is made to fit: its
 16-bit samples become 8-bit, then the highest-rate ones are resampled at
-half the rate.
+half the rate until it does. One that can't fit fails to load.
 
 ## jfaudiolib
 
 `jfaudiolib` is the Apogee Sound System, Jonathon Fowler's port of it,
 with Skink Max's drivers. Duke Nukem 3D, Shadow Warrior, Rise of the
-Triad, Abuse and xu4 use it.
+Triad, Abuse and xu4 use it. A program of your own that doesn't need that
+interface has a simpler mixer in
+[libskinkmax](/skinkmax-os/reference/libskinkmax/#sound).
 
 ```
 doas apk add jfaudiolib-devel
@@ -219,5 +304,28 @@ Its headers are in `/usr/include/jfaudiolib`. Get the flags from
 | Card (`sndcards.h`) | What |
 | ------------------- | ---- |
 | `ASS_AutoDetect`, to `FX_Init` | the sound effects on the GUS: each a voice of the card's, the card mixing them. Without the GUS, as `ASS_ALSA` |
-| `ASS_ALSA`, to `FX_Init` | the sound effects mixed by the CPU (the sound system's multivoc), through ALSA |
+| `ASS_ALSA`, to `FX_Init` | the sound effects mixed by the CPU (the sound system's multivoc), through ALSA. Give `FX_Init` the effects' own rate: the Sound Blaster plays it, and nothing is resampled |
 | `ASS_OPL3`, to `MUSIC_Init` | MIDI music on the OPL3, played by Apogee's AL_MIDI with the General MIDI instruments of Rise of the Triad's source release |
+
+## libchipplay
+
+`libchipplay` plays music files on the chips: modules on the GUS, through
+MikMod, and AdLib music and OPL2 and OPL3 VGM recordings on the OPL3,
+through AdPlug. `kew` uses it.
+
+```
+doas apk add libchipplay-devel
+```
+
+Include `<chipplay.h>` and link with `-lchipplay`. `kind` is the chip,
+`CHIP_GUS` or `CHIP_OPL`; calls that can fail put the reason in `err`.
+
+| Call | What |
+| ---- | ---- |
+| `chip_kind(path)` | the chip that plays a file, from its name and contents; 0 if neither does |
+| `chip_info(kind, path, &length_ms, &title, &author)` | its length, title and author, without the chip. `CHIP_LENGTH_NONE` for a song that never ends |
+| `chip_free(kind, err, n)` | whether the chip can be had now |
+| `chip_start(kind, path, &song, err, n)` | opens the chip if need be and plays the file |
+| `chip_pause(kind, paused)`, `chip_volume(kind, percent)` | as they say |
+| `chip_done(kind, length_ms, elapsed_ms)` | whether the song is over, or has gone on far past its length |
+| `chip_stop(kind)`, `chip_close(kind)` | stops the song; also gives the chip back |

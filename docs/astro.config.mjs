@@ -39,7 +39,7 @@ export default defineConfig({
 					collapsed: true,
 					items: pages('reference', [
 						'machine', 'address-map', 'booting', 'video', 'card', 'input', 'sound',
-						'clock', 'random', 'serial', 'counters',
+						'clock', 'random', 'serial', 'counters', 'libskinkmax',
 					]),
 				},
 				{

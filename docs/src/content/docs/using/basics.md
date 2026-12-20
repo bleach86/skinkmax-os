@@ -40,7 +40,7 @@ The card comes with what you need to find your way around and edit files:
 | see the system at a glance | `fastfetch`                                              |
 | unpack archives            | `tar`, `bsdtar` (also opens `.zip`), `xz`, `bzip2`, `zstd` |
 | make, build                | `make`; compilers are packages: see [Software](/skinkmax-os/using/software/) |
-| play sound                 | `aplay`, `alsamixer`: see [Sound](/skinkmax-os/using/sound/)              |
+| play sound, set the volume | `aplay`, `alsamixer`: see [Sound](/skinkmax-os/using/sound/)              |
 
 Everything else is a package away: see
 [Installing and updating software](/skinkmax-os/using/software/).

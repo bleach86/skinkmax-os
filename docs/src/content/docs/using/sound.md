@@ -3,32 +3,90 @@ title: "Sound"
 ---
 
 Sound comes out wherever the MiSTer's sound goes: HDMI, or the I/O
-board's audio jack. Skink Max has three sound devices, all mixed into it:
+board's audio jack. Skink Max has the two sound cards of a well-equipped
+1990s PC, rebuilt in the FPGA:
 
-- **The sound card:** 48 kHz stereo. Programs that play sound on Linux
-  (through ALSA) play through it.
-- **The OPL3:** a Yamaha YMF262 FM synthesiser, the chip on Sound Blaster
-  cards, rebuilt in the FPGA. The games play their music on it, and it can
-  play MIDI files and AdLib music.
-- **The GUS:** a Gravis Ultrasound's GF1, which plays 32 voices of samples
-  from its own memory, for programs written for it.
+- **A Sound Blaster 16.** Programs that play sound on Linux (through
+  ALSA) play through it, at any rate from 4 to 48 kHz. Its FM synthesiser,
+  a Yamaha **OPL3**, plays most of the games' music, AdLib music and MIDI
+  files.
+- **A Gravis Ultrasound**, the **GUS**, which plays 32 voices of samples
+  from its own memory, for the games and music written for it. It's heard
+  through the Sound Blaster's line input.
 
-## Volume and playing sound
+All of them can sound at once.
+
+## Volume
 
 ```
 alsamixer
 ```
 
-sets the volume: the arrow keys change it, M mutes, Esc leaves.
+The left and right arrows pick a control, up and down change it, M mutes
+those that can be, and Esc leaves.
+
+| Control  | What it sets             |
+| -------- | ------------------------ |
+| `Master` | everything               |
+| `PCM`    | programs' sampled sound  |
+| `Synth`  | the OPL3                 |
+| `Line`   | the GUS                  |
+
+The card's other controls, such as Bass, CD and Mic, do nothing here.
+Every volume is full again after a restart.
+
+## Playing music
+
+`kew` is a music player for the console:
+
+```
+doas apk add kew
+mkdir -p ~/Music
+```
+
+Copy your music into `~/Music` (see [Moving files](/skinkmax-os/using/files/)),
+in folders if you like, and start `kew`. If your music is somewhere else,
+tell it once with `kew path /path/to/music`.
+
+| Key                | What it does                               |
+| ------------------ | ------------------------------------------ |
+| Enter              | opens a folder; adds a song to the playlist, or takes it off |
+| Space              | plays and pauses                           |
+| Left, Right        | the song before, the next song             |
+| A, D               | go back and forward in the song            |
+| `+`, `-`           | the volume                                 |
+| F2, F3, F4, F5     | the playlist, the library, the song playing, search |
+| R, S               | repeat, shuffle                            |
+| U                  | looks for new music in the folder          |
+| F6                 | all the keys                               |
+| Esc                | quits                                      |
+
+`kew name` starts with the folder or song that matches. `man kew` has the
+rest.
+
+It plays:
+
+- **Recordings:** FLAC, MP3, AAC and M4A, Ogg Vorbis, Opus, WebM and
+  WAV.
+- **Modules, on the GUS:** MOD, S3M, XM, IT, MTM, 669, ULT, FAR, OKT and
+  the others MikMod knows. The card mixes them itself, so they take little
+  of the CPU.
+- **AdLib music, on the OPL3:** the formats of [AdLib music](#adlib-music-on-the-opl3)
+  below, and VGM and VGZ recordings of OPL2 and OPL3 chips.
+
+The spectrum stays still for modules and AdLib music, as the chips play
+them without the CPU seeing the sound. Album covers show over SSH and on
+the desktop, not on the console.
+
+To play a WAV file from a script, or check both speakers:
 
 ```
 aplay sound.wav
 speaker-test -c 2 -t wav
 ```
 
-`aplay` plays WAV files; `speaker-test` says "front left" and "front
-right" in turn, to check both channels. For MP3s and other formats,
-install a player such as `mpg123`.
+`speaker-test` says "front left" and "front right" in turn; Ctrl+C stops
+it.
 
 ## MIDI on the OPL3
 
@@ -51,7 +109,8 @@ OPL3's port number in place of `17:0`.
 `adplay` plays the music files of DOS games and trackers on the OPL3
 itself, as an AdLib or Sound Blaster card played them: RAD, HSC, DRO,
 IMF, KSM, ROL, CMF, S3M's AdLib instruments and many more ([AdPlug's
-site](https://adplug.github.io/) lists them all).
+site](https://adplug.github.io/) lists them all). `kew` plays them too;
+`adplay` is for playing one from the command line.
 
 ```
 doas apk add adplay
@@ -64,8 +123,11 @@ from their game next to the song: Ken's Labyrinth's KSM songs need its
 (`standard.bnk`, or one with the song's name), Sierra's SCI songs the
 game's `patch.003`.
 
-Only one program can use the OPL3 at a time: while a game, `adplay` or
-MIDI is playing on it, the others can't.
+## One program at a time
+
+Sampled sound, the OPL3 and the GUS are each used by one program at a
+time. If one says the sound is busy, quit the other first: a game or a
+player left running on another console, for example.
 
 ## Users
 

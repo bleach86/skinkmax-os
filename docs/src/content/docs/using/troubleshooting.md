@@ -49,6 +49,24 @@ Hours out: set the time zone in [skinkmax-config](/skinkmax-os/using/settings/),
 Localisation Options → Timezone. Otherwise, set the MiSTer's own clock
 right: Skink Max takes its time from the MiSTer's.
 
+## Music plays, but there are no other sounds
+
+The core is newer than the kernel. The Sound Blaster in cores from
+20261219 on needs the `linux-skinkmax` package at 6.18.68-r2 or later;
+with an older one, only the OPL3 and the Gravis Ultrasound are heard.
+Upgrade and restart:
+
+```
+doas apk update
+doas apk upgrade
+doas reboot
+```
+
+## The sound device is busy
+
+Another program has it: see
+[One program at a time](/skinkmax-os/using/sound/#one-program-at-a-time).
+
 ## A game says permission denied
 
 Your user isn't in the groups for sound, the screen and the input

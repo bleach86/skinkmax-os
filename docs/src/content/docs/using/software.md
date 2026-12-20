@@ -29,6 +29,7 @@ lives on the MiSTer's own SD card. After an upgrade, check
 and, if there's a newer `SkinkMax_DATE.rbf`, put it in `_Computer` in
 place of the old one, as in
 [Setting up](/skinkmax-os/getting-started/setting-up/#2-copy-the-core-and-the-boot-loader-to-the-mister).
+After putting in a newer core, upgrade the packages too.
 
 ## Installing and removing
 
@@ -79,6 +80,7 @@ Skink Max's own:
 | `micropython`      | a small Python                                                 |
 | `mawk`             | a fast AWK                                                     |
 | `alsa-tools`       | `sbiload`, for playing MIDI on the OPL3: see [Sound](/skinkmax-os/using/sound/) |
+| `kew`              | a music player: FLAC, MP3 and the rest, modules on the Gravis Ultrasound and AdLib music on the OPL3: see [Sound](/skinkmax-os/using/sound/#playing-music) |
 | `adplay`           | plays AdLib music files on the OPL3: see [Sound](/skinkmax-os/using/sound/) |
 
 ## Packages that are part of Skink Max
@@ -90,6 +92,7 @@ These come on the card and keep Skink Max working. Leave them installed:
 | `linux-skinkmax`          | the kernel                                      |
 | `opensbi-skinkmax`        | the firmware the kernel runs on                 |
 | `base-skinkmax`           | the network link and Skink Max's settings       |
+| `font-terminus-skinkmax`  | the console's font                              |
 | `skinkmax-config`         | the settings tool                               |
 | `bash`, `opendoas`, `doas-sudo-shim` | the shell, `doas` and `sudo`         |
 | `coreutils`, `grep`, `sed` | the GNU versions of these tools                |

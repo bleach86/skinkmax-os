@@ -43,7 +43,8 @@ devices.
 
 **RAM** is the 0x8000_0000–0x9C7F_FFFF window of the DE10-Nano's DDR3.
 The last 64 KB, from 0x9C7F_0000, holds the [log](/skinkmax-os/reference/booting/#the-log);
-Linux is given the rest.
+Linux is given the rest, and keeps 512 KB of it at 0x9C00_0000 for the
+Sound Blaster's buffers.
 
 **Video memory** is uncached and works one 64-bit word at a time. Writes
 are posted: a store returns as soon as it's queued, and stores land in
@@ -61,11 +62,13 @@ either faults (a bus error) or is ignored, as each page says.
 
 ## DMA and the caches
 
-The card and the sound read and write RAM by DMA, without looking in the
-CPU's data cache. Before a device reads a buffer, write it back with
+The SD card reads and writes RAM by DMA, and the Sound Blaster reads it,
+without looking in the CPU's data cache. Before a device reads a buffer,
+write it back with
 `cbo.clean` on each 64-byte line. After a device writes one, drop the
 lines with `cbo.inval` before reading it. DMA addresses are physical, and
-buffers must be 64-byte aligned.
+buffers must be 64-byte aligned. The Sound Blaster reaches only the
+[last 8 MB of RAM](/skinkmax-os/reference/sound/#dma).
 
 ## Interrupts and the timer
 
@@ -93,7 +96,7 @@ sources are level-triggered.
 | 3 | [the clock](/skinkmax-os/reference/clock/) |
 | 4 | [the keyboard](/skinkmax-os/reference/input/#the-keyboard) |
 | 5 | [the mouse and pads](/skinkmax-os/reference/input/#the-mouse-and-pads) |
-| 6 | [sound](/skinkmax-os/reference/sound/) |
 | 7 | [the serial port](/skinkmax-os/reference/serial/) |
 | 8 | [the OPL3](/skinkmax-os/reference/sound/#the-opl3) |
 | 9 | [the GUS](/skinkmax-os/reference/sound/#the-gus) |
+| 10 | [the Sound Blaster 16](/skinkmax-os/reference/sound/#the-sound-blaster-16) |

@@ -24,11 +24,12 @@ There's nothing at 0x0000_0000: the CPU starts in RAM (see
 | 0x1000_3000 | [the clock](/skinkmax-os/reference/clock/)                    | 3           | `google,goldfish-rtc` | `rtc-goldfish`    |
 | 0x1000_4000 | [the keyboard](/skinkmax-os/reference/input/#the-keyboard)    | 4           | `altr,ps2-1.0`        | `altera_ps2`, `atkbd` |
 | 0x1000_5000 | [the mouse and pads](/skinkmax-os/reference/input/#the-mouse-and-pads) | 5  | `skinkmax,input`      | `skinkmax_input`  |
-| 0x1000_6000 | [sound](/skinkmax-os/reference/sound/)                        | 6           | `skinkmax,sound`      | `skinkmax_sound`  |
+| 0x1000_6000 | [the sound's version](/skinkmax-os/reference/sound/#whether-the-card-is-there) | none | `skinkmax,sound` | none             |
 | 0x1000_7000 | [random numbers](/skinkmax-os/reference/random/)              | none        | `skinkmax,rng`        | `skinkmax_rng`    |
 | 0x1000_8000 | [the serial port](/skinkmax-os/reference/serial/)             | 7           | `snps,dw-apb-uart`    | `8250_dw`         |
 | 0x1000_9000 | [memory counters](/skinkmax-os/reference/counters/)           | none        | none                  | none              |
-| 0x1000_A000 | [the OPL3](/skinkmax-os/reference/sound/#the-opl3)            | 8           | `skinkmax,opl3`       | `skinkmax_opl3`   |
+| 0x1000_A000 | [the OPL3](/skinkmax-os/reference/sound/#the-opl3)            | 8           | `skinkmax,opl3`       | `skinkmax_sb`     |
 | 0x1000_B000 | [the GUS](/skinkmax-os/reference/sound/#the-gus)              | 9           | `skinkmax,gus`        | `skinkmax_gus`    |
+| 0x1000_C000 | [the Sound Blaster 16](/skinkmax-os/reference/sound/#the-sound-blaster-16) | 10 | `skinkmax,sb16`   | `skinkmax_sb`     |
 
 The rest of 0x1000_0000–0x1FFF_FFFF faults.

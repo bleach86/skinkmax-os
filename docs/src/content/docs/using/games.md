@@ -122,6 +122,8 @@ before the shareware's, so `doom.wad` or `doom2.wad` there is the game
 fbdoom -iwad doom2.wad
 ```
 
+Its music is on the OPL3 and its sound effects on the Sound Blaster.
+
 Settings and saved games are in `~/.fbdoom`.
 
 ## Freedoom
@@ -185,6 +187,9 @@ well as Doom's keys: `[` and `]` pick from the inventory and Enter uses
 it, Page Down, Delete and End look up, down and ahead, and Page Up,
 Insert and Home fly up, down and level. In Hexen, `/` jumps.
 
+Their music is on the OPL3 and their sound effects on the Gravis
+Ultrasound.
+
 Settings and saved games are in `~/.local/share/chocolate-doom`.
 
 ## Strife
@@ -198,6 +203,8 @@ As well as Doom's keys: A jumps, Page Up and Page Down look up and
 down, Insert and Delete pick from the inventory, Enter uses it and
 Backspace drops it, H uses a health item, W shows your mission and K
 your keys.
+
+Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
 
 Settings and saved games are in `~/.local/share/chocolate-doom`.
 
@@ -214,6 +221,8 @@ doas apk fix tyrian-data
 
 In December it asks whether to play its Christmas version;
 `opentyrian --no-xmas` skips the question.
+
+Its music is on the OPL3 and its sound effects on the Sound Blaster.
 
 Settings and saved games are in `~/.config/opentyrian`.
 
@@ -288,6 +297,8 @@ Enter and Select is Esc.
 
 The first time it runs, it asks you to pick the darkest grey you can see.
 
+Its music is on the OPL3 and its sound effects on the Sound Blaster.
+
 Settings and saved games are in `~/.abuse`.
 
 ## Cave Story
@@ -303,6 +314,9 @@ doas apk fix cavestory-data
 The arrow keys move, Z jumps, X fires, A and S change weapons, Q opens the
 inventory, W the map, and Esc the menu. A pad works once you give it its
 buttons in the menu's Options, Controls.
+
+Its music is on the Gravis Ultrasound and its sound effects on the Sound
+Blaster.
 
 Settings and saved games are in `~/.local/share/nxengine`.
 
@@ -324,11 +338,14 @@ the folder with `AVATAR.EXE` in it: GOG sells the game. Copy that
 folder into `~/.local/share/xu4` as `ultima4`, or its zip as
 `ultima4.zip`.
 
-Its music is the Apple II version's score, on the OPL3. Ultima IV is
-played with the keyboard: the arrow keys move and each letter is a
-command (A attacks, T talks, and so on), as in the manual. With a pad:
-the d-pad or left stick moves, A is Enter, B is Esc and X is Space.
-Pause pauses; Alt+X quits.
+Its music is the Apple II version's score, on the OPL3, its parts to the
+left and right as the Apple's two sound chips played them. The sound
+effects are on the Sound Blaster.
+
+Ultima IV is played with the keyboard: the arrow keys move and each
+letter is a command (A attacks, T talks, and so on), as in the manual.
+With a pad: the d-pad or left stick moves, A is Enter, B is Esc and X is
+Space. Pause pauses; Alt+X quits.
 
 Esc at the title screen's menu opens the game browser. There,
 U4-Upgrade plays the game with the fan-made VGA upgrade's graphics,
@@ -446,8 +463,9 @@ time `scummvm` starts; removing its package takes it off the list. If a
 download failed, `doas apk fix` with the game's package tries again.
 
 ScummVM and its games take a while to start; once running, they play at
-full speed, with AdLib music on the OPL3. Ctrl+F5 opens ScummVM's menu
-in any game, to save, load or quit.
+full speed, with AdLib music on the OPL3 and speech and sound effects on
+the Sound Blaster. Ctrl+F5 opens ScummVM's menu in any game, to save,
+load or quit.
 
 For a game you own, click Add Game in ScummVM's list and pick the folder
 you copied its files into. Settings are in `~/.config/scummvm`, saved

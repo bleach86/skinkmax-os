@@ -74,9 +74,10 @@ It plays:
 - **AdLib music, on the OPL3:** the formats of [AdLib music](#adlib-music-on-the-opl3)
   below, and VGM and VGZ recordings of OPL2 and OPL3 chips.
 
-The spectrum stays still for modules and AdLib music, as the chips play
-them without the CPU seeing the sound. Album covers show over SSH and on
-the desktop, not on the console.
+For modules and AdLib music, `kew` gets its spectrum by having the Sound
+Blaster record the chips. That needs a core from 20261220 on; with an
+older one those songs play without a spectrum. Album covers show over SSH
+and on the desktop, not on the console.
 
 To play a WAV file from a script, or check both speakers:
 

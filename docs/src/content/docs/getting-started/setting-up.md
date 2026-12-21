@@ -41,6 +41,24 @@ Make the `games/SkinkMax` folder if it isn't there. The core loads
 Put Skink Max's card in the I/O board's SD slot, then load **SkinkMax**
 from the MiSTer's Computer menu. Go on to [First boot](/skinkmax-os/getting-started/first-boot/).
 
+## A smoother picture
+
+Over HDMI, text and pictures can look jagged. The MiSTer stretches Skink
+Max's 640×480 picture to fit your screen, and without a video filter it
+only repeats pixels. To set one:
+
+1. In the Skink Max core, open the OSD (F12), press the right arrow for
+   the system page and choose **Video processing**.
+2. Change **Video filter** from **NearNeighbour** to **From file**.
+3. On the line below it, open the **Upscaling - Recommended** folder and
+   pick **GS_Sharpness_050.txt**.
+
+A higher number is sharper, a lower one softer. The MiSTer remembers the
+filter for the core, and other cores keep theirs.
+
+If the list is empty, the filters aren't on your MiSTer yet: its update
+script downloads them.
+
 ## No SD slot? Use a card image
 
 Skink Max can use a card image file on the MiSTer's own SD card in place

@@ -20,6 +20,11 @@ It shows the reason in red, then **Boot failed.** Find the reason here:
 | The card has no partition table. / The card's first partition isn't FAT32. / SKINKMAX.BIN isn't on the card's first partition. | The card doesn't hold Skink Max. [Write it](/skinkmax-os/getting-started/setting-up/#1-write-the-card) again. |
 | Can't read the card's block … / … ends early on the card.                | The card or its contents are damaged. Write it again, or use another card. |
 
+## Text and pictures look jagged
+
+Set a video filter in the MiSTer's OSD: see
+[A smoother picture](/skinkmax-os/getting-started/setting-up/#a-smoother-picture).
+
 ## No network
 
 - Check the OSD: **UART mode** must be **PPP** (see

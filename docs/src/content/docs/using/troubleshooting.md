@@ -51,8 +51,9 @@ ssh-keygen -R 192.168.1.254
 ## The time is wrong
 
 Hours out: set the time zone in [skinkmax-config](/skinkmax-os/using/settings/),
-Localisation Options → Timezone. Otherwise, set the MiSTer's own clock
-right: Skink Max takes its time from the MiSTer's.
+Localisation Options → Timezone. Years out: Skink Max hasn't reached a time
+server yet. Check [the network](#no-network); the time comes right soon
+after it's up.
 
 ## Music plays, but there are no other sounds
 

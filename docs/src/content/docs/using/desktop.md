@@ -57,6 +57,9 @@ game, or start them from a terminal:
 
 F1 or H shows a game's rules (all but Canfield's).
 
+For Klondike, FreeCell, Spider and Pyramid on the whole screen, see
+[Solitaire](/skinkmax-os/using/games/#solitaire).
+
 ## Starting something else
 
 `startx` runs the file `.xinitrc` in your home folder if there is one,

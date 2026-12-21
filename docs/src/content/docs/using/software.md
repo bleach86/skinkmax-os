@@ -73,7 +73,7 @@ Skink Max's own:
 | Package            | What it is                                                     |
 | ------------------ | -------------------------------------------------------------- |
 | `skinkmax-desktop` | a windowed desktop: see [The desktop](/skinkmax-os/using/desktop/)              |
-| `keen1`, `keen2`, `keen3`, `keen4`, `keen5`, `keen6`, `wolf3d`, `fbdoom`, `freedoom`, `duke3d`, `rott`, `sw`, `heretic`, `hexen`, `strife`, `opentyrian`, `raptor`, `cosmo`, `xargon`, `abuse`, `cavestory`, `urquan`, `xu4`, `nethack`, `zork`, `curseofwar`, `vanillatd`, `vanillara`, `scummvm` and its games | games: see [Games](/skinkmax-os/using/games/)    |
+| `keen1`, `keen2`, `keen3`, `keen4`, `keen5`, `keen6`, `wolf3d`, `fbdoom`, `freedoom`, `duke3d`, `rott`, `sw`, `heretic`, `hexen`, `strife`, `opentyrian`, `raptor`, `cosmo`, `xargon`, `abuse`, `cavestory`, `urquan`, `xu4`, `nethack`, `zork`, `curseofwar`, `solitaire-games`, `vanillatd`, `vanillara`, `scummvm` and its games | games: see [Games](/skinkmax-os/using/games/)    |
 | `frotz`            | plays Zork and other text adventures: see [Games](/skinkmax-os/using/games/#zork-and-other-text-adventures) |
 | `ace-of-penguins`  | card games for the desktop                                     |
 | `tcc`              | the Tiny C Compiler: small, and compiles quickly               |
@@ -91,7 +91,7 @@ These come on the card and keep Skink Max working. Leave them installed:
 | ------------------------- | ----------------------------------------------- |
 | `linux-skinkmax`          | the kernel                                      |
 | `opensbi-skinkmax`        | the firmware the kernel runs on                 |
-| `base-skinkmax`           | the network link and Skink Max's settings       |
+| `base-skinkmax`           | the network link, the time and Skink Max's settings |
 | `font-terminus-skinkmax`  | the console's font                              |
 | `skinkmax-config`         | the settings tool                               |
 | `bash`, `opendoas`, `doas-sudo-shim` | the shell, `doas` and `sudo`         |

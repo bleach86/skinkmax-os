@@ -70,10 +70,13 @@ computers: see [Moving files](/skinkmax-os/using/files/).
 
 ## The date and time
 
-Skink Max takes the time from the MiSTer each time the core loads, so it
-is only as right as the MiSTer's clock. If it's off by whole hours, the
-time zone is wrong: set it in [skinkmax-config](/skinkmax-os/using/settings/),
-Localisation Options → Timezone.
+Skink Max gets the time from the internet as soon as the network is up.
+Until then it has the MiSTer's time from when the core loaded, which can be
+years out if the MiSTer didn't know the time yet.
+
+If it's off by whole hours, the time zone is wrong: set it in
+[skinkmax-config](/skinkmax-os/using/settings/), Localisation Options →
+Timezone.
 
 ## Shutting down
 

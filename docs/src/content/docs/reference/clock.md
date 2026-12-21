@@ -7,7 +7,9 @@ the registers of Goldfish's RTC, the clock in Android's emulator.
 
 The MiSTer sets it when the core loads, from its own clock in **local
 time**, not UTC: the MiSTer gives the core no way to learn UTC. After
-that it counts on by itself; a reset leaves the time as it is.
+that it counts on by itself; a reset leaves the time as it is. If the
+MiSTer had no time yet, neither does the clock: Linux sets its own from the
+network, with chrony.
 
 **Base:** 0x1000_3000. **Interrupt:** PLIC source 3, the alarm.
 **Linux:** `rtc-goldfish` (`google,goldfish-rtc`). Skink Max's

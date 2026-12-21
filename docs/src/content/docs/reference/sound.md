@@ -117,7 +117,8 @@ source 10.
 
 Cores before 20261219 had another sound device, at 0x1000_6000, and no
 Sound Blaster: an access to its page faults there. Read the 64-bit word
-at 0x1000_6008 first. Bits 63–56 are 0 on those cores and 1 on this one.
+at 0x1000_6008 first. Bits 63–56 are 0 on those cores and 1 or more on
+ones with the Sound Blaster.
 The rest of that page reads 0 and ignores writes.
 
 To tell whether it records, write 0x50 to the mixer's register 0x3D and

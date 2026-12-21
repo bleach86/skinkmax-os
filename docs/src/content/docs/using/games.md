@@ -2,7 +2,7 @@
 title: "Games"
 ---
 
-Twenty-eight games are packaged. They run at or near their full speed, with
+Twenty-nine games are packaged. They run at or near their full speed, with
 their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
 Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 
@@ -34,13 +34,14 @@ Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
 | NetHack             | `nethack`    | `nethack`    | the whole game                      |
 | Zork I, II and III  | `zork`       | `zork1`, `zork2`, `zork3` | all three whole games  |
 | Curse of War        | `curseofwar` | `curseofwar` | the whole game                      |
+| Klondike, FreeCell, Spider and Pyramid | `solitaire-games` | `solitaire-klondike`, `solitaire-freecell`, `solitaire-spider`, `solitaire-pyramid` | all four whole games |
 | Command & Conquer   | `vanillatd`  | `vanillatd`  | nothing: it needs the freeware game files |
 | Red Alert           | `vanillara`  | `vanillara`  | nothing: it needs the freeware game files |
 
 Install the ones you want:
 
 ```
-doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor cosmo xargon abuse cavestory urquan xu4 nethack zork curseofwar vanillatd vanillara
+doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor cosmo xargon abuse cavestory urquan xu4 nethack zork curseofwar solitaire-games vanillatd vanillara
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -394,6 +395,18 @@ with room for more gets the full 21. `-W` and `-H` choose other sizes,
 and `curseofwar -h` lists the other options. Normal speed and slower
 run as they should; the faster speeds are limited by the CPU, and
 Fastest runs at about a quarter of its rate.
+
+## Solitaire
+
+Klondike, FreeCell, Spider and Pyramid, played with the mouse or the
+keyboard. Each has a menu entry on the desktop.
+
+F1 shows a game's rules, F2 deals a new one, Ctrl+Z takes back a move and
+Ctrl+Q quits. The Game menu has each game's own choices: how many cards
+Klondike draws and how many decks it uses, Spider's one, two or four suits,
+and FreeCell's double game.
+
+Settings are in `~/.local/share/solitaire-sdl`.
 
 ## Command & Conquer and Red Alert
 

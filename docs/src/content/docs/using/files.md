@@ -55,11 +55,12 @@ isn't one). Give either a folder inside `games/SkinkMax` or a full path:
 
 ```
 [SkinkMax]
-shared_folder=/media/fat/skinkmax-files
+shared_folder=/media/usb0/skinkmax
 ```
 
-The MiSTer makes that folder too if it isn't there. Reload the core
-afterwards.
+That one is a folder on a USB drive plugged into the MiSTer. The MiSTer
+makes the folder if it isn't there. Reload the core afterwards. With a
+USB drive, plug it in before loading the core.
 
 ## On the card
 

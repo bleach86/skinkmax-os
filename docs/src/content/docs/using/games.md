@@ -3,8 +3,8 @@ title: "Games"
 ---
 
 Twenty-nine games are packaged. They run at or near their full speed, with
-their music on the OPL3 synthesiser, or on the Gravis Ultrasound for Cave
-Story, The Ur-Quan Masters, Command & Conquer and Red Alert:
+their music on the Gravis Ultrasound or the OPL3 synthesiser. Where a game
+can play it on either, its section below says how to choose:
 
 | Game                | Package      | Command      | Comes with                          |
 | ------------------- | ------------ | ------------ | ----------------------------------- |
@@ -124,6 +124,8 @@ fbdoom -iwad doom2.wad
 ```
 
 Its music is on the OPL3 and its sound effects on the Sound Blaster.
+`fbdoom -gus` plays the music on the Gravis Ultrasound; to keep it there,
+set `snd_musicdevice` to `5` in `~/.fbdoom/default.cfg`.
 
 Settings and saved games are in `~/.fbdoom`.
 
@@ -139,7 +141,9 @@ entries. They share fbdoom's settings and saved games in `~/.fbdoom`.
 For the full game, copy its `DUKE3D.GRP`, and `DUKE.RTS` if you have
 it, into `~/.jfduke3d`. That folder is searched before the shareware's.
 
-Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
+Its music and sound effects are on the Gravis Ultrasound. `duke3d -opl3`
+plays the music on the OPL3; to keep it there, set `MusicDevice` to `9`
+under `[Sound Setup]` in `~/.jfduke3d/duke3d.cfg`.
 
 Settings and saved games are in `~/.jfduke3d`.
 
@@ -148,7 +152,8 @@ Settings and saved games are in `~/.jfduke3d`.
 For the full game (The Dark War), copy its `DARKWAR.WAD`, `DARKWAR.RTL`,
 `DARKWAR.RTC` and `REMOTE1.RTS` into `~/.local/share/games/rott`.
 
-Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
+Its music and sound effects are on the Gravis Ultrasound. For the music
+on the OPL3, pick ADLIB MUSIC in the game's sound menu.
 
 Settings and saved games are in `~/.local/share/taradino`.
 
@@ -165,7 +170,9 @@ doas apk fix sw-shareware
 For the full game, copy its `SW.GRP` into `~/.jfsw`. That folder is
 searched before the shareware's.
 
-Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
+Its music and sound effects are on the Gravis Ultrasound. `sw -opl3`
+plays the music on the OPL3; to keep it there, set `MusicDevice` to `9`
+under `[Sound Setup]` in `~/.jfsw/sw.cfg`.
 
 Settings and saved games are in `~/.jfsw`.
 
@@ -188,8 +195,11 @@ well as Doom's keys: `[` and `]` pick from the inventory and Enter uses
 it, Page Down, Delete and End look up, down and ahead, and Page Up,
 Insert and Home fly up, down and level. In Hexen, `/` jumps.
 
-Their music is on the OPL3 and their sound effects on the Gravis
-Ultrasound.
+Their music and sound effects are on the Gravis Ultrasound. `-opl3`
+plays the music on the OPL3; to keep it there, set `snd_musicdevice` to
+`3` in `heretic.cfg` or `hexen.cfg` (`5` is the Gravis Ultrasound), and
+`-gus` overrides that. A settings file from before the Gravis Ultrasound
+played the music has `3`.
 
 Settings and saved games are in `~/.local/share/chocolate-doom`.
 
@@ -205,7 +215,9 @@ down, Insert and Delete pick from the inventory, Enter uses it and
 Backspace drops it, H uses a health item, W shows your mission and K
 your keys.
 
-Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
+Its music and sound effects are on the Gravis Ultrasound. As with
+Heretic and Hexen, `-opl3`, `-gus` and `snd_musicdevice` in `strife.cfg`
+choose where the music plays.
 
 Settings and saved games are in `~/.local/share/chocolate-doom`.
 
@@ -239,8 +251,11 @@ a pad, set `Control=1` (mouse) or `Control=2` (pad) under `[Setup]` in
 `~/.local/share/Raptor/SETUP.INI`; it's written the first time the game
 runs. DOS Raptor's setup program isn't included.
 
-Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
-Quitting shows the game's closing text screen in the console.
+Its music and sound effects are on the Gravis Ultrasound. `raptor -opl3`
+plays the music on the OPL3; to keep it there, set `CardType` to `5`
+under `[Music]` in `SETUP.INI` (`3` is the Gravis Ultrasound), and
+`-gus` overrides that. Quitting shows the game's closing text screen in
+the console.
 
 Settings and saved games are in `~/.local/share/Raptor`.
 
@@ -298,7 +313,9 @@ Enter and Select is Esc.
 
 The first time it runs, it asks you to pick the darkest grey you can see.
 
-Its music is on the OPL3 and its sound effects on the Sound Blaster.
+Its music is on the Gravis Ultrasound and its sound effects on the
+Sound Blaster. `abuse -opl3` plays the music on the OPL3; to keep it
+there, set `opl3=1` in `~/.abuse/abuserc`.
 
 Settings and saved games are in `~/.abuse`.
 
@@ -339,9 +356,10 @@ the folder with `AVATAR.EXE` in it: GOG sells the game. Copy that
 folder into `~/.local/share/xu4` as `ultima4`, or its zip as
 `ultima4.zip`.
 
-Its music is the Apple II version's score, on the OPL3, its parts to the
-left and right as the Apple's two sound chips played them. The sound
-effects are on the Sound Blaster.
+Its music is the Apple II version's score, its parts to the left and
+right as the Apple's two sound chips played them, on the Gravis
+Ultrasound; Music Device in the Sound Options menu moves it to the OPL3.
+The sound effects are on the Sound Blaster.
 
 Ultima IV is played with the keyboard: the arrow keys move and each
 letter is a command (A attacks, T talks, and so on), as in the manual.

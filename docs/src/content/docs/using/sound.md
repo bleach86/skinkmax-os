@@ -8,8 +8,8 @@ board's audio jack. Skink Max has the two sound cards of a well-equipped
 
 - **A Sound Blaster 16.** Programs that play sound on Linux (through
   ALSA) play through it, at any rate from 4 to 48 kHz. Its FM synthesiser,
-  a Yamaha **OPL3**, plays most of the games' music, AdLib music and MIDI
-  files.
+  a Yamaha **OPL3**, plays AdLib music, MIDI files and the music of
+  games written for an AdLib.
 - **A Gravis Ultrasound**, the **GUS**, which plays 32 voices of samples
   from its own memory, for the games and music written for it. It's heard
   through the Sound Blaster's line input.

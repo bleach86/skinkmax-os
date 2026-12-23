@@ -9,7 +9,7 @@ This repository holds its software outside the packages: the boot loader,
 the card image, the hardware tests and the documentation.
 
 - **Docs:** <https://bleach86.github.io/skinkmax-os/>
-- **The core:** [SkinkMax_MiSTer](https://github.com/bleach86/SkinkMax_MiSTer), its builds in [releases](https://github.com/bleach86/SkinkMax_MiSTer/tree/skinkmax/releases)
+- **The core:** [SkinkMax_MiSTer](https://github.com/MiSTer-devel/SkinkMax_MiSTer), its builds in [releases](https://github.com/MiSTer-devel/SkinkMax_MiSTer/tree/skinkmax/releases)
 - **Card images:** [releases](https://github.com/bleach86/skinkmax-os/releases/latest)
 - **Packages:** built by [skinkmax-cports](https://github.com/bleach86/skinkmax-cports)
   (branch `skinkmax`), published in [skinkmax-packages](https://github.com/bleach86/skinkmax-packages)

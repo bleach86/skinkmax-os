@@ -2,7 +2,7 @@
 title: "The core"
 ---
 
-The core is [SkinkMax_MiSTer](https://github.com/bleach86/SkinkMax_MiSTer),
+The core is [SkinkMax_MiSTer](https://github.com/MiSTer-devel/SkinkMax_MiSTer),
 branch `skinkmax`: a MiSTer core in SystemVerilog, built with Intel's
 Quartus. Builds are made on a PC and committed to the repository's
 `releases/` folder; there's no CI for the core.

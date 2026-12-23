@@ -25,7 +25,7 @@ takes effect at the next reboot.
 
 A new kernel can need a newer core, and `apk` can't update the core: it
 lives on the MiSTer's own SD card. After an upgrade, check
-[SkinkMax_MiSTer's releases folder](https://github.com/bleach86/SkinkMax_MiSTer/tree/skinkmax/releases)
+[SkinkMax_MiSTer's releases folder](https://github.com/MiSTer-devel/SkinkMax_MiSTer/tree/skinkmax/releases)
 and, if there's a newer `SkinkMax_DATE.rbf`, put it in `_Computer` in
 place of the old one, as in
 [Setting up](/skinkmax-os/getting-started/setting-up/#2-copy-the-core-and-the-boot-loader-to-the-mister).

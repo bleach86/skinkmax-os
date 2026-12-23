@@ -19,7 +19,7 @@ title: "What you need"
 
 | File                  | Where from                                                                                                  | What it is               |
 | --------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------ |
-| `SkinkMax_DATE.rbf`   | the newest in [SkinkMax_MiSTer's releases folder](https://github.com/bleach86/SkinkMax_MiSTer/tree/skinkmax/releases) | the core                 |
+| `SkinkMax_DATE.rbf`   | the newest in [SkinkMax_MiSTer's releases folder](https://github.com/MiSTer-devel/SkinkMax_MiSTer/tree/skinkmax/releases) | the core                 |
 | `boot1.rom`           | the newest [card release](https://github.com/bleach86/skinkmax-os/releases/latest)                         | the boot loader          |
 | `skinkmax-DATE.zip`   | the same card release                                                                                       | the card image           |
 

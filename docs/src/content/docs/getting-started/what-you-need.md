@@ -13,7 +13,9 @@ title: "What you need"
   [Setting it up](/skinkmax-os/getting-started/setting-up/#no-sd-slot-use-a-card-image).
 - **A keyboard.** A mouse and pads are optional.
 - **A network connection on the MiSTer**, wired or Wi-Fi, if Skink Max
-  should be on the network. It uses the MiSTer's.
+  should be on the network. It uses the MiSTer's. For the faster
+  [Ethernet](/skinkmax-os/getting-started/network/#ethernet), the MiSTer
+  needs to be wired.
 
 **Files,** all free to download:
 

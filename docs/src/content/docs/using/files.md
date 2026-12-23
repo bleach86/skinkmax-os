@@ -2,7 +2,7 @@
 title: "Moving files"
 ---
 
-Two ways to get files onto Skink Max and off it.
+Three ways to get files onto Skink Max and off it.
 
 ## Over the network
 
@@ -21,8 +21,45 @@ For dragging and dropping, use an SFTP program on your PC (WinSCP,
 FileZilla, Cyberduck, or your file manager's "connect to server" with
 `sftp://192.168.1.254`), and log in with your user name and password.
 
-The link carries about 250 KB/s, so a 100 MB file takes around seven
-minutes.
+Over the serial line (PPP) the link carries about 250 KB/s, so a 100 MB
+file takes around seven minutes. Over [Ethernet](/skinkmax-os/getting-started/network/#ethernet)
+SSH copies at about 600 KB/s, so under three minutes.
+
+## The MiSTer's shared folder
+
+Skink Max can see a folder on the MiSTer's own SD card, the same way the
+ao486 and Minimig cores do. It's `games/SkinkMax/shared` on the MiSTer's
+card and `/media/mister` on Skink Max. Put files there from your PC (the
+MiSTer's card in your PC, or over the network as you usually copy to the
+MiSTer) and Skink Max sees them at once; what Skink Max saves there your
+PC sees the same way.
+
+It needs the same as [Ethernet](/skinkmax-os/getting-started/network/#what-it-needs),
+except the cable: the core from 2026-12-22 or newer and an unstable
+nightly of the MiSTer's main program from 2026-12-23 or newer. Without
+them `/media/mister` is empty.
+
+On Skink Max it's an ordinary folder: copy, rename, delete, and open
+files in place. Everyone on Skink Max can read and write it, with no
+`doas`. It reads at about 2.8 MB/s and writes at about 1.3 MB/s.
+
+```
+cp /media/mister/game.wad ~
+cp ~/notes.txt /media/mister/
+```
+
+The MiSTer makes `games/SkinkMax/shared` the first time Skink Max starts.
+To use another folder, set `shared_folder` in a `[SkinkMax]` section of
+`MiSTer.ini` (at the top of the MiSTer's card; make the file if there
+isn't one). Give either a folder inside `games/SkinkMax` or a full path:
+
+```
+[SkinkMax]
+shared_folder=/media/fat/skinkmax-files
+```
+
+The MiSTer makes that folder too if it isn't there. Reload the core
+afterwards.
 
 ## On the card
 

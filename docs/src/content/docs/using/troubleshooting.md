@@ -32,6 +32,11 @@ Set a video filter in the MiSTer's OSD: see
 - Check the MiSTer itself is on the network.
 - `ip addr show ppp0` on Skink Max should show an `inet` address. If it
   doesn't, wait half a minute: Skink Max keeps trying.
+- For Ethernet, `ip addr show eth0` should show one. If there's no
+  `eth0` at all, or `dmesg | grep skinkmax-eth` says the MiSTer's main
+  program has no network for it, check the core and the main program are
+  new enough (see [What it needs](/skinkmax-os/getting-started/network/#what-it-needs));
+  if it says the cable is out, plug the MiSTer in.
 
 ## Names don't resolve, but `ping 9.9.9.9` works
 

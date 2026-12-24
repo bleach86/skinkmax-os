@@ -2,7 +2,7 @@
 title: "Games"
 ---
 
-Twenty-nine games are packaged. They run at or near their full speed, with
+Thirty games are packaged. They run at or near their full speed, with
 their music on the Gravis Ultrasound or the OPL3 synthesiser. Where a game
 can play it on either, its section below says how to choose:
 
@@ -27,6 +27,7 @@ can play it on either, its section below says how to choose:
 | Raptor: Call of the Shadows | `raptor` | `raptor` | the shareware episode               |
 | Cosmo's Cosmic Adventure | `cosmo` | `cosmo`   | the shareware episode               |
 | Xargon              | `xargon`     | `xargon1`, `xargon2`, `xargon3` | the whole game          |
+| Jazz Jackrabbit     | `openjazz`   | `openjazz`   | the shareware episode               |
 | Abuse               | `abuse`      | `abuse`      | the whole game; its sound downloaded as it installs |
 | Cave Story          | `cavestory`  | `cavestory`  | the whole game, downloaded as it installs |
 | The Ur-Quan Masters | `urquan`     | `urquan`     | the whole game                      |
@@ -41,7 +42,7 @@ can play it on either, its section below says how to choose:
 Install the ones you want:
 
 ```
-doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor cosmo xargon abuse cavestory urquan xu4 nethack zork curseofwar solitaire-games vanillatd vanillara
+doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d fbdoom freedoom duke3d rott sw heretic hexen strife opentyrian raptor cosmo xargon openjazz abuse cavestory urquan xu4 nethack zork curseofwar solitaire-games vanillatd vanillara
 ```
 
 Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
@@ -52,7 +53,7 @@ added another way needs the groups for sound, the screen and the pads:
 see [Users](/skinkmax-os/using/settings/#users).
 
 For the full versions of Commander Keen 4, Wolfenstein 3D, Doom, Duke
-Nukem 3D, Rise of the Triad, Shadow Warrior, Heretic, Hexen, Raptor and Cosmo, copy your own game files
+Nukem 3D, Rise of the Triad, Shadow Warrior, Heretic, Hexen, Raptor, Cosmo and Jazz Jackrabbit, copy your own game files
 in as below: copy them over the network or on the card (see [Moving files](/skinkmax-os/using/files/)).
 
 ## Commander Keen 1, 2 and 3
@@ -293,6 +294,27 @@ fires, Y or Select shows the inventory and Start opens the menu.
 Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
 
 Settings and saved games are in `~/.local/share/xargon`.
+
+## Jazz Jackrabbit
+
+Played by OpenJazz. For the full game, all six episodes, copy the files
+of your installed game, the folder with `JAZZ.EXE`, into
+`~/.local/share/openjazz`. That folder is searched before the
+shareware's.
+
+The arrow keys move, Space jumps, Alt fires, Right Ctrl changes weapon,
+P pauses and Esc opens the menu. Setup Options in the main menu changes
+the keys and the joystick's buttons. During play, F9 shows the frame
+rate.
+
+Its music is on the Gravis Ultrasound, and its sound effects are
+sampled sound. When another program has the GUS, the music is mixed
+with the sound effects instead.
+
+OpenJazz can't save games yet. Load Game loads the DOS game's saves,
+`SAVE.0` to `SAVE.3`, if you copy them in with the game files.
+
+Settings are in `~/.config/openjazz`.
 
 ## Abuse
 

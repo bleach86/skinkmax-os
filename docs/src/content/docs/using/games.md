@@ -311,10 +311,12 @@ Its music is on the Gravis Ultrasound, and its sound effects are
 sampled sound. When another program has the GUS, the music is mixed
 with the sound effects instead.
 
-OpenJazz can't save games yet. Load Game loads the DOS game's saves,
-`SAVE.0` to `SAVE.3`, if you copy them in with the game files.
+Save Game and Load Game are in the menu that Esc opens during play. A
+save takes the character's name, which Setup Options, Character, Name
+changes. The DOS game's saves, `SAVE.0` to `SAVE.3`, load too if you
+copy them in with the game files.
 
-Settings are in `~/.config/openjazz`.
+Settings and saved games are in `~/.config/openjazz`.
 
 ## Abuse
 

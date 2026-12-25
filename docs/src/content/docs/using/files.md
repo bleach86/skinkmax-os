@@ -22,7 +22,7 @@ FileZilla, Cyberduck, or your file manager's "connect to server" with
 `sftp://192.168.1.254`), and log in with your user name and password.
 
 Over the serial line (PPP) the link carries about 250 KB/s, so a 100 MB
-file takes around seven minutes. Over [Ethernet](/skinkmax-os/getting-started/network/#ethernet)
+file takes around seven minutes. Over [Ethernet](/skinkmax-os/getting-started/ethernet/)
 SSH copies at about 600 KB/s, so under three minutes.
 
 ## The MiSTer's shared folder
@@ -34,7 +34,7 @@ MiSTer's card in your PC, or over the network as you usually copy to the
 MiSTer) and Skink Max sees them at once; what Skink Max saves there your
 PC sees the same way.
 
-It needs the same as [Ethernet](/skinkmax-os/getting-started/network/#what-it-needs),
+It needs the same as [Ethernet](/skinkmax-os/getting-started/ethernet/#what-it-needs),
 except the cable: the core from 2026-12-22 or newer and an unstable
 nightly of the MiSTer's main program from 2026-12-23 or newer. Without
 them `/media/mister` is empty.

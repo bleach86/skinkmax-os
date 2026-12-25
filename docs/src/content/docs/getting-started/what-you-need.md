@@ -14,7 +14,7 @@ title: "What you need"
 - **A keyboard.** A mouse and pads are optional.
 - **A network connection on the MiSTer**, wired or Wi-Fi, if Skink Max
   should be on the network. It uses the MiSTer's. For the faster
-  [Ethernet](/skinkmax-os/getting-started/network/#ethernet), the MiSTer
+  [Ethernet](/skinkmax-os/getting-started/ethernet/), the MiSTer
   needs to be wired.
 
 **Files,** all free to download:

@@ -7,6 +7,8 @@ progress bar while it reads the system from the card. Then Linux starts
 and its messages scroll past. The first boot takes a little longer than
 later ones.
 
+![The boot loader: the Skink Max picture, with a progress bar under it as it reads SKINKMAX.BIN from the card](../../../assets/boot-loader.png)
+
 If the boot loader stops with a message in red instead, see
 [Troubleshooting](/skinkmax-os/using/troubleshooting/#the-boot-loader-stops-with-a-message).
 
@@ -14,6 +16,8 @@ If the boot loader stops with a message in red instead, see
 
 The first boot asks a few questions before the login prompt. Use the
 arrow keys, Tab and Enter.
+
+![The first boot's welcome: the keyboard, the time zone and your user come next](../../../assets/first-boot.png)
 
 1. **The keyboard layout.** `us` is the default.
 2. **The time zone.** Pick your region, then your city. The MiSTer keeps

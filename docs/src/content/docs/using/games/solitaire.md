@@ -26,5 +26,5 @@ and FreeCell's double game.
 
 Settings are in `~/.local/share/solitaire-sdl`.
 
-For card games on the desktop itself, see
-[Card games](/skinkmax-os/using/desktop/#card-games).
+For card games in windows on the desktop, see
+[Ace of Penguins](/skinkmax-os/using/games/ace-of-penguins/).

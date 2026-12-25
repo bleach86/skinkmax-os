@@ -28,7 +28,7 @@ export default defineConfig({
 			sidebar: [
 				{
 					label: 'Getting started',
-					items: pages('getting-started', ['what-you-need', 'setting-up', 'first-boot', 'network']),
+					items: pages('getting-started', ['what-you-need', 'setting-up', 'first-boot', 'network', 'ethernet']),
 				},
 				{
 					label: 'Using Skink Max',
@@ -44,7 +44,7 @@ export default defineConfig({
 									'freedoom', 'duke-nukem-3d', 'rise-of-the-triad', 'shadow-warrior',
 									'heretic', 'hexen', 'strife', 'tyrian', 'raptor', 'cosmo', 'xargon',
 									'jazz-jackrabbit', 'abuse', 'cave-story', 'ur-quan-masters',
-									'ultima-iv', 'nethack', 'zork', 'curse-of-war', 'solitaire',
+									'ultima-iv', 'nethack', 'zork', 'curse-of-war', 'solitaire', 'ace-of-penguins',
 									'command-and-conquer', 'red-alert', 'second-reality',
 								]),
 								{
@@ -59,7 +59,7 @@ export default defineConfig({
 								},
 							],
 						},
-						...pages('using', ['sound', 'controllers', 'troubleshooting']),
+						...pages('using', ['sound', 'music', 'controllers', 'troubleshooting']),
 					],
 				},
 				{
@@ -67,7 +67,8 @@ export default defineConfig({
 					collapsed: true,
 					items: pages('reference', [
 						'machine', 'address-map', 'booting', 'video', 'card', 'input', 'sound',
-						'clock', 'random', 'serial', 'counters', 'libskinkmax',
+						'sound-blaster', 'opl3', 'gus',
+						'clock', 'random', 'serial', 'mailbox', 'counters', 'libskinkmax',
 					]),
 				},
 				{

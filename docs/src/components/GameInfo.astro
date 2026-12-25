@@ -1,0 +1,140 @@
+---
+// A game's infobox: its screenshot, then its facts, floated beside the
+// page's text (beside it on a wide screen, above it on a narrow one)
+import { Image } from 'astro:assets';
+
+const { game, title } = Astro.props;
+const internal = game.port.url.startsWith('/');
+const rows = [
+	['Developer', game.developer],
+	['Publisher', game.publisher],
+	['Released', game.released],
+].filter(([, v]) => v);
+---
+
+<aside class="game-info not-content">
+	{
+		game.screenshot && (
+			<Image
+				src={game.screenshot}
+				alt={game.screenshotAlt ?? `${title} on Skink Max`}
+				widths={[320, 640]}
+				sizes="(max-width: 50rem) 100vw, 20rem"
+			/>
+		)
+	}
+	<div class="game-info-title">{title}</div>
+	<dl>
+		{
+			rows.map(([k, v]) => (
+				<>
+					<dt>{k}</dt>
+					<dd>{v}</dd>
+				</>
+			))
+		}
+		<dt>Played by</dt>
+		<dd>
+			<a href={game.port.url} target={internal ? undefined : '_blank'}>{game.port.name}</a>
+			{game.port.licence && <span class="game-info-licence">{game.port.licence}</span>}
+		</dd>
+		<dt>{game.packages.length > 1 ? 'Packages' : 'Package'}</dt>
+		<dd>
+			{game.packages.map((p, i) => (
+				<>
+					{i > 0 && ' '}
+					<code>{p}</code>
+				</>
+			))}
+		</dd>
+		{
+			game.commands && (
+				<>
+					<dt>{game.commands.length > 1 ? 'Commands' : 'Command'}</dt>
+					<dd>
+						{game.commands.map((c, i) => (
+							<>
+								{i > 0 && ' '}
+								<code>{c}</code>
+							</>
+						))}
+					</dd>
+				</>
+			)
+		}
+		{
+			game.comesWith && (
+				<>
+					<dt>Comes with</dt>
+					<dd>{game.comesWith}</dd>
+				</>
+			)
+		}
+	</dl>
+</aside>
+
+<style>
+	.game-info {
+		float: right;
+		clear: right;
+		width: 20rem;
+		margin: 0 0 1.5rem 2rem;
+		background: var(--sl-color-gray-6);
+		border: 1px solid var(--sl-color-gray-5);
+		border-top: 3px solid var(--sl-color-accent);
+		border-radius: 0.5rem;
+		overflow: hidden;
+		font-size: var(--sl-text-sm);
+	}
+	.game-info img {
+		display: block;
+		width: 100%;
+		height: auto;
+		image-rendering: pixelated;
+		border-bottom: 1px solid var(--sl-color-gray-5);
+	}
+	.game-info-title {
+		padding: 0.75rem 1rem 0.25rem;
+		font-size: var(--sl-text-lg);
+		font-weight: 600;
+		color: var(--sl-color-white);
+		line-height: 1.3;
+	}
+	dl {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 0.4rem 0.9rem;
+		margin: 0;
+		padding: 0.5rem 1rem 1rem;
+	}
+	dt {
+		color: var(--sl-color-gray-3);
+		font-weight: 600;
+	}
+	dd {
+		margin: 0;
+		color: var(--sl-color-gray-1);
+	}
+	dd code {
+		font-size: 0.85em;
+		background: var(--sl-color-gray-5);
+		padding: 0.05rem 0.3rem;
+		border-radius: 0.25rem;
+		white-space: nowrap;
+	}
+	dd a {
+		color: var(--sl-color-accent);
+	}
+	.game-info-licence {
+		display: block;
+		color: var(--sl-color-gray-3);
+		font-size: 0.9em;
+	}
+	@media (max-width: 50rem) {
+		.game-info {
+			float: none;
+			width: 100%;
+			margin: 0 0 1.5rem;
+		}
+	}
+</style>

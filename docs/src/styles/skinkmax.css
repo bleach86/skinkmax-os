@@ -47,3 +47,17 @@
 .hero img {
 	max-width: 22rem;
 }
+
+/* Beside a game's infobox (GameInfo.astro): code blocks and tables keep
+   to the text's side instead of running under the box */
+.sl-markdown-content .expressive-code,
+.sl-markdown-content table {
+	overflow: hidden;
+}
+
+/* A game page's screenshots in its text */
+.sl-markdown-content p > img {
+	border-radius: 0.5rem;
+	border: 1px solid var(--sl-color-gray-5);
+	image-rendering: pixelated;
+}

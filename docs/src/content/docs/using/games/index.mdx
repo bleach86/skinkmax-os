@@ -1,0 +1,76 @@
+---
+title: "Games"
+---
+
+import GameGrid from '../../../../components/GameGrid.astro';
+
+Thirty games are packaged. They run at or near their full speed, with
+their music on the Gravis Ultrasound or the OPL3 synthesiser. Each has its
+own page, with its keys, its sound, where it keeps its settings and saved
+games, and how to add your own copy of the full game.
+
+<GameGrid
+	slugs={[
+		'keen-vorticons', 'keen-galaxy', 'keen-6', 'wolfenstein-3d', 'doom', 'freedoom',
+		'duke-nukem-3d', 'rise-of-the-triad', 'shadow-warrior', 'heretic', 'hexen', 'strife',
+		'tyrian', 'raptor', 'cosmo', 'xargon', 'jazz-jackrabbit', 'abuse', 'cave-story',
+		'ur-quan-masters', 'ultima-iv', 'nethack', 'zork', 'curse-of-war', 'solitaire',
+		'command-and-conquer', 'red-alert',
+	]}
+/>
+
+Install the ones you want:
+
+```
+doas apk add keen1 keen2 keen3 keen4 keen5 keen6 wolf3d doom freedoom duke3d rott sw heretic hexen strife opentyrian raptor cosmo xargon openjazz abuse cavestory urquan xu4 nethack zork curseofwar solitaire-games vanillatd vanillara
+```
+
+## ScummVM's games
+
+[ScummVM](/skinkmax-os/using/games/scummvm/) plays ten more: adventure
+games their makers released as freeware, each its own package.
+
+<GameGrid
+	slugs={[
+		'beneath-a-steel-sky', 'flight-of-the-amazon-queen', 'lure-of-the-temptress', 'drascula',
+		'dreamweb', 'nippon-safes', 'soltys', 'sfinx', 'god-of-thunder',
+		'mystery-house',
+	]}
+/>
+
+## And a demo
+
+<GameGrid slugs={['second-reality']} />
+
+## Playing them
+
+Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
+Each fills the screen; quitting the game brings you back.
+
+Users made by the first boot or by skinkmax-config can play them. A user
+added another way needs the groups for sound, the screen and the pads:
+see [Users](/skinkmax-os/using/settings/#users).
+
+Where a game plays your own copy of the full version, its page says which
+files it needs and where they go. Copy them over the network or on the
+card: see [Moving files](/skinkmax-os/using/files/).
+
+## Removing the downloaded data
+
+Removing `opentyrian`, `abuse`, `cavestory`, `hexen`, `sw` or one of
+ScummVM's games leaves the downloaded files behind. To remove them as
+well:
+
+```
+doas rm -r /usr/share/games/tyrian
+doas rm -r /usr/share/games/abuse/sfx /usr/share/games/abuse/music
+doas rm -r /usr/share/games/cavestory
+doas rm -r /usr/share/games/hexen
+doas rm -r /usr/share/games/jfsw
+```
+
+For one of ScummVM's games, its folder is named after its package:
+
+```
+doas rm -r /usr/share/games/beneath-a-steel-sky
+```

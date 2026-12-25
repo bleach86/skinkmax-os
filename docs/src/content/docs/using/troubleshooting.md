@@ -27,7 +27,7 @@ Set a video filter in the MiSTer's OSD: see
 
 ## No network
 
-- Check the OSD: **UART mode** must be **PPP** (see
+- For the serial line, check the OSD: **UART mode** must be **PPP** (see
   [The network and SSH](/skinkmax-os/getting-started/network/)).
 - Check the MiSTer itself is on the network.
 - `ip addr show ppp0` on Skink Max should show an `inet` address. If it

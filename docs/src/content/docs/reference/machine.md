@@ -34,7 +34,7 @@ The CPU starts at 0x8000_0000 in machine mode.
 | ----------- | ------ | ------ | ---------- | -------------------------- |
 | 0x8000_0000 | 456 MB | yes    | yes        | RAM                        |
 | 0x6000_0000 | 128 MB | no     | no         | the SDRAM: video memory and the GUS's |
-| 0x1000_0000 | 256 MB | no     | no         | devices                    |
+| 0x1000_0000 | 256 MB | no     | no         | devices, and the [mailbox](/skinkmax-os/reference/mailbox/) |
 | 0x0C00_0000 | 64 MB  | no     | no         | PLIC                       |
 | 0x0200_0000 | 64 KB  | no     | no         | CLINT                      |
 
@@ -62,8 +62,10 @@ either faults (a bus error) or is ignored, as each page says.
 
 ## DMA and the caches
 
-The SD card reads and writes RAM by DMA, and the Sound Blaster reads it,
-without looking in the CPU's data cache. Before a device reads a buffer,
+The SD card and the Sound Blaster read and write RAM by DMA, and the
+MiSTer's main program reads and writes
+[the shared folder's buffer](/skinkmax-os/reference/mailbox/#the-shared-folder),
+none of them looking in the CPU's data cache. Before a device reads a buffer,
 write it back with
 `cbo.clean` on each 64-byte line. After a device writes one, drop the
 lines with `cbo.inval` before reading it. DMA addresses are physical, and

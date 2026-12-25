@@ -18,28 +18,57 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/bleach86/skinkmax-os' },
 			],
 			customCss: ['./src/styles/skinkmax.css'],
-			components: { ThemeProvider: './src/components/ThemeProvider.astro' },
+			components: {
+				ThemeProvider: './src/components/ThemeProvider.astro',
+				MarkdownContent: './src/components/MarkdownContent.astro',
+			},
 			expressiveCode: { themes: ['ayu-dark', 'github-light'] },
 			lastUpdated: false,
 			pagination: true,
 			sidebar: [
 				{
 					label: 'Getting started',
-					items: pages('getting-started', ['what-you-need', 'setting-up', 'first-boot', 'network']),
+					items: pages('getting-started', ['what-you-need', 'setting-up', 'first-boot', 'network', 'ethernet']),
 				},
 				{
 					label: 'Using Skink Max',
-					items: pages('using', [
-						'basics', 'software', 'settings', 'files', 'desktop', 'games', 'sound',
-						'controllers', 'troubleshooting',
-					]),
+					items: [
+						...pages('using', ['basics', 'software', 'settings', 'files', 'desktop']),
+						{
+							label: 'Games',
+							collapsed: true,
+							items: [
+								{ label: 'All the games', slug: 'using/games' },
+								...pages('using/games', [
+									'keen-vorticons', 'keen-galaxy', 'keen-6', 'wolfenstein-3d', 'doom',
+									'freedoom', 'duke-nukem-3d', 'rise-of-the-triad', 'shadow-warrior',
+									'heretic', 'hexen', 'strife', 'tyrian', 'raptor', 'cosmo', 'xargon',
+									'jazz-jackrabbit', 'abuse', 'cave-story', 'ur-quan-masters',
+									'ultima-iv', 'nethack', 'zork', 'curse-of-war', 'solitaire', 'ace-of-penguins',
+									'command-and-conquer', 'red-alert', 'second-reality',
+								]),
+								{
+									label: 'ScummVM',
+									collapsed: true,
+									items: pages('using/games', [
+										'scummvm', 'beneath-a-steel-sky', 'flight-of-the-amazon-queen',
+										'lure-of-the-temptress', 'drascula', 'dreamweb', 'nippon-safes',
+										'soltys', 'sfinx', 'god-of-thunder',
+										'mystery-house',
+									]),
+								},
+							],
+						},
+						...pages('using', ['sound', 'music', 'controllers', 'troubleshooting']),
+					],
 				},
 				{
 					label: 'Programming reference',
 					collapsed: true,
 					items: pages('reference', [
 						'machine', 'address-map', 'booting', 'video', 'card', 'input', 'sound',
-						'clock', 'random', 'serial', 'counters', 'libskinkmax',
+						'sound-blaster', 'opl3', 'gus',
+						'clock', 'random', 'serial', 'mailbox', 'counters', 'libskinkmax',
 					]),
 				},
 				{

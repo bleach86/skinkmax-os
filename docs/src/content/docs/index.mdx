@@ -17,6 +17,7 @@ hero:
 ---
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import GameGrid from '../../components/GameGrid.astro';
 
 Load the Skink Max core and the MiSTer becomes a computer of its own, with
 its own screen, sound, keyboard, mouse and pads. It runs
@@ -30,9 +31,9 @@ itself, and loading another core puts it back as it was.
 		installed with one command.
 	</Card>
 	<Card title="Games" icon="star">
-		Doom, Duke Nukem 3D, Rise of the Triad, Tyrian, Abuse and Cave Story,
-		with their music on an OPL3 synthesiser or a Gravis Ultrasound
-		rebuilt in the FPGA.
+		Doom, Commander Keen, Duke Nukem 3D, Command & Conquer, ScummVM's
+		adventures and many more, with their music on an OPL3 synthesiser or
+		a Gravis Ultrasound rebuilt in the FPGA.
 	</Card>
 	<Card title="A desktop" icon="seti:image">
 		X with the IceWM window manager, when you want windows and a mouse.
@@ -44,17 +45,28 @@ itself, and loading another core puts it back as it was.
 	</Card>
 </CardGrid>
 
+## Some of the games
+
+<GameGrid
+	slugs={[
+		'doom', 'keen-galaxy', 'duke-nukem-3d', 'tyrian', 'cave-story',
+		'command-and-conquer', 'ur-quan-masters', 'beneath-a-steel-sky',
+	]}
+/>
+
+[All the games](/skinkmax-os/using/games/)
+
 ## The docs
 
 <CardGrid>
 	<LinkCard
 		title="Getting started"
-		description="What you need, writing the card, the first boot and the network."
+		description="What you need, writing the card, the first boot, the network and Ethernet."
 		href="/skinkmax-os/getting-started/what-you-need/"
 	/>
 	<LinkCard
 		title="Using Skink Max"
-		description="Software, settings, moving files, the desktop, games, sound and troubleshooting."
+		description="Software, settings, moving files, the desktop, games, sound, music and troubleshooting."
 		href="/skinkmax-os/using/basics/"
 	/>
 	<LinkCard

@@ -27,7 +27,7 @@ Set a video filter in the MiSTer's OSD: see
 
 ## No network
 
-- Check the OSD: **UART mode** must be **PPP** (see
+- For the serial line, check the OSD: **UART mode** must be **PPP** (see
   [The network and SSH](/skinkmax-os/getting-started/network/)).
 - Check the MiSTer itself is on the network.
 - `ip addr show ppp0` on Skink Max should show an `inet` address. If it
@@ -35,7 +35,7 @@ Set a video filter in the MiSTer's OSD: see
 - For Ethernet, `ip addr show eth0` should show one. If there's no
   `eth0` at all, or `dmesg | grep skinkmax-eth` says the MiSTer's main
   program has no network for it, check the core and the main program are
-  new enough (see [What it needs](/skinkmax-os/getting-started/network/#what-it-needs));
+  new enough (see [What it needs](/skinkmax-os/getting-started/ethernet/#what-it-needs));
   if it says the cable is out, plug the MiSTer in.
 
 ## Names don't resolve, but `ping 9.9.9.9` works

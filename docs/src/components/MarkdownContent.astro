@@ -1,0 +1,22 @@
+---
+// Starlight's MarkdownContent, with a game's infobox first on a game's
+// page (its frontmatter's game:), the text running beside it
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import GameInfo from './GameInfo.astro';
+
+const { game, title } = Astro.locals.starlightRoute.entry.data;
+---
+
+<Default>
+	{game && <GameInfo game={game} title={title} />}
+	<slot />
+	{game && <div class="game-info-end" />}
+</Default>
+
+<style>
+	/* a short page's text ends above the infobox's foot: keep the
+	   infobox inside the page, above the previous/next links */
+	.game-info-end {
+		clear: both;
+	}
+</style>

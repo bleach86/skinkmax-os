@@ -98,7 +98,8 @@ Open either at the sounds' own rate, from 4,000 to 48,000 Hz. The card
 plays every one of them, and a sound at that rate and pitch 0x10000 is
 mixed as it is, which costs the CPU least.
 
-For the OPL3 and the GUS, see [Sound](/skinkmax-os/reference/sound/).
+For the OPL3 and the GUS, see [the OPL3](/skinkmax-os/reference/opl3/)
+and [the GUS](/skinkmax-os/reference/gus/).
 
 ## The timer
 
@@ -118,3 +119,36 @@ doas apk add libskinkmax-sdl-devel
 ```
 
 Get the flags from `pkg-config skinkmax-sdl2` or `skinkmax-sdl3`.
+
+## Text screens
+
+`libskinkmax-txt` is the screen, keyboard, mouse and pads of
+textscreen, the text-mode interface library from Chocolate Doom: what
+its `txt_sdl.c` does with SDL, on libskinkmax. It's for programs that
+carry their own copy of textscreen, as Chocolate Doom, its setup and
+Raptor do, for their setup screens and their text screens at quitting.
+
+```
+doas apk add libskinkmax-txt-devel
+```
+
+Include `<skinkmax-txt.h>` and get the flags from
+`pkg-config skinkmax-txt`. The screen is 80×25 cells of code page 437,
+drawn with textscreen's 8×16 font in the framebuffer's 640×400 mode, which
+the core shows at 70 Hz, as a VGA showed its text mode.
+
+The calls of textscreen's `txt_main.h` that every copy of `txt_sdl.c`
+has the same are the library's, under their own names (`TXT_SetColor`,
+`TXT_UpdateScreen` and the rest). The four that copies change stay the
+program's, each calling the library's for the work:
+
+| The program's | Calls |
+| ------------- | ----- |
+| `TXT_Init`, `TXT_Shutdown` | `SMT_Init(colors)`, with the 16 colours or NULL for textscreen's own; `SMT_Shutdown()` |
+| `TXT_GetChar` | `SMT_GetChar()`: textscreen's keys, the mouse's buttons from 256, text past ASCII from 512; -1 for none |
+| `TXT_Sleep` | `SMT_Sleep(timeout, fds, nfds)`, waking for keys, the mouse or the pads' descriptors |
+
+`SMT_Suspend()` gives the console back for another program, as a setup
+does when it starts its game, and `SMT_Resume()` takes it again.
+`SMT_PollPads(event, user)` reports each pad's buttons and axes as SDL's
+game controller events would, for a setup to bind them.

@@ -28,3 +28,21 @@ the d-pad works as the left stick too.
 
 To see what a pad sends, install `evtest` and run `evtest`, then pick
 the pad from its list.
+
+## Games with a pad
+
+These games play with a pad; each game's page has its buttons.
+
+| Game | The pad |
+| ---- | ------- |
+| [Doom](/skinkmax-os/using/games/doom/#playing), [Freedoom](/skinkmax-os/using/games/freedoom/) | set up the first time it runs, in one of three layouts, by the pad's sticks and shoulder buttons |
+| [Heretic](/skinkmax-os/using/games/heretic/#playing), [Hexen](/skinkmax-os/using/games/hexen/#playing), [Strife](/skinkmax-os/using/games/strife/#playing) | as Doom's, with the inventory on the d-pad |
+| [Duke Nukem 3D](/skinkmax-os/using/games/duke-nukem-3d/#playing), [Shadow Warrior](/skinkmax-os/using/games/shadow-warrior/#playing) | works as soon as it's plugged in |
+| [Raptor](/skinkmax-os/using/games/raptor/#playing) | with the joystick chosen in its setup |
+| [Commander Keen 4 and 5](/skinkmax-os/using/games/keen-galaxy/), [Keen 6](/skinkmax-os/using/games/keen-6/) | the d-pad or left stick moves, A jumps, B pogoes, X fires |
+| [Cosmo's Cosmic Adventure](/skinkmax-os/using/games/cosmo/), [Xargon](/skinkmax-os/using/games/xargon/) | the d-pad or stick moves, A jumps |
+| [Abuse](/skinkmax-os/using/games/abuse/) | both sticks: one moves, the other aims |
+| [Cave Story](/skinkmax-os/using/games/cave-story/) | once its buttons are set in the game's Options |
+| [The Ur-Quan Masters](/skinkmax-os/using/games/ur-quan-masters/) | works as soon as it's plugged in |
+| [Ultima IV](/skinkmax-os/using/games/ultima-iv/) | the d-pad or stick moves; A is Enter, B is Esc |
+| [Command & Conquer](/skinkmax-os/using/games/command-and-conquer/), [Red Alert](/skinkmax-os/using/games/red-alert/) | the stick moves the pointer, A clicks |

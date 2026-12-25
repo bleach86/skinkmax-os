@@ -73,15 +73,15 @@ Skink Max's own:
 | Package            | What it is                                                     |
 | ------------------ | -------------------------------------------------------------- |
 | `skinkmax-desktop` | a windowed desktop: see [The desktop](/skinkmax-os/using/desktop/)              |
-| `keen1`, `keen2`, `keen3`, `keen4`, `keen5`, `keen6`, `wolf3d`, `fbdoom`, `freedoom`, `duke3d`, `rott`, `sw`, `heretic`, `hexen`, `strife`, `opentyrian`, `raptor`, `cosmo`, `xargon`, `abuse`, `cavestory`, `urquan`, `xu4`, `nethack`, `zork`, `curseofwar`, `solitaire-games`, `vanillatd`, `vanillara`, `scummvm` and its games | games: see [Games](/skinkmax-os/using/games/)    |
-| `frotz`            | plays Zork and other text adventures: see [Games](/skinkmax-os/using/games/#zork-and-other-text-adventures) |
-| `ace-of-penguins`  | card games for the desktop                                     |
+| the games          | Doom, Keen, Duke Nukem 3D, ScummVM and the rest, each its own package: see [Games](/skinkmax-os/using/games/), whose page for each game names it |
+| `frotz`            | plays Zork and other text adventures: see [Games](/skinkmax-os/using/games/zork/#other-text-adventures) |
+| `ace-of-penguins`  | card games for the desktop: see [Ace of Penguins](/skinkmax-os/using/games/ace-of-penguins/) |
 | `tcc`              | the Tiny C Compiler: small, and compiles quickly               |
 | `micropython`      | a small Python                                                 |
 | `mawk`             | a fast AWK                                                     |
-| `alsa-tools`       | `sbiload`, for playing MIDI on the OPL3: see [Sound](/skinkmax-os/using/sound/) |
-| `kew`              | a music player: FLAC, MP3 and the rest, modules on the Gravis Ultrasound and AdLib music on the OPL3: see [Sound](/skinkmax-os/using/sound/#playing-music) |
-| `adplay`           | plays AdLib music files on the OPL3: see [Sound](/skinkmax-os/using/sound/) |
+| `alsa-tools`       | `sbiload`, for playing MIDI on the OPL3: see [Playing music](/skinkmax-os/using/music/#midi-on-the-opl3) |
+| `kew`              | a music player: FLAC, MP3 and the rest, modules on the Gravis Ultrasound and AdLib music on the OPL3: see [Playing music](/skinkmax-os/using/music/) |
+| `adplay`           | plays AdLib music files on the OPL3: see [Playing music](/skinkmax-os/using/music/#adlib-music-on-the-opl3) |
 
 ## Packages that are part of Skink Max
 

@@ -12,6 +12,8 @@ doas skinkmax-config
 Move with the arrow keys, choose with Enter, and use Tab to reach
 `<Select>`, `<Back>` and `<Finish>`.
 
+![skinkmax-config's main menu: System, Interface, Localisation and Advanced Options, Update and About](../../../assets/skinkmax-config.png)
+
 | Menu                 | Item              | Changes                                                |
 | -------------------- | ----------------- | ------------------------------------------------------ |
 | System Options       | Password          | your password                                          |

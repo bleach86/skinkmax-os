@@ -13,12 +13,22 @@ documentation framework.
 | `docs/src/styles/skinkmax.css` | the colours: Ayu's dark ones |
 | `docs/src/components/ThemeProvider.astro` | makes dark the default theme |
 | `docs/src/assets/skink.png` | the skink, in the header and on the front page |
+| `docs/src/assets/games/` | the games' screenshots |
+| `docs/src/content.config.ts` | the facts a game's page can give in its frontmatter, under `game:` |
+| `docs/src/components/MarkdownContent.astro` | puts a game page's infobox (`GameInfo.astro`) at its top |
+| `docs/src/components/GameGrid.astro` | the games' cards, on the games page and the front page |
 
 Each page starts with its title in frontmatter, not as a `#` heading.
 Links between pages are site paths: `/skinkmax-os/using/basics/`, with
 `#heading` for a section.
 
-To see them as you write, with Node.js 22 or later:
+A game's page is in `using/games/`, with its facts under `game:` in its
+frontmatter: its packages, commands, port and screenshot (see
+`content.config.ts` for the rest). List it in the sidebar and in a
+`GameGrid` on the games page, `using/games/index.mdx`.
+
+To see them as you write, with Node.js 22.23.4 or later (Astro's
+minimum):
 
 ```
 cd docs

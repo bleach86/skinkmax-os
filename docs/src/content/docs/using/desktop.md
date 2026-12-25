@@ -22,6 +22,8 @@ The taskbar appears along the bottom after about half a minute. The
 button at its left opens the menu: a terminal, the games, and **Logout**,
 which closes the desktop and takes you back to the console.
 
+![The desktop: IceWM with fastfetch and htop in two terminals, and the taskbar along the bottom](../../../assets/desktop.png)
+
 The screen is 640×480 and drawn by the CPU alone, so keep to a window or
 two at a time.
 
@@ -31,34 +33,9 @@ when you quit it.
 
 ## Card games
 
-[Ace of Penguins](http://www.delorie.com/store/ace/) is a set of small
-games for the desktop:
-
-```
-doas apk add ace-of-penguins
-```
-
-They're in IceWM's menu, in the Game folder, each named "Penguin" and the
-game, or start them from a terminal:
-
-| Command       | Game                                   |
-| ------------- | -------------------------------------- |
-| `solitaire`   | Klondike                               |
-| `freecell`    | FreeCell                               |
-| `spider`      | Spider                                 |
-| `golf`        | Golf                                   |
-| `canfield`    | Canfield                               |
-| `thornq`      | Thornq, a solitaire                    |
-| `minesweeper` | Minesweeper                            |
-| `mastermind`  | Mastermind                             |
-| `merlin`      | Merlin, a puzzle of nine cells        |
-| `pegged`      | Peg solitaire                          |
-| `taipei`      | Taipei, a mahjong solitaire            |
-
-F1 or H shows a game's rules (all but Canfield's).
-
-For Klondike, FreeCell, Spider and Pyramid on the whole screen, see
-[Solitaire](/skinkmax-os/using/games/#solitaire).
+[Ace of Penguins](/skinkmax-os/using/games/ace-of-penguins/) has
+Klondike, FreeCell, Minesweeper and eight more small games in windows of
+their own, in IceWM's Game folder.
 
 ## Starting something else
 

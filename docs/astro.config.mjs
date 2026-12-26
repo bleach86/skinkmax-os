@@ -1,7 +1,9 @@
 // The docs site: Starlight, published on GitHub Pages under /skinkmax-os
-// (.github/workflows/docs.yml). The sidebar lists every page, in order.
+// (.github/workflows/docs.yml). The sidebar lists every page, in order;
+// the games come from their pages (src/games.mjs).
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { games, scummvmGames, demos } from './src/games.mjs';
 
 const pages = (dir, names) => names.map((n) => `${dir}/${n}`);
 
@@ -39,23 +41,11 @@ export default defineConfig({
 							collapsed: true,
 							items: [
 								{ label: 'All the games', slug: 'using/games' },
-								...pages('using/games', [
-									'keen-vorticons', 'keen-galaxy', 'keen-6', 'wolfenstein-3d', 'doom',
-									'freedoom', 'duke-nukem-3d', 'rise-of-the-triad', 'shadow-warrior',
-									'heretic', 'hexen', 'strife', 'tyrian', 'raptor', 'cosmo', 'xargon',
-									'jazz-jackrabbit', 'abuse', 'cave-story', 'ur-quan-masters',
-									'ultima-iv', 'nethack', 'zork', 'curse-of-war', 'solitaire', 'ace-of-penguins',
-									'command-and-conquer', 'red-alert', 'second-reality',
-								]),
+								...pages('using/games', [...games, ...demos]),
 								{
 									label: 'ScummVM',
 									collapsed: true,
-									items: pages('using/games', [
-										'scummvm', 'beneath-a-steel-sky', 'flight-of-the-amazon-queen',
-										'lure-of-the-temptress', 'drascula', 'dreamweb', 'nippon-safes',
-										'soltys', 'sfinx', 'god-of-thunder',
-										'mystery-house',
-									]),
+									items: pages('using/games', ['scummvm', ...scummvmGames]),
 								},
 							],
 						},

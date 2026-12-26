@@ -1,0 +1,16 @@
+---
+// The games page's apk add line: each game's packages, from its page's
+// game.packages, in the order given (slugs under using/games/)
+import { getCollection } from 'astro:content';
+import { Code } from '@astrojs/starlight/components';
+
+const { slugs } = Astro.props;
+const entries = await getCollection('docs');
+const packages = slugs.flatMap((slug) => {
+	const entry = entries.find((e) => e.id === `using/games/${slug}`);
+	if (!entry) throw new Error(`GameInstall: no page using/games/${slug}`);
+	return entry.data.game?.packages ?? [];
+});
+---
+
+<Code code={`doas apk add ${packages.join(' ')}`} />

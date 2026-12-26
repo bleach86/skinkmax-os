@@ -1,6 +1,6 @@
 # The boot loader, boot/: built on a push that changes it, to check it
 # still builds and still fits the core's 16 KB copy of boot1.rom, which a
-# reboot replays (docs/src/hardware/booting.md). It's published with each
+# reboot replays (docs/src/content/docs/reference/booting.mdx). It's published with each
 # card release (card.yml).
 
 name: Boot loader

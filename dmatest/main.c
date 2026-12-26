@@ -450,8 +450,12 @@ int main(void)
 	check("finished: pending, claimed", e == 0 && take(SRC_SPI, eng_off));
 	check("off and completed: not pending", !(PENDING & (1u << SRC_SPI)));
 
-	test_sound(0);
-	test_sound(1);
+	// The old sound device: gone from cores of version 1 up, which have the
+	// Sound Blaster 16 in its place
+	if ((*SND_STATUS >> 56) == 0) {
+		test_sound(0);
+		test_sound(1);
+	}
 
 	log_printf("7. Speed\n");
 	sg[0] = (struct seg){BIG, SPEED * 512};

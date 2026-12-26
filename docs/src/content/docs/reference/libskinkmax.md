@@ -57,7 +57,7 @@ back by itself when the program exits or crashes.
 | `SM_ConsoleOpen()` | puts the console in graphics mode and its keyboard in raw mode |
 | `SM_AtRestore(fn)` | runs `fn` as the console is put back |
 | `SM_PollKeyboard(key)` | calls `key(code, pressed)` for each key since the last call, with Linux's keycodes |
-| `SM_MouseOpen()`, `SM_PollMouse(&dx, &dy, &buttons, &wheel)` | the mouse |
+| `SM_MouseOpen()`, `SM_PollMouse(&dx, &dy, &buttons, &wheel)` | the mouse, through libinput, at the speed and acceleration set in skinkmax-config |
 | `SM_PadCount()`, `SM_PadOpen(i)`, `SM_PollPads()` | the pads, then `SM_PadAxis`, `SM_PadButton` and `SM_PadHat` read one |
 
 A program linked to the library and started from somewhere other than a

@@ -44,6 +44,7 @@ The tests:
 | `rngtest/`   | the random number generator                                  |
 | `resettest/` | starting again: the loaded program's copy and the reset register |
 | `uarttest/`  | the serial link to the MiSTer, measured by `tools/uartbench.py` |
+| `nettest/`   | the mailbox the network bridge trades frames through         |
 
 The bare-metal programs build with LLVM (clang and ld.lld, 15 or later):
 `make` in the folder gives `build/boot1.rom`, which goes in the core's

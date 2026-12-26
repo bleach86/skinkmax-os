@@ -4,7 +4,7 @@ game:
   developer: "Cygnus Studios"
   publisher: "Apogee Software"
   released: "1 April 1994, for MS-DOS"
-  packages: ["raptor"]
+  packages: ["raptor-cots"]
   commands: ["raptor"]
   port:
     name: "Raptor"
@@ -16,7 +16,7 @@ game:
 ---
 
 ```
-doas apk add raptor
+doas apk add raptor-cots
 ```
 
 For the full game, copy its `FILE0000.GLB` to `FILE0004.GLB` into

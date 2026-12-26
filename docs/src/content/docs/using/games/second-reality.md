@@ -1,6 +1,7 @@
 ---
 title: "Second Reality"
 game:
+  demo: true
   developer: "Future Crew"
   released: "shown at Assembly '93 on 30 July 1993, for MS-DOS"
   packages: ["secondreality"]

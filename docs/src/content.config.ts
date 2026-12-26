@@ -7,6 +7,7 @@ import { docsSchema } from '@astrojs/starlight/schema';
 // infobox (GameInfo.astro) and its card on the games page (GameGrid.astro)
 const game = ({ image }) =>
 	z.object({
+		demo: z.boolean().optional(),
 		developer: z.string().optional(),
 		publisher: z.string().optional(),
 		released: z.string().optional(),

@@ -45,6 +45,7 @@ load the core. Results show on the screen.
 | `rngtest`   | the random number generator                                |
 | `resettest` | restarting the machine                                     |
 | `uarttest`  | the serial link to the MiSTer, with `tools/uartbench.py`   |
+| `nettest`   | the mailbox the network bridge trades frames through       |
 
 `make SIM=1` in a test's folder builds it for
 [the simulator](/skinkmax-os/building/core/#the-simulator) instead, into `build-sim/`.

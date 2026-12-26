@@ -16,6 +16,10 @@ MiSTer keeps F12 for its OSD, so programs never see that key.
 The mouse works on [the desktop](/skinkmax-os/using/desktop/) and in the games that use
 one, with its wheel and extra buttons. On the console it does nothing.
 
+Set its speed and acceleration in
+[skinkmax-config](/skinkmax-os/using/settings/#mouse-speed-and-mouse-acceleration):
+Interface Options → Mouse Speed and Mouse Acceleration.
+
 ## Pads
 
 Up to six pads, as the MiSTer's players 1 to 6. Player 1 is always the
@@ -41,6 +45,7 @@ These games play with a pad; each game's page has its buttons.
 | [Raptor](/skinkmax-os/using/games/raptor/#playing) | with the joystick chosen in its setup |
 | [Commander Keen 4 and 5](/skinkmax-os/using/games/keen-galaxy/), [Keen 6](/skinkmax-os/using/games/keen-6/) | the d-pad or left stick moves, A jumps, B pogoes, X fires |
 | [Cosmo's Cosmic Adventure](/skinkmax-os/using/games/cosmo/), [Xargon](/skinkmax-os/using/games/xargon/) | the d-pad or stick moves, A jumps |
+| [Duke Nukem II](/skinkmax-os/using/games/duke-nukem-2/) | run Calibrate Joystick in its options menu first; then the d-pad or left stick moves, A jumps, B or X fires |
 | [Abuse](/skinkmax-os/using/games/abuse/) | both sticks: one moves, the other aims |
 | [Cave Story](/skinkmax-os/using/games/cave-story/) | once its buttons are set in the game's Options |
 | [The Ur-Quan Masters](/skinkmax-os/using/games/ur-quan-masters/) | works as soon as it's plugged in |

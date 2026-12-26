@@ -41,6 +41,59 @@ Where a game plays your own copy of the full version, its page says which
 files it needs and where they go. Copy them over the network or on the
 card: see [Moving files](/skinkmax-os/using/files/).
 
+## Getting the files from floppies or a CD
+
+The files a game's page asks for are the ones its installer puts on a
+PC's hard disk. If your copy is floppy disk images or a CD image, get
+them out on your PC first, then copy them to Skink Max.
+
+### Floppy disk images
+
+Most DOS games on floppies came with an installer that unpacks the
+disks. Run it in [DOSBox](https://www.dosbox.com) on your PC. Make an
+empty folder for it to install into, here `~/dos`, then in DOSBox:
+
+```
+mount c ~/dos
+imgmount a disk1.img disk2.img disk3.img disk4.img -t floppy
+a:
+install
+```
+
+On Windows, give Windows paths: `mount c C:\dos`, and the images as
+`C:\Users\ann\Downloads\disk1.img` and so on, in quotes if a path has
+spaces.
+
+Name every disk image, in order, with its full path if it isn't in the
+folder you started DOSBox from. When the installer asks for the next
+disk, press Ctrl+F4 to change to it. Install to drive C; its sound card
+questions don't matter here. The game's files are then in a folder in
+`~/dos`, or `C:\dos` on Windows.
+
+Some games on floppies have no installer, only their files on the disks.
+`dir a:` in DOSBox shows what's there; copy them with `copy a:*.* c:`,
+changing disks with Ctrl+F4 as before.
+
+### CD images
+
+On Windows and macOS, double-click a `.iso` file to open it like a disc;
+on Linux, open it with your file manager. If the files the game's page
+asks for are on it, copy them from there.
+
+If they aren't, the game has to be installed first. Install it in
+DOSBox, with the image as drive D:
+
+```
+mount c ~/dos
+imgmount d game.iso -t iso
+d:
+install
+```
+
+For a `.cue` and `.bin` image, name the `.cue` file. On Windows, the
+paths are Windows ones again: `mount c C:\dos`, and the image's full
+path.
+
 ## Removing the downloaded data
 
 Removing `opentyrian`, `abuse`, `cavestory`, `hexen`, `sw` or one of

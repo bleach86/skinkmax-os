@@ -20,8 +20,10 @@ doas apk add dune2
 ```
 
 It needs the files of Dune II version 1.07, the European, American or
-Hall of Fame release: its `.PAK` files and `DUNE2.EXE`. They go in
-`~/.local/share/opendune`, so make that folder on Skink Max:
+Hall of Fame release: its `.PAK` files and `DUNE2.EXE`, as its installer
+leaves them (from floppy images, see [Getting the files from floppies or
+a CD](/skinkmax-os/using/games/#getting-the-files-from-floppies-or-a-cd)).
+They go in `~/.local/share/opendune`, so make that folder on Skink Max:
 
 ```
 mkdir -p ~/.local/share/opendune

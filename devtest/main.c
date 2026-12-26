@@ -320,8 +320,13 @@ static uint64_t snd_pair(void)
 	return a | b << 32;
 }
 
+// The old sound device: gone from cores of version 1 up, which have the
+// Sound Blaster 16 in its place
+static int old_sound(void) { return (*SND_STATUS >> 56) == 0; }
+
 static void test_sound(void)
 {
+	if (!old_sound()) return;
 	log_printf("The sound\n");
 	*SND_CTRL = 0;
 	snd_n = 0;
@@ -368,6 +373,7 @@ static void test_sound(void)
 // A 750 Hz square wave (64 frames a period), quarter volume, for 2 s
 static void tone(void)
 {
+	if (!old_sound()) return;
 	log_printf("A 750 Hz tone, 2 s\n");
 	*SND_CTRL = 0;
 	*SND_MARK = 512;

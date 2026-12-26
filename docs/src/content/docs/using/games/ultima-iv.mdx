@@ -1,0 +1,90 @@
+---
+title: "Ultima IV"
+game:
+  developer: "Origin Systems"
+  publisher: "Origin Systems"
+  released: "16 September 1985, for the Apple II; MS-DOS in October 1987"
+  packages: ["xu4"]
+  commands: ["xu4"]
+  port:
+    name: "xu4"
+    url: "https://xu4.sourceforge.net"
+    licence: "GPL-3.0 or later"
+  comesWith: "nothing: it needs your own game files"
+  screenshot: "../../../../assets/games/ultima-iv.png"
+  screenshotAlt: "Ultima IV on Skink Max: talking to Chuckles the jester at Castle Britannia"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add xu4
+```
+
+This is Ultima IV: Quest of the Avatar.
+
+## Your game files
+
+Ultima IV needs your own copy of the DOS version: the folder with
+`AVATAR.EXE` in it. On your PC, name that folder `ultima4`. If you have
+it as a zip instead, name the zip `ultima4.zip`.
+
+First make a folder for it on Skink Max:
+
+```
+mkdir -p ~/.local/share/xu4
+```
+
+Then copy it into that folder from your PC:
+
+<CopyToSkinkMax folder=".local/share/xu4">the <code>ultima4</code> folder, or <code>ultima4.zip</code></CopyToSkinkMax>
+
+Type `xu4` to play.
+
+## Playing
+
+Ultima IV is played with the keyboard. Each letter is a command, as in
+the manual.
+
+| Key | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move |
+| <kbd>A</kbd> | Attack |
+| <kbd>T</kbd> | Talk |
+| <kbd>Pause</kbd> | Pause |
+| <kbd>Alt</kbd>+<kbd>X</kbd> | Quit |
+
+| Pad | What it does |
+| --- | --- |
+| D-pad or left stick | Move |
+| A | The same as <kbd>Enter</kbd> |
+| B | The same as <kbd>Esc</kbd> |
+| X | The same as <kbd>Space</kbd> |
+
+### The VGA upgrade
+
+The package comes with the fan-made VGA upgrade's graphics. Press
+<kbd>Esc</kbd> at the title screen's menu to open the game browser.
+There, pick one:
+
+| Choice | What it plays |
+| --- | --- |
+| U4-Upgrade | The game with the VGA upgrade's graphics |
+| Ultima-IV | The game with the original's graphics |
+
+## Sound
+
+The music is the Apple II version's score, played on the Gravis
+Ultrasound. Its parts are to the left and right, as the Apple's two
+sound chips played them. The sound effects play on the Sound Blaster.
+
+To move the music to the OPL3, use Music Device in the Sound Options
+menu.
+
+## Settings
+
+Settings and saved games are kept in `~/.config/xu4`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Ultima_IV:_Quest_of_the_Avatar).

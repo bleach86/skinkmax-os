@@ -15,24 +15,34 @@ game:
   screenshotAlt: "Tyrian on Skink Max: the ship shooting at a wave of walkers over Tyrian's surface"
 ---
 
+## Installing it
+
 ```
 doas apk add opentyrian
 ```
 
-The game is free, but its data can't be shipped in a package, so
-installing `opentyrian` downloads it from
-[camanis.net](https://camanis.net/tyrian/). If the network was down and
-the download failed, the install says so; try again with:
+The game is free, but its data can't be shipped in a package. Installing
+`opentyrian` downloads it from [camanis.net](https://camanis.net/tyrian/).
+If the network was down and the download failed, the install says so.
+This tries again:
 
 ```
 doas apk fix tyrian-data
 ```
 
-In December it asks whether to play its Christmas version;
-`opentyrian --no-xmas` skips the question.
+Type `opentyrian` to play.
 
-Its music is on the OPL3 and its sound effects on the Sound Blaster.
+## Playing
 
-Settings and saved games are in `~/.config/opentyrian`.
+In December it asks whether to play its Christmas version. To skip the
+question, start it with `opentyrian --no-xmas`.
 
-Release details: [Wikipedia](https://en.wikipedia.org/wiki/Tyrian_(video_game)).
+## Sound
+
+The music plays on the OPL3 and the sound effects on the Sound Blaster.
+
+## Settings
+
+Settings and saved games are kept in `~/.config/opentyrian`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Tyrian_(video_game)).

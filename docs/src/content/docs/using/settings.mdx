@@ -1,0 +1,77 @@
+---
+title: "Settings: skinkmax-config"
+---
+
+`skinkmax-config` changes Skink Max's settings from a menu. It's the
+same tool as a Raspberry Pi's raspi-config, with the same menus.
+
+```
+doas skinkmax-config
+```
+
+Move with the arrow keys and choose with <kbd>Enter</kbd>.
+<kbd>Tab</kbd> reaches `<Select>`, `<Back>` and `<Finish>`.
+
+![skinkmax-config's main menu: System, Interface, Localisation and Advanced Options, Update and About](../../../assets/skinkmax-config.png)
+
+| Menu                 | Item               | What it changes                                     |
+| -------------------- | ------------------ | --------------------------------------------------- |
+| System Options       | Password           | your password                                       |
+|                      | Add User           | adds another user, an administrator or not          |
+|                      | Hostname           | Skink Max's name on the network                     |
+| Interface Options    | SSH                | the SSH server, on or off                           |
+|                      | Mouse Speed        | how fast the pointer moves                          |
+|                      | Mouse Acceleration | pointer acceleration, on or off                     |
+| Localisation Options | Timezone           | the time zone                                       |
+|                      | Keyboard           | the keyboard layout                                 |
+| Advanced Options     | Expand Filesystem  | grows the system to fill the card                   |
+|                      | DNS Servers        | the name servers                                    |
+| Update               |                    | updates all software, like `apk update` and `apk upgrade` |
+
+## Users
+
+**Add User** makes a user with a home folder, who can play sound, use the
+screen, the mouse and pads, play the games and start the desktop. An
+administrator can also use `doas`.
+
+If you add a user another way, such as `useradd`, give them those groups
+yourself, with `wheel` too for an administrator:
+
+```
+doas usermod -aG audio,video,input name
+```
+
+## Mouse Speed
+
+A slider from -1, the slowest, to 1, the fastest. 0 is where it starts.
+
+| Key                                   | What it does          |
+| ------------------------------------- | --------------------- |
+| <kbd>←</kbd> <kbd>→</kbd>             | slower, faster by 0.01 |
+| <kbd>Page Down</kbd> <kbd>Page Up</kbd> | slower, faster by 0.10 |
+| <kbd>Home</kbd> <kbd>End</kbd>        | -1 and 1              |
+| <kbd>0</kbd>                          | back to 0             |
+| <kbd>Enter</kbd>                      | keep the new speed    |
+| <kbd>Esc</kbd>                        | put back the old one  |
+
+## Mouse Acceleration
+
+On, the pointer goes further the faster you move the mouse. Off, the same
+movement always moves it the same distance, which games usually want.
+
+Mouse Speed and Mouse Acceleration work at once in the games and on the
+desktop. If you change them outside the desktop, the desktop picks them
+up next time it starts.
+
+## Expand Filesystem
+
+The first boot already did this. Use it after copying Skink Max to a
+bigger card, then restart.
+
+## From a script
+
+Each setting can be made without the menus. For example:
+
+```
+doas skinkmax-config nonint do_hostname mybox
+```

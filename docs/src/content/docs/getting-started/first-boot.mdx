@@ -1,0 +1,135 @@
+---
+title: "First boot"
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+When the core loads, the boot loader shows the Skink Max picture and a
+progress bar while it reads the system from the card. Then Linux starts
+and its messages scroll past. The first boot takes a little longer than
+later ones.
+
+![The boot loader: the Skink Max picture, with a progress bar under it as it reads SKINKMAX.BIN from the card](../../../assets/boot-loader.png)
+
+If it stops with a message in red, see
+[Troubleshooting](/skinkmax-os/using/troubleshooting/#the-boot-loader-stops-with-a-message).
+
+## The setup
+
+First, Skink Max grows its system to fill the whole card. That happens by
+itself. Then it asks a few questions. Use the arrow keys, <kbd>Tab</kbd>
+and <kbd>Enter</kbd>.
+
+![The first boot's welcome: the keyboard, the time zone and your user come next](../../../assets/first-boot.png)
+
+<Steps>
+
+1. **Keyboard layout.** `us` is the default.
+2. **Time zone.** Pick your region, then your city. Skink Max needs it to
+   get the time right.
+3. **Your user name.** Lower-case letters, digits, `-` and `_`, starting
+   with a letter.
+4. **Your password,** typed twice. Nothing shows as you type.
+
+</Steps>
+
+You can change all of these later in
+[skinkmax-config](/skinkmax-os/using/settings/).
+
+## Logging in
+
+At the `login:` prompt, type your user name, then your password. When you
+see a `$` prompt, you're in.
+
+Your user is the administrator. Commands that change the system start
+with `doas`, which asks for your password:
+
+```
+doas apk upgrade
+```
+
+`sudo` works too. There's no root password and you can't log in as root:
+your own password is the only one.
+
+## Your SSH key
+
+To log in over the network without typing your password, put your SSH
+public key on the card before the first boot. The first boot gives it to
+the user you make.
+
+The card shows up on your PC as a drive named `SKINKMAX`. The file goes at
+the top of it, named `authorized_keys`, with no extension. The first boot
+reads it and then deletes it from the card.
+
+<Tabs syncKey="os">
+<TabItem label="Windows">
+
+You need [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html),
+which comes with PuTTYgen.
+
+<Steps>
+
+1. Open PuTTYgen. Choose **EdDSA** and click **Generate**. Move the mouse
+   over the empty area until it finishes.
+2. Click **Save private key** and keep the `.ppk` file. PuTTY and WinSCP
+   use it to log in.
+3. Select all the text in the box at the top, **Public key for pasting
+   into OpenSSH authorized_keys file**, and copy it.
+4. Open Notepad and paste it.
+5. Choose **File → Save as**. Pick the `SKINKMAX` drive, set **Save as
+   type** to **All files**, and name the file `authorized_keys`.
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+<Steps>
+
+1. Open Terminal (in Applications → Utilities).
+2. If you've never made an SSH key, make one, pressing <kbd>Return</kbd>
+   at each question:
+
+   ```
+   ssh-keygen -t ed25519
+   ```
+
+3. Copy it to the card:
+
+   ```
+   cp ~/.ssh/id_ed25519.pub /Volumes/SKINKMAX/authorized_keys
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Linux">
+
+<Steps>
+
+1. If you've never made an SSH key, make one in a terminal, pressing
+   <kbd>Enter</kbd> at each question:
+
+   ```
+   ssh-keygen -t ed25519
+   ```
+
+2. Copy it to the card, where your system put the card's drive (often
+   `/media/` and your user name):
+
+   ```
+   cp ~/.ssh/id_ed25519.pub /media/ann/SKINKMAX/authorized_keys
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+To add a key after the first boot, see
+[The network and SSH](/skinkmax-os/getting-started/network/#logging-in-with-a-key).
+
+## Next
+
+[The network and SSH](/skinkmax-os/getting-started/network/), then
+[The basics](/skinkmax-os/using/basics/).

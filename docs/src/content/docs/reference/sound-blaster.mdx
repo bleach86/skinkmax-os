@@ -1,0 +1,181 @@
+---
+title: "The Sound Blaster 16"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The Sound Blaster 16 is ao486's, from MiSTer: its DSP and mixer, and the
+two 8237 DMA controllers a PC has for it. This page covers its ports, the
+DSP's commands, recording, DMA and the mixer.
+
+## Where it is
+
+| | |
+| --- | --- |
+| Base | 0x1000_C000 |
+| Interrupt | PLIC source 10 |
+| Linux | `skinkmax_sb` (`skinkmax,sb16`), from kernel 6.18.68-r2 on. It hands the card to ALSA's own SB16 driver. ALSA sees an ALS100, the SB16 clone that goes to 48 kHz |
+| Needs | a core from 20261219 on. See [Whether the card is there](#whether-the-card-is-there) |
+
+## What it plays
+
+| | |
+| --- | --- |
+| DSP version | 4.05 |
+| Samples | 8- or 16-bit, mono or stereo |
+| Rates | 4,000 to 48,000 Hz |
+| Output | brought to the MiSTer's 48 kHz in a straight line from sample to sample. 48,000 Hz plays sample for sample |
+| Recording | the OPL3 and the GUS, from the 20261220 core on. See [Recording](#recording) |
+
+## Ports
+
+The page is ISA port space, 0x000 to 0xFFF, one byte a port.
+
+| Offset | Access | What |
+| ------ | --- | ---- |
+| 0x000–0x00F | | the 8-bit DMA controller. Channel 1 is there |
+| 0x083, 0x08B | | the page registers of channels 1 and 5 |
+| 0x0C0–0x0DF | | the 16-bit DMA controller. Channel 5 is there |
+| 0x220–0x223, 0x228–0x229, 0x388–0x38B | | [the OPL3](/skinkmax-os/reference/opl3/)'s ports: the same chip as at its own page |
+| 0x224 | W | the mixer's register address |
+| 0x225 | R/W | the mixer's data |
+| 0x226 | W | DSP reset: write 1, then 0. 0xAA can then be read |
+| 0x22A | R | DSP read data |
+| 0x22C | R/W | write: DSP commands and their data. Reads 0x7F, as it's never busy |
+| 0x22E | R | bit 7: there's data to read. Reading it clears the 8-bit interrupt |
+| 0x22F | R | reading it clears the 16-bit interrupt |
+
+Any other port reads 0xFF and ignores writes.
+
+<Aside type="caution">
+The page takes 8-bit accesses only. Other widths fault.
+</Aside>
+
+## The DSP's commands
+
+| Command | What |
+| ------- | ---- |
+| 0x41, 0x42 | set the rate in Hz, high byte first. 10,000 after a reset. Above 48,000 plays at 48,000 |
+| 0xB0–0xB7 | play 16-bit samples, by DMA channel 5 |
+| 0xB8–0xBF | record 16-bit samples, by DMA channel 5 |
+| 0xC0–0xC7 | play 8-bit samples, by DMA channel 1 |
+| 0xC8–0xCF | record 8-bit samples, by DMA channel 1 |
+| 0xD5, 0xD0 | pause: 16-bit, 8-bit |
+| 0xD6, 0xD4 | go on: 16-bit, 8-bit |
+| 0xD9, 0xDA | stop auto-init at the end of this block: 16-bit, 8-bit |
+| 0x47, 0x45 | go on with auto-init: 16-bit, 8-bit |
+| 0xE1 | the version: 4, then 5 |
+
+### Play and record commands
+
+A play or record command takes three more bytes:
+
+| Byte | What |
+| --- | --- |
+| 1 | the mode: bit 5 stereo, bit 4 signed |
+| 2 | the block's samples less one, low byte |
+| 3 | the block's samples less one, high byte |
+
+The count counts left and right samples apart.
+
+Bit 2 of the command is auto-init:
+
+- With it, the card goes on block after block, with an interrupt at the
+  end of each one.
+- Without it, the card stops after one block.
+
+These are the SB16's own commands. Those of older Sound Blasters (0x10,
+0x14, 0x1C, the time constant and ADPCM) take their bytes and do nothing.
+
+## Playing a block
+
+<Steps>
+
+1. Reset the DSP: write 1, then 0, to 0x226. Wait for 0x22E bit 7, then
+   read 0xAA from 0x22A.
+2. Put the samples in a buffer the DMA controllers reach (see [DMA](#dma)),
+   and clean its lines from the cache.
+3. Program DMA channel 1 (8-bit) or 5 (16-bit) with the buffer, as on a
+   PC.
+4. Write 0x41 to 0x22C, then the rate's high byte, then its low byte.
+5. Write the play command to 0x22C, then its three bytes.
+6. At each interrupt, read 0x22E (8-bit) or 0x22F (16-bit) to clear it.
+
+</Steps>
+
+## Recording
+
+The card records its input mixer: the OPL3 and the GUS, as the mixer's
+registers 0x3D and 0x3E let them in.
+
+- The DSP's own sound can't be recorded.
+- A mono recording is the left side alone.
+- It can play and record at once, one in 16 bits and the other in 8, as
+  each has its own DMA channel.
+- Both go at the one rate set by 0x41 or 0x42.
+- At 48,000 Hz, or a whole fraction of it, the samples recorded are
+  evenly spaced. At other rates each is taken on a tick of the 48 kHz
+  clock, so their spacing varies a little.
+
+### Under Linux
+
+- Linux plays in 16 bits and records in 8, signed or not, so both can run
+  at once. That needs kernel 6.18.68-r3 or later.
+- On cores before 20261220, opening the card to record fails with
+  `ENODEV`.
+- `libasound` programs can ask first: the control `Line Capture Route` is
+  on only where the card records.
+
+## DMA
+
+Program the DMA controllers as a PC's are.
+
+| | |
+| --- | --- |
+| Reach | their 24-bit addresses start at 0x9C00_0000. They reach the last 8 MB of RAM, 0x9C00_0000–0x9C7F_FFFF |
+| Linux | keeps 512 KB at 0x9C00_0000 for them |
+
+Clean a buffer's lines from the cache before the card reads it. Invalidate
+them before reading what it recorded. See
+[DMA and the caches](/skinkmax-os/reference/machine/#dma-and-the-caches).
+
+## The mixer
+
+Write a register's number to 0x224, then read or write its value at
+0x225.
+
+Each sound goes through its own volume, then all through Master. A volume
+is bits 7–3 of its register: 31 is 0 dB, and each step down is 2 dB.
+
+| Register | Access | What |
+| -------- | --- | ---- |
+| 0x00 | W | a write resets the mixer |
+| 0x30, 0x31 | R/W | Master, left and right |
+| 0x32, 0x33 | R/W | Voice: the DSP |
+| 0x34, 0x35 | R/W | MIDI: the OPL3 |
+| 0x38, 0x39 | R/W | Line: the GUS |
+| 0x3C | R/W | bit 4 lets the line input's left through, bit 3 its right |
+| 0x3D, 0x3E | R/W | what the left and right sides of a recording take: bit 6 MIDI's left, bit 5 its right, bit 4 Line's left, bit 3 its right |
+| 0x80 | R/W | the IRQ setting. It changes nothing: the interrupt is always PLIC source 10 |
+| 0x81 | R | the DMA channels: 0x22 |
+| 0x82 | R | bit 0: the 8-bit interrupt. Bit 1: the 16-bit one |
+
+The CT1745's other registers read 0.
+
+### At reset
+
+- Every volume is 0 dB, where a real card starts lower.
+- The line input is let through.
+- A recording takes the line input alone, each side to its own.
+
+A recording takes each sound after its own volume and before Master.
+Linux sets it to take the OPL3 too.
+
+## Whether the card is there
+
+On cores before 20261219 an access to the Sound Blaster's page faults.
+Read [the core's version](/skinkmax-os/reference/machine/#the-cores-version)
+first: 1 or more has the Sound Blaster.
+
+To tell whether it records, write 0x50 to the mixer's register 0x3D and
+read it back. It reads 0 on the 20261219 core, which can't record.

@@ -13,14 +13,19 @@ game:
   screenshotAlt: "Ace of Penguins' Klondike on the desktop, an ace of hearts up"
 ---
 
+## Installing it
+
 ```
 doas apk add ace-of-penguins
 ```
 
-Eleven small games in windows of their own, for
-[the desktop](/skinkmax-os/using/desktop/), played with the mouse. They're
-in IceWM's menu, in the Game folder, each named "Penguin" and the game, or
-start them from a terminal on the desktop:
+These are eleven small games for [the desktop](/skinkmax-os/using/desktop/),
+each in a window of its own.
+
+## Playing
+
+Start one from IceWM's menu: they're in the Game folder, each named
+"Penguin" and the game. Or type its command in a terminal on the desktop:
 
 | Command       | Game                                   |
 | ------------- | -------------------------------------- |
@@ -36,12 +41,21 @@ start them from a terminal on the desktop:
 | `pegged`      | Peg solitaire                          |
 | `taipei`      | Taipei, a mahjong solitaire            |
 
-F1 or H shows a game's rules (all but Canfield's).
+They're all played with the mouse.
+
+| Key | What it does |
+| --- | --- |
+| <kbd>F1</kbd> or <kbd>H</kbd> | Show the game's rules, in every game but Canfield |
 
 ## Ace of Penguins or Solitaire
 
-[Solitaire](/skinkmax-os/using/games/solitaire/) is another package, with
-Klondike, FreeCell, Spider and Pyramid on the whole screen, from a console
-as well as the desktop. The two can be installed together: Ace of
-Penguins' Klondike is `solitaire` and FreeCell `freecell`, while
-Solitaire's are `solitaire-klondike` and `solitaire-freecell`.
+[Solitaire](/skinkmax-os/using/games/solitaire/) is another package. It
+has Klondike, FreeCell, Spider and Pyramid, on the whole screen. It runs
+from a console as well as on the desktop.
+
+You can install the two together. Their commands are different:
+
+| Game | Ace of Penguins | Solitaire |
+| --- | --- | --- |
+| Klondike | `solitaire` | `solitaire-klondike` |
+| FreeCell | `freecell` | `solitaire-freecell` |

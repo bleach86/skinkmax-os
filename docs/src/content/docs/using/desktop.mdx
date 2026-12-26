@@ -1,0 +1,55 @@
+---
+title: "The desktop"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+For windows, a mouse pointer and a taskbar, install the desktop: X with
+the [IceWM](https://ice-wm.org) window manager and a terminal. It takes
+about 500 MB of the card.
+
+```
+doas apk add skinkmax-desktop
+```
+
+## Starting it
+
+Log in at a console and type:
+
+```
+startx
+```
+
+After about half a minute, the taskbar appears along the bottom. The
+button at its left opens the menu: a terminal, the games, and **Logout**.
+
+![The desktop: IceWM with fastfetch and htop in two terminals, and the taskbar along the bottom](../../../assets/desktop.png)
+
+**Logout** closes the desktop and takes you back to the console.
+
+<Aside>
+The CPU draws the whole screen by itself, so keep to a window or two at a
+time.
+</Aside>
+
+## Games
+
+You can start any of the [games](/skinkmax-os/using/games/) from a
+terminal on the desktop. A game takes the whole screen while it runs, and
+the desktop comes back when you quit it.
+
+[Ace of Penguins](/skinkmax-os/using/games/ace-of-penguins/) has
+Klondike, FreeCell, Minesweeper and eight more card and puzzle games that
+run in windows. They're in the menu's **Games** folder.
+
+## Starting something else
+
+`startx` runs the file `.xinitrc` in your home folder if there is one, and
+IceWM if not. To start something of your own, write a `.xinitrc` that ends
+with the program that runs your session, and make it executable with
+`chmod +x ~/.xinitrc`:
+
+```
+#!/bin/sh
+exec icewm-session
+```

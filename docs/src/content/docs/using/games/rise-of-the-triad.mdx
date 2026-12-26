@@ -1,0 +1,55 @@
+---
+title: "Rise of the Triad"
+game:
+  developer: "Apogee Software"
+  publisher: "Apogee Software"
+  released: "21 December 1994 (shareware), for MS-DOS"
+  packages: ["rott"]
+  commands: ["rott"]
+  port:
+    name: "Taradino"
+    url: "https://github.com/fabiangreffrath/taradino"
+    licence: "GPL-2.0 or later"
+  comesWith: "the shareware episode"
+  screenshot: "../../../../assets/games/rise-of-the-triad.png"
+  screenshotAlt: "Rise of the Triad on Skink Max: firing a heat-seeker rocket across the courtyard"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add rott
+```
+
+It comes with the shareware episode. Type `rott` to play it.
+
+## Your game files
+
+For the full game, The Dark War, you need its `DARKWAR.WAD`,
+`DARKWAR.RTL`, `DARKWAR.RTC` and `REMOTE1.RTS`.
+
+First make a folder for them on Skink Max:
+
+```
+mkdir -p ~/.local/share/games/rott
+```
+
+Then copy them into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/games/rott"><code>DARKWAR.WAD</code>, <code>DARKWAR.RTL</code>, <code>DARKWAR.RTC</code> and <code>REMOTE1.RTS</code></CopyToSkinkMax>
+
+Type `rott` to play.
+
+## Sound
+
+The music and sound effects play on the Gravis Ultrasound.
+
+For the music on the OPL3, pick ADLIB MUSIC in the game's sound menu.
+
+## Settings
+
+Settings and saved games are kept in `~/.local/share/taradino`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Rise_of_the_Triad).

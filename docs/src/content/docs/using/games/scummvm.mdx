@@ -1,0 +1,100 @@
+---
+title: "ScummVM"
+game:
+  packages: ["scummvm"]
+  commands: ["scummvm"]
+  port:
+    name: "ScummVM"
+    url: "https://www.scummvm.org"
+    licence: "GPL-3.0 or later"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+ScummVM plays the classic point-and-click adventure games. Ten that
+their makers released as freeware are packaged, each on its own:
+
+| Game | Package |
+| --- | --- |
+| [Beneath a Steel Sky](/skinkmax-os/using/games/beneath-a-steel-sky/) | `beneath-a-steel-sky` |
+| [Flight of the Amazon Queen](/skinkmax-os/using/games/flight-of-the-amazon-queen/) | `flight-of-the-amazon-queen` |
+| [Lure of the Temptress](/skinkmax-os/using/games/lure-of-the-temptress/) | `lure-of-the-temptress` |
+| [Drascula: The Vampire Strikes Back](/skinkmax-os/using/games/drascula/) | `drascula` |
+| [DreamWeb](/skinkmax-os/using/games/dreamweb/) | `dreamweb` |
+| [Nippon Safes, Inc.](/skinkmax-os/using/games/nippon-safes/) | `nippon-safes` |
+| [Sołtys](/skinkmax-os/using/games/soltys/) | `soltys` |
+| [Sfinx](/skinkmax-os/using/games/sfinx/) | `sfinx` |
+| [God of Thunder](/skinkmax-os/using/games/god-of-thunder/) | `god-of-thunder` |
+| [Mystery House](/skinkmax-os/using/games/mystery-house/) | `mystery-house` |
+
+## Installing a game
+
+Install a game by its package. For example:
+
+```
+doas apk add beneath-a-steel-sky
+```
+
+This installs ScummVM too, and downloads the game from
+[scummvm.org](https://www.scummvm.org/games/).
+
+Each game has a menu entry. It also appears in ScummVM's own list the
+next time `scummvm` starts. Removing its package takes it off the list.
+
+If a download failed, `doas apk fix` with the game's package tries
+again:
+
+```
+doas apk fix beneath-a-steel-sky
+```
+
+## Playing
+
+ScummVM and its games take a while to start. Once running, they play at
+full speed.
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Ctrl</kbd>+<kbd>F5</kbd> | ScummVM's menu, in any game, to save, load or quit |
+
+## Sound
+
+AdLib music plays on the OPL3. Speech and sound effects play on the
+Sound Blaster.
+
+## Your own games
+
+ScummVM plays many more games, from the files of your own copies.
+ScummVM's [compatibility list](https://www.scummvm.org/compatibility/)
+says which games it plays. Its
+[wiki](https://wiki.scummvm.org/index.php/Datafiles) says which files
+each needs.
+
+Each game's files go in a folder of their own. Any folder will do. Here
+it's `games/loom` in your home folder, for Loom. Make it on Skink Max:
+
+```
+mkdir -p ~/games/loom
+```
+
+Then copy the game's files into it from your PC:
+
+<CopyToSkinkMax folder="games/loom">the game's files</CopyToSkinkMax>
+
+Then add it to ScummVM:
+
+<Steps>
+
+1. Type `scummvm` to start ScummVM.
+2. Click **Add Game**.
+3. Pick the game's folder.
+
+</Steps>
+
+## Settings and saved games
+
+| Folder | What it holds |
+| --- | --- |
+| `~/.config/scummvm` | Settings |
+| `~/.local/share/scummvm/saves` | Saved games |

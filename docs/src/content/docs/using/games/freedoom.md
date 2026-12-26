@@ -13,17 +13,32 @@ game:
   screenshotAlt: "Freedoom: Phase 2 on Skink Max: the minigun against two monsters"
 ---
 
+## Installing it
+
 ```
 doas apk add freedoom
 ```
 
-Two complete games made for Doom's engine, free to share under a BSD
-licence: Phase 1, four episodes as in Doom, and Phase 2, one long
-campaign as in Doom II. `freedoom1` and `freedoom2` start them, and both
-have menu entries. Doom Setup's Game list can make either the game `doom`
-plays.
+These are two complete games made for Doom's engine, free to share under
+a BSD licence:
 
-They're played as [Doom](/skinkmax-os/using/games/doom/) is, with its keys,
-pad, sound and settings, in `~/.local/share/chocolate-doom`.
+| Command | Game |
+| --- | --- |
+| `freedoom1` | Phase 1: four episodes, as in Doom |
+| `freedoom2` | Phase 2: one long campaign, as in Doom II |
 
-Release details: [Wikipedia](https://en.wikipedia.org/wiki/Doom_modding#Freedoom).
+Type its command to play, or start it from its menu entry.
+
+[Doom Setup](/skinkmax-os/using/games/doom/#doom-setup)'s **Game** list
+can make either of them the game `doom` plays.
+
+## Playing
+
+They're played as [Doom](/skinkmax-os/using/games/doom/#playing) is, with
+its keys, pad and sound.
+
+## Settings
+
+Their settings are Doom's, in `~/.local/share/chocolate-doom`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Doom_modding#Freedoom).

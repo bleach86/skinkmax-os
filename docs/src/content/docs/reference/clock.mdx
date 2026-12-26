@@ -1,0 +1,74 @@
+---
+title: "The clock"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+A real-time clock counting nanoseconds since 1970, with an alarm. It has
+the registers of Goldfish's RTC, the clock in Android's emulator. This
+page covers where its time comes from and its registers.
+
+## Where it is
+
+| | |
+| --- | --- |
+| Base | 0x1000_3000 |
+| Interrupt | PLIC source 3, the alarm |
+| Linux | `rtc-goldfish` (`google,goldfish-rtc`) |
+
+## Where the time comes from
+
+- The MiSTer sets the clock when the core loads, from its own clock.
+- After that it counts on by itself.
+- A reset leaves the time as it is.
+- If the MiSTer had no time yet, neither does the clock. Linux then sets
+  its own time from the network, with chrony.
+
+<Aside type="caution">
+The clock holds **local time**, not UTC. The MiSTer gives the core no way
+to learn UTC.
+
+Skink Max's `/etc/hwclock` says `localtime`. So Linux reads the clock as
+local time in the zone `/etc/localtime` names.
+</Aside>
+
+## Registers
+
+| Offset | Name | Access | Meaning |
+| ------ | ------------ | --- | -------- |
+| 0x00 | TIME_LOW     | R/W | read: the time's low 32 bits. Keeps the high 32 for TIME_HIGH. A 64-bit read gives the whole time. Write: sets the low 32 bits |
+| 0x04 | TIME_HIGH    | R/W | read: the high 32 bits kept by the last TIME_LOW read. Write: sets the high 32 bits |
+| 0x08 | ALARM_LOW    | R/W | write: sets the alarm, this low half with the high half last written to ALARM_HIGH (or bits 63–32 of a 64-bit store). Read: the alarm |
+| 0x0C | ALARM_HIGH   | W | the alarm's high half, for the next ALARM_LOW write |
+| 0x10 | IRQ_ENABLED  | R/W | bit 0: interrupt when the alarm goes off |
+| 0x14 | CLEAR_ALARM  | W | cancels the alarm |
+| 0x18 | ALARM_STATUS | R | bit 0: the alarm is set and hasn't gone off |
+| 0x1C | CLEAR_IRQ    | W | clears the interrupt |
+
+The registers repeat every 0x20 through the page.
+
+A reset cancels the alarm, and clears the interrupt and IRQ_ENABLED.
+
+## Reading the time
+
+Read the 64-bit word at 0x00. Or, with 32-bit loads:
+
+<Steps>
+
+1. Read TIME_LOW. This keeps the high half.
+2. Read TIME_HIGH.
+
+</Steps>
+
+## Setting an alarm
+
+<Steps>
+
+1. Write the alarm's high half to ALARM_HIGH.
+2. Write its low half to ALARM_LOW. This sets the alarm.
+3. Write 1 to IRQ_ENABLED for an interrupt.
+4. When the interrupt comes, write CLEAR_IRQ.
+
+</Steps>
+
+A 64-bit store of the whole alarm to 0x08 does steps 1 and 2 at once.

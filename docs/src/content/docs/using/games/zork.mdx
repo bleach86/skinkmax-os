@@ -1,0 +1,73 @@
+---
+title: "Zork I, II and III"
+game:
+  developer: "Infocom"
+  publisher: "Personal Software, then Infocom"
+  released: "Zork I in December 1980, II in 1981, III in 1982"
+  packages: ["zork"]
+  commands: ["zork1", "zork2", "zork3"]
+  port:
+    name: "Frotz"
+    url: "https://gitlab.com/DavidGriffith/frotz"
+    licence: "GPL-2.0 or later"
+  comesWith: "all three whole games"
+  screenshot: "../../../../assets/games/zork.png"
+  screenshotAlt: "Zork I on Skink Max, in the console: the first moves west and north of the house"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add zork
+```
+
+Infocom's three text adventures come whole. Microsoft released them
+under the MIT licence in November 2025.
+
+| Game | Command |
+| --- | --- |
+| Zork I | `zork1` |
+| Zork II | `zork2` |
+| Zork III | `zork3` |
+
+They play in a console, or in a terminal on the desktop. Each has a menu
+entry.
+
+## Saving
+
+Type `save` in a game to save it. Saved games are kept in
+`~/.local/share/zork`. Each player has their own.
+
+## Other text adventures
+
+Zork is played with Frotz. Frotz also plays Infocom's other games, and
+the many written since for the same Z-machine.
+
+For one of those, you need its story file, such as `ZORK1.DAT`, or a
+`.z3`, `.z5` or `.z8` file. Any folder will do. Here it's `stories` in
+your home folder. Make it on Skink Max:
+
+```
+mkdir -p ~/stories
+```
+
+Then copy the story file into it from your PC:
+
+<CopyToSkinkMax folder="stories">the story file</CopyToSkinkMax>
+
+Then start it with Frotz:
+
+```
+cd ~/stories
+frotz story.z5
+```
+
+Saving then offers a file named after the story, in the folder you
+started Frotz from. Frotz will not run as root.
+
+Frotz's options go in `~/.frotzrc`. `man frotz` describes them.
+
+More about the games: [Wikipedia](https://en.wikipedia.org/wiki/Zork) and
+[Microsoft's announcement](https://opensource.microsoft.com/blog/2025/11/20/preserving-code-that-shaped-generations-zork-i-ii-and-iii-go-open-source/).

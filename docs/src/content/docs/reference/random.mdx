@@ -1,0 +1,67 @@
+---
+title: "Random numbers"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+A hardware random number generator with health tests. This page covers how
+it makes its numbers, its registers and how to read it.
+
+## Where it is
+
+| | |
+| --- | --- |
+| Base | 0x1000_7000 |
+| Interrupt | none |
+| Linux | `skinkmax_rng`, a `hw_random` source (`skinkmax,rng`). The kernel seeds and keeps mixing its own generator from it. `/dev/hwrng` reads it directly |
+
+## How it works
+
+- The noise source is ring oscillators, one bit a clock.
+- NIST SP 800-90B's two continuous health tests run on every bit, and on
+  the first 1,024 bits before any output.
+- Each output word folds 1,024 bits into 64.
+- Words go into a queue of 512.
+- A failed test empties the queue and stops output. It stays stopped
+  until software restarts the tests by writing CONTROL.
+- Raw mode gives the noise unfolded, for measuring it.
+
+| Test | Cutoff |
+| --- | --- |
+| repetition count | 63 |
+| adaptive proportion | 759 in each window of 1,024 |
+
+## Registers
+
+All registers are 64-bit. They repeat every 0x20 through the page.
+
+| Offset | Name | Access | Meaning |
+| ------ | -------- | --- | -------- |
+| 0x00 | DATA    | R | the next word, taken by the read. 0 when the queue is empty |
+| 0x08 | STATUS  | R | [below](#status) |
+| 0x10 | CONTROL | R/W | bit 0: raw mode. Any write empties the queue, clears a failure and starts the start-up tests again |
+
+### STATUS
+
+| Bits | Meaning |
+| --- | --- |
+| 9–0 | words queued |
+| 16 | a test failed: no output |
+| 17 | the repetition count test failed |
+| 18 | the adaptive proportion test failed |
+| 19 | the start-up tests are running |
+| 20 | raw mode |
+
+## Reading a number
+
+<Steps>
+
+1. Read STATUS. If bit 16 is set, write 0 to CONTROL to restart the tests.
+2. Check bits 9–0 for words queued.
+3. Read DATA.
+
+</Steps>
+
+<Aside type="caution">
+Check STATUS before reading DATA. A 0 from DATA can also be a real value.
+</Aside>

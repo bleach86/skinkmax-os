@@ -1,0 +1,72 @@
+---
+title: "Duke Nukem 3D"
+game:
+  developer: "3D Realms"
+  publisher: "FormGen"
+  released: "29 January 1996 (shareware), for MS-DOS"
+  packages: ["duke3d"]
+  commands: ["duke3d"]
+  port:
+    name: "JFDuke3D"
+    url: "https://github.com/jonof/jfduke3d"
+    licence: "GPL-2.0 or later and the Build licence"
+  comesWith: "the shareware episode"
+  screenshot: "../../../../assets/games/duke-nukem-3d.png"
+  screenshotAlt: "Duke Nukem 3D on Skink Max: a pig cop, underwater"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add duke3d
+```
+
+It comes with the shareware episode. Type `duke3d` to play.
+
+## Your game files
+
+For the full game, copy its `DUKE3D.GRP`, and `DUKE.RTS` if you have it.
+
+First make a folder for them on Skink Max:
+
+```
+mkdir -p ~/.jfduke3d
+```
+
+Then copy them into it from your PC:
+
+<CopyToSkinkMax folder=".jfduke3d"><code>DUKE3D.GRP</code>, and <code>DUKE.RTS</code> if you have it,</CopyToSkinkMax>
+
+That folder is searched before the shareware's, so `duke3d` plays the
+full game.
+
+## Playing
+
+| Key or mouse | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move |
+| <kbd>Ctrl</kbd> | Fire |
+| <kbd>Space</kbd> | Open doors |
+| <kbd>A</kbd> | Jump |
+| <kbd>Z</kbd> | Crouch |
+| The mouse | Turn, and fire |
+
+The first pad works as soon as it's plugged in. To set its buttons and
+sticks, choose **Options**, **Input Settings**, **Controller Setup**.
+**Use Modern Defaults** gives it a twin-stick layout.
+
+## Sound
+
+The music and sound effects play on the Gravis Ultrasound.
+
+To play the music on the OPL3 instead, start it with `duke3d -opl3`. To
+keep it there, set `MusicDevice` to `9` under `[Sound Setup]` in
+`~/.jfduke3d/duke3d.cfg`.
+
+## Settings
+
+Settings and saved games are in `~/.jfduke3d`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Duke_Nukem_3D).

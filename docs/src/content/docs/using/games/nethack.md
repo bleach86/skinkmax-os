@@ -14,15 +14,23 @@ game:
   screenshotAlt: "NetHack on Skink Max, in the console: a rogue and her kitten in the first room"
 ---
 
+## Installing it
+
 ```
 doas apk add nethack
 ```
 
-NetHack plays in a console, or in a terminal on the desktop (its menu
-entry opens one). Its options go in `~/.nethackrc`, as the
-[Guidebook](https://www.nethack.org/v500/Guidebook.html) describes.
+Type `nethack` to play. It plays in a console, or in a terminal on the
+desktop: its menu entry opens one.
 
-Saved games and the high scores are in `~/.local/share/nethack`, each
-player's own.
+## Saving
 
-Release details: [Wikipedia](https://en.wikipedia.org/wiki/NetHack).
+Saved games and the high scores are kept in `~/.local/share/nethack`.
+Each player has their own.
+
+## Settings
+
+NetHack's options go in `~/.nethackrc`. The
+[Guidebook](https://www.nethack.org/v500/Guidebook.html) describes them.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/NetHack).

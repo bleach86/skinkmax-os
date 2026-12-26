@@ -1,0 +1,53 @@
+---
+title: "Memory counters"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Counters on the CPU's port to RAM, for measuring what cache misses cost a
+program. This page lists them and shows how to read a consistent set.
+
+## Where it is
+
+| | |
+| --- | --- |
+| Base | 0x1000_9000 |
+| Interrupt | none |
+| Linux | no driver. Map the page through `/dev/mem` as root |
+
+## Registers
+
+All are 64-bit and read-only.
+
+| Offset | Name | Access | Counts |
+| ------ | -------------- | --- | ------ |
+| 0x00 | CYCLES         | R | clocks, at 70 MHz. Reading it takes a snapshot of the others |
+| 0x08 | FETCH_REFILLS  | R | instruction cache refills |
+| 0x10 | FETCH_WAIT     | R | clocks the instruction cache waited for a refill |
+| 0x18 | DATA_REFILLS   | R | data cache refills |
+| 0x20 | DATA_WAIT      | R | clocks the data cache waited for a refill |
+| 0x28 | WRITEBACKS     | R | data cache write-backs |
+| 0x30 | WRITEBACK_WAIT | R | clocks a write-back waited or ran |
+| 0x38 | REFILL_WAIT    | R | clocks either cache waited for a refill |
+| 0x40 | BUSY           | R | clocks the RAM port was doing anything |
+
+<Aside type="caution">
+A write faults. So does an offset from 0x48 in each 0x80 bytes.
+</Aside>
+
+## Measuring a program
+
+The counters count from when the core loads. They never stop or clear.
+
+Reading CYCLES takes a snapshot of all the others at the same clock.
+0x08–0x40 read that snapshot. So a set read from CYCLES up agrees with
+itself.
+
+<Steps>
+
+1. Read CYCLES, then 0x08–0x40.
+2. Run the code you're measuring.
+3. Read CYCLES, then 0x08–0x40 again.
+4. Take the differences.
+
+</Steps>

@@ -1,0 +1,170 @@
+---
+title: "The network and SSH"
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Skink Max uses the MiSTer's network connection. It can get there two ways:
+
+| Way                                                          | Works on                    | Speed          |
+| ------------------------------------------------------------ | --------------------------- | -------------- |
+| **The serial line (PPP)**                                    | every MiSTer, wired or Wi-Fi | about 250 KB/s |
+| **[Ethernet](/skinkmax-os/getting-started/ethernet/)**       | a MiSTer on a cable, with a test build of the MiSTer's main program | several MB/s   |
+
+You can have both on at once. Skink Max then uses Ethernet and keeps the
+serial line as well.
+
+## Turning on PPP
+
+<Steps>
+
+1. In the Skink Max core, open the OSD with <kbd>F12</kbd>.
+2. Set **UART mode** to **PPP**.
+
+</Steps>
+
+You only do this once: the MiSTer remembers it. Skink Max connects by
+itself within a few seconds, at every boot, and again if the link drops.
+
+### Skink Max's address
+
+Skink Max takes the address ending in `.254` on the MiSTer's network. If
+the MiSTer is `192.168.1.20`, Skink Max is `192.168.1.254`.
+
+<Aside type="caution">
+Make sure nothing else on your network already uses the `.254` address.
+</Aside>
+
+To check it's working, type this on Skink Max:
+
+```
+ip addr show ppp0
+ping -c 3 chimera-linux.org
+```
+
+The address is on the `inet` line. 250 KB/s is fine for installing
+software and logging in, but slow for big downloads. For more speed on
+a wired MiSTer, see [Ethernet](/skinkmax-os/getting-started/ethernet/).
+
+## Logging in over SSH
+
+SSH is on from the start. Log in from your PC with your user name and
+Skink Max's address.
+
+<Tabs syncKey="os">
+<TabItem label="Windows">
+
+<Steps>
+
+1. Install and open [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
+2. In **Host Name**, type your user name, `@` and Skink Max's address:
+   `ann@192.168.1.254`. Click **Open**.
+3. The first time, PuTTY asks you to confirm Skink Max's key. Click
+   **Accept**.
+4. Type your password.
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+<Steps>
+
+1. Open Terminal (in Applications → Utilities) and type:
+
+   ```
+   ssh ann@192.168.1.254
+   ```
+
+2. The first time, it asks you to confirm Skink Max's key. Type `yes`.
+3. Type your password.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Linux">
+
+<Steps>
+
+1. In a terminal, type:
+
+   ```
+   ssh ann@192.168.1.254
+   ```
+
+2. The first time, it asks you to confirm Skink Max's key. Type `yes`.
+3. Type your password.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+To copy files, see [Moving files](/skinkmax-os/using/files/).
+
+## Logging in with a key
+
+With your SSH key on Skink Max, you log in without typing your password.
+Before the first boot, the easiest way is to put the key on the card:
+see [Your SSH key](/skinkmax-os/getting-started/first-boot/#your-ssh-key),
+which also shows how to make one. After the first boot:
+
+<Tabs syncKey="os">
+<TabItem label="Windows">
+
+You need the key you made with PuTTYgen, and
+[WinSCP](https://winscp.net).
+
+<Steps>
+
+1. Log in to Skink Max with WinSCP, as
+   [Moving files](/skinkmax-os/using/files/) shows.
+2. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> to show hidden
+   folders. On the Skink Max side, make a folder named `.ssh` in your home
+   folder, if there isn't one, and open it.
+3. Choose **Files → New → File** and name it `authorized_keys`.
+4. Paste in the text from PuTTYgen's box, **Public key for pasting into
+   OpenSSH authorized_keys file**, and save.
+5. In PuTTY, before you click **Open**: under **Connection → SSH → Auth →
+   Credentials**, set **Private key file for authentication** to your
+   `.ppk` file. Save the session in **Session** so it's kept.
+6. In WinSCP's login window: **Advanced → SSH → Authentication**, set
+   **Private key file** to the same `.ppk` file.
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+In Terminal:
+
+```
+ssh-copy-id ann@192.168.1.254
+```
+
+It asks for your password one last time.
+
+</TabItem>
+<TabItem label="Linux">
+
+In a terminal:
+
+```
+ssh-copy-id ann@192.168.1.254
+```
+
+It asks for your password one last time.
+
+</TabItem>
+</Tabs>
+
+## Turning SSH off
+
+In [skinkmax-config](/skinkmax-os/using/settings/): **Interface Options →
+SSH**.
+
+## Name servers
+
+Skink Max looks up names with Quad9 (`9.9.9.9`) and Cloudflare
+(`1.1.1.1`). To use your router's or others, change them in
+skinkmax-config: **Advanced Options → DNS Servers**.

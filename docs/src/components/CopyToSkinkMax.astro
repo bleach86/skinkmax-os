@@ -1,0 +1,52 @@
+---
+// Copying files from the reader's PC into a folder on Skink Max, over the
+// network: the same steps on every page that needs them, a tab for each
+// of Windows, macOS and Linux (synced, so one choice holds site-wide).
+// folder: the folder on Skink Max, from the home folder
+// (".local/share/opentitus"); the slot names what to copy, as the reader
+// sees it on their PC ("the <code>TITUS</code> folder").
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+const { folder } = Astro.props;
+const what = await Astro.slots.render('default');
+const files = '/skinkmax-os/using/files/';
+---
+
+<Tabs syncKey="os">
+	<TabItem label="Windows">
+		<Steps>
+			<ol>
+				<li>Open <a href="https://winscp.net">WinSCP</a> and log in to Skink Max, as <a href={files}>Moving files</a> shows.</li>
+				<li>
+					On the right-hand side, which is Skink Max, open <code>{folder}</code>. Folders starting with a dot are hidden until
+					you press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd>.
+				</li>
+				<li>Drag <Fragment set:html={what} /> from the left-hand side, your PC, into it.</li>
+			</ol>
+		</Steps>
+	</TabItem>
+	<TabItem label="macOS">
+		<Steps>
+			<ol>
+				<li>Open Terminal (in Applications → Utilities).</li>
+				<li>Type <code>scp -r</code> and a space, then drag <Fragment set:html={what} /> from Finder onto the Terminal window. Terminal types where it is.</li>
+				<li>
+					Type a space and <code>ann@192.168.1.254:{folder}/</code>, with your user name and Skink Max's address, and press
+					<kbd>Return</kbd>. Type your Skink Max password when it asks.
+				</li>
+			</ol>
+		</Steps>
+	</TabItem>
+	<TabItem label="Linux">
+		<Steps>
+			<ol>
+				<li>
+					In your file manager, connect to <code>sftp://ann@192.168.1.254</code>, with your user name and Skink Max's address:
+					in GNOME's Files, under Other Locations; in Dolphin, typed into the location bar.
+				</li>
+				<li>Open <code>{folder}</code>. Folders starting with a dot are hidden until you press <kbd>Ctrl</kbd>+<kbd>H</kbd>.</li>
+				<li>Drag <Fragment set:html={what} /> into it.</li>
+			</ol>
+		</Steps>
+	</TabItem>
+</Tabs>

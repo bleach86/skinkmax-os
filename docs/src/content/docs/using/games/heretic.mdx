@@ -1,0 +1,95 @@
+---
+title: "Heretic"
+game:
+  developer: "Raven Software"
+  publisher: "id Software"
+  released: "29 December 1994 (shareware), for MS-DOS"
+  packages: ["heretic"]
+  commands: ["heretic"]
+  port:
+    name: "Chocolate Heretic"
+    url: "https://www.chocolate-doom.org"
+    licence: "GPL-2.0 or later"
+  comesWith: "the shareware episode"
+  screenshot: "../../../../assets/games/heretic.png"
+  screenshotAlt: "Heretic on Skink Max: the ethereal crossbow against golems"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add heretic
+```
+
+It comes with the shareware episode. Type `heretic` to play.
+
+## Your game files
+
+For the full game, copy its `heretic.wad`.
+
+First make a folder for it on Skink Max:
+
+```
+mkdir -p ~/.local/share/games/doom
+```
+
+Then copy `heretic.wad` into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/games/doom"><code>heretic.wad</code></CopyToSkinkMax>
+
+That folder is searched before the shareware's.
+
+## Playing
+
+Heretic has [Doom's keys](/skinkmax-os/using/games/doom/#playing), and
+these as well:
+
+| Key | What it does |
+| --- | --- |
+| <kbd>[</kbd> <kbd>]</kbd> | Pick from the inventory |
+| <kbd>Enter</kbd> | Use what you picked |
+| <kbd>Page Down</kbd> | Look up |
+| <kbd>Delete</kbd> | Look down |
+| <kbd>End</kbd> | Look ahead |
+| <kbd>Page Up</kbd> | Fly up |
+| <kbd>Insert</kbd> | Fly down |
+| <kbd>Home</kbd> | Fly level |
+
+The first time Heretic runs, it sets the first pad up as Doom does. A pad
+with two sticks and four shoulder buttons also gets these:
+
+| Pad button | What it does |
+| --- | --- |
+| X | Use the artifact picked |
+| D-pad left and right | Pick from the inventory |
+| D-pad up and down | Fly up and down |
+| Pressing the left stick | Fly level |
+
+As on DOS, the startup screen shows in the console as it starts, and
+the closing text screen as it quits.
+
+![Heretic's closing text screen](../../../../assets/games/heretic-exit.png)
+
+## Sound
+
+The music and sound effects play on the Gravis Ultrasound.
+
+To play the music on the OPL3 instead, start it with `heretic -opl3`.
+To keep it there, set `snd_musicdevice` in `heretic.cfg`:
+
+| `snd_musicdevice` | The music plays on |
+| --- | --- |
+| `3` | The OPL3 |
+| `5` | The Gravis Ultrasound |
+
+`heretic -gus` overrides that setting. A `heretic.cfg` made before the
+Gravis Ultrasound played the music has `3`.
+
+## Settings
+
+Settings are in `~/.local/share/chocolate-doom`, in `heretic.cfg` and
+`chocolate-heretic.cfg`. Saved games are in its `savegames` folder.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Heretic_(video_game)).

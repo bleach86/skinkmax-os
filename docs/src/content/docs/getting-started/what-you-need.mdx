@@ -1,0 +1,44 @@
+---
+title: "What you need"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Hardware
+
+- **A MiSTer** with the **128 MB memory board** (SDRAM). Skink Max won't
+  run without it.
+- **An SD card of 2 GB or more** for Skink Max. It goes in the **I/O
+  board's** SD slot, not the slot where the MiSTer's own card is.
+- **A keyboard.** A mouse and game pads are optional.
+- **A network connection on the MiSTer**, wired or Wi-Fi, if you want
+  Skink Max on your network. Skink Max goes through the MiSTer's. The
+  faster [Ethernet](/skinkmax-os/getting-started/ethernet/) needs the
+  MiSTer on a cable.
+
+<Aside>
+No I/O board, or no SD slot on it? Skink Max can run from a card image
+file on the MiSTer's own card instead: see
+[Setting it up](/skinkmax-os/getting-started/setting-up/#no-sd-slot-use-a-card-image).
+</Aside>
+
+## Downloads
+
+All three are free.
+
+| What             | File                | Where                                                                                                   |
+| ---------------- | ------------------- | ------------------------------------------------------------------------------------------------------- |
+| The core         | `SkinkMax_DATE.rbf` | the newest in [the core's releases folder](https://github.com/MiSTer-devel/SkinkMax_MiSTer/tree/skinkmax/releases) |
+| The boot loader  | `boot1.rom`         | the newest [Skink Max release](https://github.com/bleach86/skinkmax-os/releases/latest)                 |
+| The card image   | `skinkmax-DATE.zip` | the same release                                                                                         |
+
+## On your PC
+
+- A program that writes images to SD cards:
+  [balenaEtcher](https://etcher.balena.io) or
+  [Raspberry Pi Imager](https://www.raspberrypi.com/software/). Both run
+  on Windows, macOS and Linux.
+- A way to put files on the MiSTer's own SD card: the card in your PC, or
+  over the network the way you usually do.
+
+Next: [Setting it up](/skinkmax-os/getting-started/setting-up/).

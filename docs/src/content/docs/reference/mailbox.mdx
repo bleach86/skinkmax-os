@@ -1,0 +1,189 @@
+---
+title: "The mailbox"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+The mailbox is 64 KB of memory shared with the MiSTer's ARM side. The
+MiSTer's main program reads and writes it. Through it, it carries
+[Ethernet](/skinkmax-os/getting-started/ethernet/) frames and
+[the shared folder](/skinkmax-os/using/files/#the-misters-shared-folder)'s
+messages. This page covers the mailbox's layout and the two protocols in
+it.
+
+## Where it is
+
+| | |
+| --- | --- |
+| Address | 0x1FF0_0000, 64 KB. The same bytes are at 0x1FF0_0000 in the MiSTer's DDR3 |
+| Access | uncached, at any width |
+| Interrupt | none. Nothing in it interrupts the CPU: look at it with a timer |
+| Linux | `skinkmax_eth` (`skinkmax,eth`), which gives `eth0`. `skinkmax_share`, a 9P transport, `trans=skinkmax`, for v9fs |
+| Needs | the core from 20261222 on, and the main program from its unstable nightly of 2026-12-23 on |
+
+The Linux drivers' sources are in `user/linux-skinkmax/files/drivers` in
+[the packages](/skinkmax-os/building/packages/). The main program's side
+is in `support/skinkmax` in
+[Main_MiSTer](https://github.com/MiSTer-devel/Main_MiSTer).
+
+## Whether it's there
+
+<Steps>
+
+1. Read [the core's version](/skinkmax-os/reference/machine/#the-cores-version).
+   2 or more has the mailbox. On an older core, an access to the mailbox
+   faults.
+2. Start the network or mount the shared folder, as below.
+3. If the main program doesn't answer within a few seconds, take it as not
+   there. A main program without Skink Max's bridge never answers.
+
+</Steps>
+
+## Layout
+
+| Offset | Size | What |
+| ------ | ---- | ---- |
+| 0x0000 | 0x48 | [the network's words](#the-network) |
+| 0x1000 | 8 × 2 KB | the ring of frames sent |
+| 0x5000 | 16 × 2 KB | the ring of frames received |
+| 0xD000 | 0x48 | [the shared folder's words](#the-shared-folder) |
+
+### Rules for the words
+
+- The words are 64-bit and little-endian.
+- Write them as whole 64-bit words.
+- Each side writes only its own words, and reads the other's.
+- The counts run on and never go back to zero.
+- A ring's slot is its count modulo its number of slots.
+
+## The network
+
+| Offset | Written by | What |
+| ------ | ----- | ---- |
+| 0x00 | Skink Max | `SKMETH01` (0x534B_4D45_5448_3031), written last. 0 while the network is down |
+| 0x08 | Skink Max | the generation, new at every start, in bits 31–0 |
+| 0x10 | Skink Max | frames sent |
+| 0x18 | the main program | frames sent it has taken |
+| 0x20 | the main program | frames received |
+| 0x28 | Skink Max | frames received it has taken |
+| 0x30 | Skink Max | its MAC address: bit 63 set, then the six bytes, the first in bits 47–40 |
+| 0x38 | the main program | its answer: the generation in bits 31–0. Bit 32 set while the port is open with a cable in |
+| 0x40 | the main program | a MAC address it suggests, laid out as 0x30: 02:53:4D and the last three bytes of the MiSTer's own |
+
+### A slot
+
+A slot is 2 KB.
+
+| Slot offset | What |
+| --- | --- |
+| 0 | the header word |
+| 8 | two bytes of nothing |
+| 10 | the frame. The IP header after it falls on a whole word |
+
+| Header bits | Meaning |
+| --- | --- |
+| 10–0 | the frame's length, up to 1,518 bytes: a VLAN-tagged frame, without its CRC |
+| 21–16 | received frames to a group or to everyone: the top six bits of the destination's CRC-32 (the CRC Ethernet uses, over the six bytes) |
+| 22 | received frames: the frame is to a group or to everyone |
+
+A frame received short is padded to 60 bytes.
+
+Bits 22 and 21–16 let a program drop the groups it isn't in without
+reading the frame.
+
+### Starting
+
+<Steps>
+
+1. Write 0 to 0x00.
+2. Zero 0x10 and 0x28.
+3. Write the MAC address to 0x30.
+4. Write a generation unlike the one in 0x38 to 0x08.
+5. Write `SKMETH01` to 0x00, last.
+6. Wait for 0x38 to hold the generation. The main program zeroes its
+   counts, then writes it there. Until it does, the rings are nobody's.
+
+</Steps>
+
+### Sending a frame
+
+<Steps>
+
+1. Wait while 0x10 less 0x18 is 8: the ring is full.
+2. Write the frame into slot 0x10 mod 8, then its header.
+3. Add one to 0x10.
+
+</Steps>
+
+### Receiving a frame
+
+<Steps>
+
+1. Wait until 0x20 is ahead of 0x28.
+2. Read slot 0x28 mod 16.
+3. Add one to 0x28.
+
+</Steps>
+
+The main program sends a frame on to the port the core's OSD
+**Ethernet** setting picks.
+
+## The shared folder
+
+The words at 0xD000 carry 9P2000.L messages, one at a time. The messages
+go through a buffer in Skink Max's RAM, which the main program reads and
+writes past its caches.
+
+<Aside type="caution">
+Clean the buffer's lines from the cache before each message. Invalidate
+them before reading the answer. See
+[DMA and the caches](/skinkmax-os/reference/machine/#dma-and-the-caches).
+</Aside>
+
+| Offset | Written by | What |
+| ------ | ----- | ---- |
+| 0xD000 | Skink Max | `SKM9P002` (0x534B_4D39_5030_3032), written last. 0 while nothing's mounted |
+| 0xD008 | Skink Max | the generation, new at every mount |
+| 0xD010 | Skink Max | messages sent |
+| 0xD018 | the main program | the generation it serves |
+| 0xD020 | the main program | messages answered |
+| 0xD028 | Skink Max | the buffer's physical address |
+| 0xD030 | Skink Max | the buffer's size, 16 KB to 1 MB. This is also the largest message |
+| 0xD038 | Skink Max | where in the buffer the message starts, 0 to 7 |
+| 0xD040 | the main program | where in the buffer its answer starts, 0 to 7 |
+
+### Mounting
+
+<Steps>
+
+1. Write 0 to 0xD000.
+2. Zero 0xD010.
+3. Write a new generation to 0xD008.
+4. Write the buffer's address to 0xD028 and its size to 0xD030.
+5. Write `SKM9P002` to 0xD000, last.
+6. Wait for 0xD018 to hold the generation.
+
+</Steps>
+
+### Sending a message
+
+<Steps>
+
+1. Put the message in the buffer.
+2. Write where it starts to 0xD038.
+3. Add one to 0xD010.
+4. Wait for 0xD020 to go up. The main program has written its answer over
+   the message, starting where 0xD040 says.
+
+</Steps>
+
+### Unmounting
+
+Write 0 to 0xD000. The buffer is Skink Max's again when the main program
+has zeroed 0xD018.
+
+### Which folder
+
+The main program serves the MiSTer's shared folder, the one ao486 and
+Minimig share: `games/SkinkMax/shared`, or `shared_folder` in the
+`[SkinkMax]` section of `MiSTer.ini`.

@@ -1,0 +1,135 @@
+---
+title: "Doom"
+game:
+  developer: "id Software"
+  publisher: "id Software"
+  released: "10 December 1993, for MS-DOS"
+  packages: ["doom"]
+  commands: ["doom", "doom-setup"]
+  port:
+    name: "Chocolate Doom"
+    url: "https://www.chocolate-doom.org"
+    licence: "GPL-2.0 or later"
+  comesWith: "the shareware episode"
+  screenshot: "../../../../assets/games/doom.png"
+  screenshotAlt: "Doom on Skink Max: the shotgun against a demon, in Knee-Deep in the Dead"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+## Installing it
+
+```
+doas apk add doom
+```
+
+It comes with the shareware episode, Knee-Deep in the Dead. Type `doom`
+to play.
+
+## Your game files
+
+For the full games, copy your `doom.wad`, `doom2.wad`, `tnt.wad` or
+`plutonia.wad`.
+
+First make a folder for them on Skink Max:
+
+```
+mkdir -p ~/.local/share/games/doom
+```
+
+Then copy them into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/games/doom">the <code>.wad</code> files</CopyToSkinkMax>
+
+The **Game** list in [Doom Setup](#doom-setup) picks the one `doom` plays.
+Until you pick one, it plays Doom II if it's there. If not, it plays
+Final Doom, then Doom, then the shareware.
+
+To play another just once, name it:
+
+```
+doom -iwad doom2.wad
+```
+
+## Doom Setup
+
+Doom Setup sets up Doom's sound, keys, mouse and pad, and which game it
+plays. Start it from the desktop's Settings menu, or type `doom-setup`
+in a console.
+
+![Doom Setup's main menu, with the shareware picked as the game](../../../../assets/games/doom-setup.png)
+
+| In its main menu | What it does |
+| --- | --- |
+| The **Game** list, at the top | Picks the game to play |
+| **Configure Display** | Has only one setting: **Show ENDOOM screen on exit** |
+| **Configure Sound** | Sound, and where the music plays |
+| **Configure Keyboard** | The keys |
+| **Configure Mouse** | The mouse |
+| **Configure Gamepad/Joystick** | The pad's buttons |
+| **Compatibility** | Chocolate Doom's compatibility options |
+| **Save parameters and launch DOOM** | Saves your changes and plays |
+
+<kbd>Esc</kbd> quits Doom Setup. It asks whether to save first.
+
+## Playing
+
+| Key or mouse | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move |
+| <kbd>Ctrl</kbd> | Fire |
+| <kbd>Space</kbd> | Open doors, work switches |
+| <kbd>Shift</kbd> | Run |
+| <kbd>Alt</kbd> | Strafe |
+| <kbd>1</kbd> to <kbd>7</kbd> | Pick a weapon |
+| <kbd>Tab</kbd> | The map |
+| <kbd>Esc</kbd> | The menu |
+| <kbd>F2</kbd> | Save |
+| <kbd>F3</kbd> | Load |
+| <kbd>F10</kbd> | Quit |
+| The mouse | Turn, and fire |
+
+The first pad works as soon as it's plugged in. The first time Doom
+runs, it sets the pad up as Doom Setup would. Which layout it gets
+depends on the pad:
+
+| | Two sticks, four shoulder buttons | One stick, four shoulder buttons | Other pads, as on the SNES |
+| --- | --- | --- | --- |
+| Move | Left stick | D-pad or stick | D-pad or stick |
+| Turn | Right stick | D-pad or stick | D-pad or stick |
+| Fire | Right trigger | X | X |
+| Run | Left trigger | A | A |
+| Use | B | B | B |
+| Strafe | Left stick | LB, RB | LB, RB |
+| Change weapon | LB, RB | The triggers | Y |
+| The map | Y | Back | Back |
+| The menu | Start | Start | Start |
+
+**Configure Gamepad/Joystick** in Doom Setup changes the buttons.
+
+Quitting shows the game's closing text screen, ENDOOM. A key closes it.
+
+![The shareware's ENDOOM screen](../../../../assets/games/doom-endoom.png)
+
+## Sound
+
+The music and sound effects play on the Gravis Ultrasound.
+
+To play the music on the OPL3 instead, start it with `doom -opl3`. To
+keep it there, pick OPL in Doom Setup's **Configure Sound**.
+`doom -gus` overrides that setting.
+
+## Settings
+
+Settings are in `~/.local/share/chocolate-doom`, in `default.cfg` and
+`chocolate-doom.cfg`. Saved games are in its `savegames` folder, with a
+folder for each game.
+
+<Aside>
+If you played fbdoom, the Doom packaged before: its saved games appear
+in the load menu of the game they belong to, and `fbdoom` still starts
+`doom`.
+</Aside>
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Doom_(1993_video_game)).

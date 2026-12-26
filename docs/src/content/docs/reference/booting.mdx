@@ -1,0 +1,136 @@
+---
+title: "Booting"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+How a program gets into Skink Max's RAM and starts, what the boot loader
+does, and the system registers: the log, the timebase and reset.
+
+## How a program starts
+
+The core has no ROM. The MiSTer loads the first program into RAM.
+
+<Steps>
+
+1. The core loads. Its CPU is held in reset.
+2. The MiSTer sends `games/SkinkMax/boot1.rom` into RAM at 0x8000_0000.
+   The OSD's **Load program** sends a `.BIN` file the same way, in its
+   place.
+3. The CPU starts at 0x8000_0000 in machine mode.
+
+</Steps>
+
+### What a reset does
+
+The core keeps a copy of a program of up to 16 KB. On every reset it
+writes that copy back to 0x8000_0000. So a reset starts the same program
+again from scratch. This holds for the OSD's reset and the
+[RESET register](#the-system-registers).
+
+<Aside type="caution">
+A program bigger than 16 KB loads and runs. But a reset restarts whatever
+is left of it in RAM.
+</Aside>
+
+### Writing a bare-metal program
+
+A bare-metal program is a flat binary linked at 0x8000_0000.
+
+skinkmax-os's `lib/` has what one needs:
+
+- a start file
+- a linker script
+- a small C library
+- the register definitions
+
+Its test programs are examples. See
+[The boot loader](/skinkmax-os/building/boot-loader/).
+
+## What the boot loader does
+
+`boot1.rom` is the boot loader. It:
+
+<Steps>
+
+1. Moves itself up to 0x8F80_0000.
+2. Starts the card in the I/O board's slot, or the mounted card image.
+3. Finds the first partition. It must be FAT32.
+4. Shows `SKINKMAX.PIC` on the screen, if the partition has one.
+5. Reads `SKINKMAX.BIN` from the partition's root folder to 0x8000_0000,
+   showing its progress.
+6. Jumps to 0x8000_0000 in machine mode.
+
+</Steps>
+
+If any step fails, the boot loader says why on the screen and stops.
+
+`SKINKMAX.BIN` can be at most 240 MB: up to the loader at 0x8F80_0000.
+
+## SKINKMAX.BIN
+
+Skink Max's own `SKINKMAX.BIN` holds:
+
+| Offset   | What |
+| -------- | ---- |
+| 0        | OpenSBI, with its platform for Skink Max and the device tree built in |
+| 0x20_0000 | the Linux kernel's `Image` |
+
+OpenSBI starts the kernel in supervisor mode at 0x8020_0000.
+
+Until the framebuffer driver is up, the kernel's early messages go
+through OpenSBI's console (`earlycon=sbi`). OpenSBI draws them on the
+screen.
+
+On Skink Max, base-skinkmax's kernel hook rebuilds `SKINKMAX.BIN`
+whenever the kernel or OpenSBI package is installed or upgraded. The next
+boot runs the newest.
+
+## The system registers
+
+**Base:** 0x1000_0000. **Interrupt:** none. **Linux:** no driver.
+
+| Offset | Name | Access | Meaning |
+| ------ | -------- | ------ | -------- |
+| 0x00   | LOG      | W | bits 7–0: a byte to append to the [log](#the-log). Reads 0 |
+| 0x08   | TIMEBASE | R | mtime's rate in Hz: 70,000,000. A write faults |
+| 0x10   | RESET    | W | write 0x7777 in bits 15–0 to restart the machine. Reads 0 |
+
+Offsets 0x18–0xFFF fault.
+
+### RESET
+
+Write 0x7777 with a 16-bit or wider store. Other values are ignored.
+Then:
+
+<Steps>
+
+1. The CPU is held.
+2. The program's copy is written back to 0x8000_0000.
+3. The CPU starts there.
+
+</Steps>
+
+## The log
+
+A byte written to LOG is appended to a log in RAM. The MiSTer's own Linux
+can read the log while the program runs.
+
+To print it, run this from the core's repository:
+
+```sh
+tools/readlog.sh root@mister
+```
+
+| Skink Max address | What |
+| --- | --- |
+| 0x9C7F_0000 | a 64-bit count of bytes |
+| 0x9C7F_0008 | the bytes, up to 0xFFF8 of them. More are dropped |
+
+The log is the last 64 KB of RAM. The MiSTer sees it at physical address
+0x3FFF_0000.
+
+A store to LOG waits until the previous byte is in RAM.
+
+The boot loader logs what it does here. Linux doesn't use the log, and is
+given the RAM below it.

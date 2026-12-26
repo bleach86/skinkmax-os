@@ -15,32 +15,61 @@ game:
   screenshotAlt: "Abuse on Skink Max: Nick against flying ants"
 ---
 
+## Installing it
+
 ```
 doas apk add abuse
 ```
 
 Crack dot Com put the game's source code and data in the public domain.
-Its sound and music can't be shipped in a package, so installing `abuse`
+Its sound and music can't be shipped in a package, so installing it
 downloads them from [abuse.zoy.org](http://abuse.zoy.org). If that
-failed:
+failed, this tries again:
 
 ```
 doas apk fix abuse-sfx
 ```
 
-Abuse is played with the keyboard and mouse together: the arrow keys or
-WASD move, the mouse aims, the left button fires, the right button uses
-your special power, and the wheel changes weapons. With a pad: the
-left stick or d-pad moves, the right stick aims, R fires, L uses the
-special power, A is up (jump), B is down, X and Y change weapons, Start is
-Enter and Select is Esc.
+Type `abuse` to play.
+
+## Playing
+
+Play it with the keyboard and the mouse together.
+
+| Key or mouse | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd>, or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> | Move |
+| The mouse | Aim |
+| Left button | Fire |
+| Right button | Use your special power |
+| The wheel | Change weapon |
+
+It plays with a pad too:
+
+| Pad button | What it does |
+| --- | --- |
+| Left stick or d-pad | Move |
+| Right stick | Aim |
+| R | Fire |
+| L | Use your special power |
+| A | Up (jump) |
+| B | Down |
+| X, Y | Change weapon |
+| Start | <kbd>Enter</kbd> |
+| Select | <kbd>Esc</kbd> |
 
 The first time it runs, it asks you to pick the darkest grey you can see.
 
-Its music is on the Gravis Ultrasound and its sound effects on the
-Sound Blaster. `abuse -opl3` plays the music on the OPL3; to keep it
-there, set `opl3=1` in `~/.abuse/abuserc`.
+## Sound
+
+The music plays on the Gravis Ultrasound. The sound effects play on the
+Sound Blaster.
+
+To play the music on the OPL3 instead, start it with `abuse -opl3`. To
+keep it there, set `opl3=1` in `~/.abuse/abuserc`.
+
+## Settings
 
 Settings and saved games are in `~/.abuse`.
 
-Release details: [Wikipedia](https://en.wikipedia.org/wiki/Abuse_(video_game)).
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Abuse_(video_game)).

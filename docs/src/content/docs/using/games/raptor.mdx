@@ -1,0 +1,100 @@
+---
+title: "Raptor: Call of the Shadows"
+game:
+  developer: "Cygnus Studios"
+  publisher: "Apogee Software"
+  released: "1 April 1994, for MS-DOS"
+  packages: ["raptor-cots"]
+  commands: ["raptor"]
+  port:
+    name: "Raptor"
+    url: "https://github.com/skynettx/raptor"
+    licence: "GPL-2.0 only"
+  comesWith: "the shareware episode"
+  screenshot: "../../../../assets/games/raptor.png"
+  screenshotAlt: "Raptor on Skink Max: a fighter jet against three enemy planes over the sea"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add raptor-cots
+```
+
+It comes with the shareware episode. Type `raptor` to play it.
+
+## Your game files
+
+For the full game, you need its `FILE0000.GLB` to `FILE0004.GLB`. They
+must be version 1.2 or later.
+
+First make a folder for them on Skink Max:
+
+```
+mkdir -p ~/.local/share/Raptor
+```
+
+Then copy them into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/Raptor"><code>FILE0000.GLB</code> to <code>FILE0004.GLB</code></CopyToSkinkMax>
+
+That folder is searched before the shareware's, so `raptor` now plays
+the full game.
+
+## The start screen and setup
+
+Raptor starts with its start screen. Pick with the arrow keys and
+<kbd>Enter</kbd>:
+
+| Choice | What it does |
+| --- | --- |
+| Run Raptor | Starts the game |
+| Run Setup | The setup |
+| Exit | Quits |
+
+Run Setup chooses the music card, the sound effects card and the
+controls: keyboard, mouse or joystick. Controller Config sets the keys
+and buttons. Save Settings keeps them.
+
+To start the game without the start screen, see [Settings](#settings).
+
+## Playing
+
+| Key | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move |
+| <kbd>Ctrl</kbd> | Fire |
+| <kbd>Alt</kbd> | Fire the special weapon |
+| <kbd>Space</kbd> | Change the special weapon |
+| <kbd>Right Shift</kbd> | Drop a mega bomb |
+
+With the joystick chosen in the setup, the first pad plays it.
+
+Quitting shows the game's closing text screen in the console.
+
+![Raptor's closing text screen in the console](../../../../assets/games/raptor-exit.png)
+
+## Sound
+
+The music and sound effects play on the Gravis Ultrasound.
+
+For the music on the OPL3, pick Adlib as the music card in the setup.
+
+To choose just once, start it with one of these:
+
+| Command | The music plays on |
+| --- | --- |
+| `raptor -opl3` | the OPL3 |
+| `raptor -gus` | the Gravis Ultrasound |
+
+## Settings
+
+Settings and saved games are kept in `~/.local/share/Raptor`, with
+`SETUP.INI`.
+
+To start the game without the start screen, set `setup_menu` to `0`
+under `[Setup]` in `~/.local/share/Raptor/SETUP.INI`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Raptor:_Call_of_the_Shadows).

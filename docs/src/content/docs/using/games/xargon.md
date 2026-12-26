@@ -15,22 +15,51 @@ game:
   screenshotAlt: "Xargon on Skink Max: Malvineous beside the temple ruins, a beast on the roof"
 ---
 
+## Installing it
+
 ```
 doas apk add xargon
 ```
 
-Its three volumes are separate commands: `xargon1` for Beyond Reality,
-`xargon2` for The Secret Chamber and `xargon3` for Xargon's Fury. Its
-author, Allen Pilgrim, made the full game freeware and released its
-source code in 2008.
+It comes whole. Each of its three volumes has its own command:
 
-The arrow keys move and climb, Ctrl or Alt jumps and Shift fires. Enter
-shows the inventory, F1 the help and P pauses; Esc opens the menu, to
-save, load or quit. With a pad, the d-pad or stick moves, A jumps, B or X
-fires, Y or Select shows the inventory and Start opens the menu.
+| Volume | Command |
+| --- | --- |
+| Beyond Reality | `xargon1` |
+| The Secret Chamber | `xargon2` |
+| Xargon's Fury | `xargon3` |
 
-Its music is on the OPL3 and its sound effects on the Gravis Ultrasound.
+## Playing
 
-Settings and saved games are in `~/.local/share/xargon`.
+| Key | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move and climb |
+| <kbd>Ctrl</kbd> or <kbd>Alt</kbd> | Jump |
+| <kbd>Shift</kbd> | Fire |
+| <kbd>Enter</kbd> | Show the inventory |
+| <kbd>F1</kbd> | Help |
+| <kbd>P</kbd> | Pause |
+| <kbd>Esc</kbd> | The menu, to save, load or quit |
 
-Release details: [Wikipedia](https://en.wikipedia.org/wiki/Xargon).
+| Pad | What it does |
+| --- | --- |
+| D-pad or stick | Move |
+| A | Jump |
+| B or X | Fire |
+| Y or Select | Show the inventory |
+| Start | The menu |
+
+## Saving
+
+Press <kbd>Esc</kbd> and save or load from the menu.
+
+## Sound
+
+The music plays on the OPL3 and the sound effects on the Gravis
+Ultrasound.
+
+## Settings
+
+Settings and saved games are kept in `~/.local/share/xargon`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Xargon).

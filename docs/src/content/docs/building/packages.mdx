@@ -1,0 +1,117 @@
+---
+title: "Packages"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+This page builds Skink Max's packages on your PC. You get `.apk` files to
+install on Skink Max.
+
+The packages are built with Chimera Linux's build system,
+[cports](https://github.com/chimera-linux/cports). Skink Max's fork of it
+is [skinkmax-cports](https://github.com/bleach86/skinkmax-cports), branch
+`skinkmax`.
+
+These steps need a Linux PC.
+
+## What you need
+
+- An x86-64 PC. cbuild cross-compiles for RISC-V on it.
+- cports, set up as its own documentation says.
+- A checkout of skinkmax-cports, branch `skinkmax`.
+
+## Building one
+
+<Steps>
+
+1. In the fork, set up the build root. This is needed once:
+
+   ```
+   ./cbuild binary-bootstrap
+   ```
+
+2. Build the package, here `user/tcc`:
+
+   ```
+   ./cbuild -a riscv64 pkg user/tcc
+   ```
+
+</Steps>
+
+The package is in `packages/user/riscv64`, signed with your own key.
+
+## Trying it on Skink Max
+
+<Steps>
+
+1. Copy the `.apk` to Skink Max.
+
+2. Install the file:
+
+   ```
+   doas apk add --allow-untrusted ./tcc-0.9.28_rc_git20261218-r0.apk
+   ```
+
+</Steps>
+
+`--allow-untrusted` is needed because the package is signed with your
+key, not Skink Max's. The next `apk upgrade` after the real package is
+published replaces it.
+
+## Changing a package
+
+Each package is a `template.py` in the fork's `main/` or `user/` folder.
+It's written as any cports template is: see cports' `Packaging.md`.
+
+| Folder  | Holds |
+| ------- | ----- |
+| `main/` | Chimera's packages, and Skink Max's own builds of two of them: `bash` and `opendoas` |
+| `user/` | Chimera's user packages, and Skink Max's own: the kernel, OpenSBI, `base-skinkmax`, `skinkmax-config`, the games and the rest |
+
+<Steps>
+
+1. Edit its template.
+
+2. Raise `pkgrel`. For a new upstream version, set `pkgver` and
+   `pkgrel = 0` instead.
+
+3. Build it and try it on Skink Max, as above.
+
+4. Format the template and lint it:
+
+   ```
+   ruff format user/name/template.py
+   ./cbuild lint user/name
+   ```
+
+5. Push to `skinkmax`.
+
+</Steps>
+
+<Aside>
+The linter wants `pkgdesc` without brackets. When `options` turns
+`check` off, it wants a comment just before `options` saying why.
+</Aside>
+
+## Publishing
+
+The push is the release. The **Skink Max packages** workflow
+(`.github/workflows/skinkmax.yml`) then:
+
+- builds every package whose template differs from Chimera's and isn't
+  already published at that version
+- signs them
+- publishes the repository to
+  [skinkmax-packages](https://github.com/bleach86/skinkmax-packages),
+  served at `https://bleach86.github.io/skinkmax-packages`
+
+Machines get the new packages with `apk update` and `apk upgrade`.
+
+A pull request is built too, but not signed or published.
+
+The workflow needs two secrets in skinkmax-cports:
+
+| Secret                 | What it is |
+| ---------------------- | ---------- |
+| `SKINKMAX_SIGNING_KEY` | the private key matching `skinkmax-packages.rsa.pub` |
+| `PAGES_DEPLOY_KEY`     | an SSH deploy key with write access to skinkmax-packages |

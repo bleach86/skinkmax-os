@@ -13,17 +13,41 @@ game:
   screenshotAlt: "Lure of the Temptress on Skink Max: Diermot's cell on fire, and a Skorl shouting about it"
 ---
 
+## Installing it
+
 ```
 doas apk add lure-of-the-temptress
 ```
 
-The English version. Installing it downloads the game from
-[scummvm.org](https://www.scummvm.org/games/), as its makers allow; if
-that failed, `doas apk fix lure-of-the-temptress` tries again. It has a menu entry, and
-is in ScummVM's list of games.
+This is the English version.
 
-It's played with the mouse. Ctrl+F5 opens ScummVM's menu, to save, load
-or quit; see [ScummVM](/skinkmax-os/using/games/scummvm/) for its sound
-and where it keeps saved games.
+Installing it also downloads the game from
+[scummvm.org](https://www.scummvm.org/games/), as its makers allow. If
+the download failed, this tries again:
 
-Release details: [Wikipedia](https://en.wikipedia.org/wiki/Lure_of_the_Temptress).
+```
+doas apk fix lure-of-the-temptress
+```
+
+Start it from its menu entry, or pick it from ScummVM's list of games.
+
+## Playing
+
+It's played with the mouse.
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Ctrl</kbd>+<kbd>F5</kbd> | ScummVM's menu, to save, load or quit |
+
+## Saving
+
+Press <kbd>Ctrl</kbd>+<kbd>F5</kbd> to save or load. Saved games are
+kept where ScummVM keeps them: see
+[ScummVM](/skinkmax-os/using/games/scummvm/#settings-and-saved-games).
+
+## Sound
+
+The sound plays as in every ScummVM game: see
+[ScummVM](/skinkmax-os/using/games/scummvm/#sound).
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Lure_of_the_Temptress).

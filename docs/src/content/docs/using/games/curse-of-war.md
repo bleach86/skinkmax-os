@@ -14,18 +14,32 @@ game:
   screenshotAlt: "Curse of War on Skink Max, in the console: the map with towns, flags and gold"
 ---
 
+## Installing it
+
 ```
 doas apk add curseofwar
 ```
 
-A real-time strategy game that plays in a console, or in a terminal on
-the desktop (its menu entry opens one). Its keys are listed at the foot
-of the screen.
+Type `curseofwar` to play.
 
-On the console the map is 19 tiles wide, so that it fits; a terminal
-with room for more gets the full 21. `-W` and `-H` choose other sizes,
-and `curseofwar -h` lists the other options. Normal speed and slower
-run as they should; the faster speeds are limited by the CPU, and
-Fastest runs at about a quarter of its rate.
+## Playing
 
-Release details: [its source code's history](https://github.com/a-nikolaev/curseofwar).
+Curse of War is a real-time strategy game. It plays in a console, or in
+a terminal on the desktop: its menu entry opens one.
+
+Its keys are listed at the foot of the screen.
+
+On the console the map is 19 tiles wide, so that it fits. A terminal
+with room for more gets the full 21.
+
+Normal speed and the slower speeds run as they should. The faster speeds
+are held back by the CPU: Fastest runs at about a quarter of its rate.
+
+## Settings
+
+| Option | What it does |
+| --- | --- |
+| `-W`, `-H` | Choose other map sizes |
+| `-h` | List the other options |
+
+More about the game: [its source code's history](https://github.com/a-nikolaev/curseofwar).

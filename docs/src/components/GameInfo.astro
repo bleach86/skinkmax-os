@@ -1,6 +1,6 @@
 ---
-// A game's infobox: its screenshot, then its facts, floated beside the
-// page's text (beside it on a wide screen, above it on a narrow one)
+// A game's infobox, across the top of its page: its screenshot, and its
+// facts beside it (under it on a narrow screen)
 import { Image } from 'astro:assets';
 
 const { game, title } = Astro.props;
@@ -19,11 +19,10 @@ const rows = [
 				src={game.screenshot}
 				alt={game.screenshotAlt ?? `${title} on Skink Max`}
 				widths={[320, 640]}
-				sizes="(max-width: 50rem) 100vw, 20rem"
+				sizes="(max-width: 50rem) 100vw, 30rem"
 			/>
 		)
 	}
-	<div class="game-info-title">{title}</div>
 	<dl>
 		{
 			rows.map(([k, v]) => (
@@ -75,10 +74,9 @@ const rows = [
 
 <style>
 	.game-info {
-		float: right;
-		clear: right;
-		width: 20rem;
-		margin: 0 0 1.5rem 2rem;
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		margin: 0 0 2rem;
 		background: var(--sl-color-gray-6);
 		border: 1px solid var(--sl-color-gray-5);
 		border-top: 3px solid var(--sl-color-accent);
@@ -89,23 +87,18 @@ const rows = [
 	.game-info img {
 		display: block;
 		width: 100%;
-		height: auto;
+		height: 100%;
+		object-fit: cover;
 		image-rendering: pixelated;
-		border-bottom: 1px solid var(--sl-color-gray-5);
-	}
-	.game-info-title {
-		padding: 0.75rem 1rem 0.25rem;
-		font-size: var(--sl-text-lg);
-		font-weight: 600;
-		color: var(--sl-color-white);
-		line-height: 1.3;
+		border-right: 1px solid var(--sl-color-gray-5);
 	}
 	dl {
 		display: grid;
 		grid-template-columns: max-content 1fr;
-		gap: 0.4rem 0.9rem;
+		align-content: center;
+		gap: 0.5rem 0.9rem;
 		margin: 0;
-		padding: 0.5rem 1rem 1rem;
+		padding: 1rem 1.25rem;
 	}
 	dt {
 		color: var(--sl-color-gray-3);
@@ -132,9 +125,11 @@ const rows = [
 	}
 	@media (max-width: 50rem) {
 		.game-info {
-			float: none;
-			width: 100%;
-			margin: 0 0 1.5rem;
+			grid-template-columns: 1fr;
+		}
+		.game-info img {
+			border-right: none;
+			border-bottom: 1px solid var(--sl-color-gray-5);
 		}
 	}
 </style>

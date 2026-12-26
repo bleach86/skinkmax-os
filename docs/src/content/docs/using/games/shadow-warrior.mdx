@@ -1,0 +1,85 @@
+---
+title: "Shadow Warrior"
+game:
+  developer: "3D Realms"
+  publisher: "GT Interactive"
+  released: "13 May 1997 (shareware), for MS-DOS"
+  packages: ["sw"]
+  commands: ["sw"]
+  port:
+    name: "JFShadowWarrior"
+    url: "https://github.com/jonof/jfsw"
+    licence: "GPL-2.0 or later and the Build licence"
+  comesWith: "the shareware episode, downloaded as it installs"
+  screenshot: "../../../../assets/games/shadow-warrior.png"
+  screenshotAlt: "Shadow Warrior on Skink Max: Lo Wang's sword and two enemies in the city"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add sw
+```
+
+The shareware episode can't be shipped in a package. Installing `sw`
+downloads it from a mirror of
+[3D Realms' site](https://www.gamers.org/pub/mirrors/ftp.3drealms.com/share/).
+If the download failed, this tries again:
+
+```
+doas apk fix sw-shareware
+```
+
+Type `sw` to play.
+
+## Your game files
+
+For the full game, you need its `SW.GRP`.
+
+First make a folder for it on Skink Max:
+
+```
+mkdir -p ~/.jfsw
+```
+
+Then copy it into it from your PC:
+
+<CopyToSkinkMax folder=".jfsw" from="SW.GRP"><code>SW.GRP</code></CopyToSkinkMax>
+
+That folder is searched before the shareware's, so `sw` now plays the
+full game.
+
+## Playing
+
+| Key | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move |
+| <kbd>Ctrl</kbd> | Fire |
+| <kbd>Space</kbd> | Open doors |
+| <kbd>A</kbd> | Jump |
+| <kbd>Z</kbd> | Crouch |
+| The mouse | Turn and fire |
+
+The first pad works as soon as it's plugged in. To set it up, use these
+in the options:
+
+| Option | What it does |
+| --- | --- |
+| Controller Buttons Setup | Sets the pad's buttons |
+| Controller Axes Setup | Sets the pad's sticks |
+| Apply Modern Defaults | Gives the pad a twin-stick layout |
+
+## Sound
+
+The music and sound effects play on the Gravis Ultrasound.
+
+`sw -opl3` plays the music on the OPL3. To keep it there, set
+`MusicDevice` to `9` under `[Sound Setup]` in `~/.jfsw/sw.cfg`.
+
+## Settings
+
+Settings and saved games are kept in `~/.jfsw`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Shadow_Warrior_(1997_video_game)).

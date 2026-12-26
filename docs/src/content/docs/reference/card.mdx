@@ -1,0 +1,234 @@
+---
+title: "The card"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+An SD card controller in SPI mode. This page covers its two interfaces:
+the byte-by-byte SPI registers, and the card engine that moves whole
+blocks.
+
+The controller works the card in the I/O board's slot. While a card image
+is mounted in the OSD, it works that image instead. Software can't tell
+them apart.
+
+## Where it is
+
+| | |
+| --- | --- |
+| Base | 0x1000_2000, 2 KB |
+| Interrupt | PLIC source 2 |
+| Linux | `skinkmax_sd`, an MMC host in SPI mode (`skinkmax,sd`) |
+
+## The two interfaces
+
+| Interface | What it does | Registers |
+| --- | --- | --- |
+| SPI registers | send and receive single bytes. A subset of SiFive's SPI controller's registers | 0x00–0x74, 32-bit |
+| The card engine | send whole SD commands and move whole blocks, through two 512-byte buffers or by DMA. Checks CRCs in hardware | 0x80 up, 64-bit |
+
+Both share one chip select: the SPI registers' csmode.
+
+Reads of offsets not listed fault. Writes there are ignored.
+
+## The clock
+
+SCK is at most 23.3 MHz.
+
+SCK = 140 MHz / (2 × max(div + 1, 3)), where div is sckdiv bits 11–0.
+
+<Aside type="caution">
+Start the card at 400 kHz or less, as the SD specification asks.
+</Aside>
+
+## The SPI registers
+
+| Offset | Name | Access | Reset | Meaning |
+| ------ | -------- | --- | ----- | -------- |
+| 0x00 | sckdiv  | R/W | 3 | bits 11–0: div. See [The clock](#the-clock) |
+| 0x04 | sckmode | R/W | 0 | bit 0 phase, bit 1 polarity |
+| 0x10 | csid    | R   | 0 | reads 0. Only chip select 0 exists |
+| 0x14 | csdef   | R/W | 1 | bit 0: the chip select's inactive level |
+| 0x18 | csmode  | R/W | 0 | bits 1–0: 0 auto, 2 hold, 3 off |
+| 0x40 | fmt     | R/W | 0x0008_0000 | bit 2 LSB first. Bit 3 direction: 1 means received bytes aren't kept |
+| 0x48 | txdata  | R/W |   | write: bits 7–0 a byte to send. Dropped if the FIFO is full. Read: bit 31 full |
+| 0x4C | rxdata  | R   |   | bit 31 empty. Otherwise bits 7–0 are the oldest byte received, and the read takes it |
+| 0x50 | txmark  | R/W | 0 | bits 2–0 |
+| 0x54 | rxmark  | R/W | 0 | bits 2–0 |
+| 0x70 | ie      | R/W | 0 | bit 0 txwm, bit 1 rxwm |
+| 0x74 | ip      | R   |   | bit 0 txwm: fewer than txmark bytes to send. Bit 1 rxwm: more than rxmark bytes received |
+
+Frames are always 8 bits, on one data line.
+
+These registers exist but do nothing:
+
+| Offset | Name | Behaviour |
+| --- | --- | --- |
+| 0x28, 0x2C | delay0, delay1 | can be written and read, but have no effect |
+| 0x60, 0x64 | fctrl, ffmt | read 0 |
+
+### FIFOs
+
+- The FIFOs hold 8 bytes each way.
+- A byte received while the receive FIFO is full is lost.
+
+<Aside type="caution">
+Read rxdata with a 32-bit load. A 64-bit load at 0x48 also takes a byte.
+</Aside>
+
+## The card engine
+
+Write ECMD to start an operation. There are three operations, plus abort:
+
+| Operation | What the engine does |
+| --- | --- |
+| Command only | sends the command with its CRC7, then reads R1 and any bytes after it |
+| Read | for each block: waits for the start token, takes the block and its CRC16, and checks the CRC if asked |
+| Write | for each block: sends the start token, the block and its CRC16. Checks the card's data response, then waits while the card is busy. A multiple-block write ends with the stop token |
+
+A read or write moves blocks only. Send the read or write command (for
+example CMD17 or CMD24) first, as a command-only operation.
+
+Hold the chip select for the whole exchange: write 2 (hold) to csmode
+before the command, and 3 (off) after the last operation.
+
+### Where the blocks go
+
+**Without DMA,** blocks go through two 512-byte buffers that take turns.
+While the CPU fills or empties one, the engine works on the other. When
+the CPU's buffer is ready (ESTATUS bit 1), the CPU reads or fills it.
+Then it writes EBUFDONE to hand it back.
+
+**With DMA** (ECMD bit 14), the engine moves the blocks itself, to or from
+a list of segments in RAM.
+
+- Build the list with ESG before starting.
+- Segments are used in order, each to its end.
+- The list holds 32 segments.
+- The block length must be a multiple of 64.
+- See [DMA and the caches](/skinkmax-os/reference/machine/#dma-and-the-caches).
+
+### Engine registers
+
+| Offset | Name | Access | Reset | Meaning |
+| ------ | -------- | --- | --- | -------- |
+| 0x80 | ECMD     | R/W | 0   | starts an operation: [below](#ecmd). Reads the value last written |
+| 0x88 | EBLKLEN  | R/W | 512 | bits 9–0: bytes in a block, 1–512 |
+| 0x90 | ETIMEOUT | R/W | 0   | bits 31–0: bytes to wait for a block's token, or while the card is busy |
+| 0x98 | ESTATUS  | R   |     | [below](#estatus) |
+| 0xA0 | EBUFDONE | W   |     | write anything: the CPU is done with its buffer |
+| 0xA8 | EIE      | R/W | 0   | bit 0: interrupt when finished. Bit 1: interrupt when the CPU's buffer is ready |
+| 0xB0 | ECOUNT   | R   | 0   | bits 15–0: blocks the engine has done. Bits 31–16: buffers handed back, by EBUFDONE or DMA |
+| 0xB8 | ESG      | R/W |     | write, 64-bit: add a segment to the DMA list. Bits 31–6 its physical address, bits 63–38 its length in 64-byte lines. Read: bits 5–0, segments in the list |
+| 0xC0 | ESGCLEAR | W   |     | write anything: empty the DMA list. Ignored while running |
+| 0x400 |         | R/W |     | buffer 0, 512 bytes |
+| 0x600 |         | R/W |     | buffer 1, 512 bytes |
+
+### ECMD
+
+Write ECMD as one 64-bit store.
+
+| Bits  | Used by | Meaning |
+| ----- | --- | -------- |
+| 2–0   | all | the operation: 0 abort, 1 command only, 2 read, 3 write |
+| 3     | command | R1b: wait while the card is busy after R1 |
+| 5–4   | command | bytes after R1: 0 none, 1 one (R2), 2 four (R3, R7) |
+| 6     | write | multiple-block write: 0xFC tokens and the 0xFD stop token |
+| 7     | read | check each block's CRC16 |
+| 13–8  | command | the command's index |
+| 14    | read, write | DMA |
+| 31–16 | read, write | blocks to read or write |
+| 63–32 | command | the command's argument |
+
+<Aside type="caution">
+Don't write ECMD while an operation is running, except to abort. The
+running operation would use the new value.
+</Aside>
+
+### ESTATUS
+
+| Bits  | Meaning |
+| ----- | -------- |
+| 0     | running |
+| 1     | the CPU's buffer is ready |
+| 2     | finished. With DMA, once the last line is in RAM |
+| 3     | which buffer is the CPU's: 0 or 1 |
+| 6–4   | the error: [below](#errors) |
+| 15–8  | R1 |
+| 23–16 | the byte after R1 (R2). Or the error token (error 3), or the data response (error 5) |
+| 63–32 | the four bytes after R1 (R3, R7), the first in bits 63–56 |
+
+### Errors
+
+| Error | Meaning |
+| ----- | ------- |
+| 0 | none |
+| 1 | no R1 within 16 bytes |
+| 2 | no block token within ETIMEOUT bytes |
+| 3 | the card sent an error token |
+| 4 | a block's CRC16 was wrong |
+| 5 | the card refused a written block |
+| 6 | the card was still busy after ETIMEOUT bytes |
+| 7 | aborted |
+
+An error or an abort stops the operation. With DMA, it stops after the
+line in progress. Clear the list with ESGCLEAR before the next operation.
+
+## Reading blocks
+
+This is what the boot loader does (`boot/sd.c` in skinkmax-os).
+
+<Steps>
+
+1. Write 2 (hold) to csmode.
+2. Write ETIMEOUT. Write ECMD: operation 1, index 17 (one block) or 18
+   (several), the block's address as the argument.
+3. Wait for ESTATUS bit 2. Check that the error and R1 are 0.
+4. Write EBLKLEN (512) and ETIMEOUT. Write ECMD: operation 2, bit 7 to
+   check CRCs, and the number of blocks in bits 31–16.
+5. Wait for ESTATUS bit 1 or bit 2.
+6. If bit 1 is set, read the CPU's buffer: 0x400 if ESTATUS bit 3 is 0,
+   0x600 if it's 1. Write EBUFDONE. Go back to step 5.
+7. Once bit 2 is set, check the error.
+8. After a multiple-block read, send CMD12 as a command-only operation
+   with R1b.
+9. Write 3 (off) to csmode.
+
+</Steps>
+
+## Writing blocks
+
+<Steps>
+
+1. Write 2 (hold) to csmode.
+2. Send CMD24 (one block) or CMD25 (several) as a command-only operation.
+   Check the error and R1.
+3. Write EBLKLEN. Write ECMD: operation 3, bit 6 if more than one block,
+   and the number of blocks in bits 31–16.
+4. For each block: wait for ESTATUS bit 1 while bit 0 is set. Fill the
+   CPU's buffer, then write EBUFDONE.
+5. Wait for ESTATUS bit 2, then check the error.
+6. Write 3 (off) to csmode.
+
+</Steps>
+
+## With DMA
+
+<Steps>
+
+1. Write ESGCLEAR.
+2. Write one ESG word for each segment of the buffer, up to 32.
+3. Clean the buffer from the cache before a write.
+4. Start the read or write as above, with ECMD bit 14 set. The CPU
+   doesn't touch the 512-byte buffers.
+5. Wait for ESTATUS bit 2, or its interrupt.
+6. Invalidate the buffer's lines before reading what was read.
+
+</Steps>
+
+## The interrupt
+
+PLIC source 2 is raised by either interface:
+
+- the SPI registers: ie and ip
+- the card engine: EIE, and ESTATUS bits 2 and 1

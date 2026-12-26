@@ -1,6 +1,6 @@
 # Skink Max's card image: card/ built from the published packages
 # (Chimera's, and ours on skinkmax-packages' GitHub Pages) with Chimera's
-# static apk, as on a PC (docs/src/building/card-image.md).
+# static apk, as on a PC (docs/src/content/docs/building/card-image.mdx).
 #
 # Run by hand (Actions → Card image → Run workflow), it publishes the
 # image as a release, tagged card-YEAR-MONTH-DAY (with .2, .3... for more

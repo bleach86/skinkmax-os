@@ -1,0 +1,87 @@
+---
+title: "Duke Nukem II"
+game:
+  developer: "Apogee Software"
+  publisher: "Apogee Software"
+  released: "3 December 1993, for MS-DOS"
+  packages: ["duke2"]
+  commands: ["duke2"]
+  port:
+    name: "Duke2Reconstructed"
+    url: "https://github.com/lethal-guitar/Duke2Reconstructed"
+    licence: "GPL-2.0 or later and MIT"
+  comesWith: "the shareware episode"
+  screenshot: "../../../../assets/games/duke-nukem-2.png"
+  screenshotAlt: "Duke Nukem II on Skink Max: Duke firing down a corridor of pipes, an explosion ahead of him"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add duke2
+```
+
+It comes with the shareware episode. Type `duke2` to play.
+
+## Your game files
+
+For the full game, copy its `NUKEM2.CMP` and `FILE_ID.DIZ`.
+
+First make a folder for them on Skink Max:
+
+```
+mkdir -p ~/.local/share/games/duke2
+```
+
+Then copy them into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/games/duke2" from="NUKEM2.CMP FILE_ID.DIZ"><code>NUKEM2.CMP</code> and <code>FILE_ID.DIZ</code></CopyToSkinkMax>
+
+`duke2` then plays the full game in place of the shareware.
+
+## Playing
+
+| Key | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move |
+| <kbd>Ctrl</kbd> | Jump |
+| <kbd>Alt</kbd> | Fire |
+| <kbd>F1</kbd> | The options menu |
+| <kbd>H</kbd> | The instructions |
+| <kbd>P</kbd> | Pause |
+| <kbd>Esc</kbd> or <kbd>Q</kbd> | Quit |
+
+**Configure Keyboard** in the options menu changes the keys.
+
+To play with a pad, first run **Calibrate Joystick** in the options menu
+(<kbd>F1</kbd>). The game ignores the pad until then. After that:
+
+| Pad button | What it does |
+| --- | --- |
+| D-pad or left stick | Move |
+| A | Jump |
+| B or X | Fire |
+| Start | Pause |
+
+## Saving
+
+<kbd>F2</kbd> saves the game. <kbd>F3</kbd> restores a saved game.
+
+## Sound
+
+| Sound | Plays on |
+| --- | --- |
+| The music | The OPL3 |
+| AdLib sound effects | The OPL3 |
+| Sound Blaster sound effects | The Sound Blaster |
+| PC speaker beeps | The Gravis Ultrasound |
+
+The options menu turns each kind of sound on or off.
+
+## Settings
+
+Settings, high scores and saved games are in `~/.local/share/duke2`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Duke_Nukem_II).

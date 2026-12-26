@@ -1,0 +1,160 @@
+---
+title: "Moving files"
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+There are three ways to get files onto Skink Max and off it:
+
+| Way                                                   | Speed            | Needs                                   |
+| ----------------------------------------------------- | ---------------- | --------------------------------------- |
+| [Over the network](#over-the-network)                 | 250 KB/s, or 600 KB/s with Ethernet | the network on                |
+| [The MiSTer's shared folder](#the-misters-shared-folder) | 1.3 to 2.8 MB/s | a newer core and MiSTer main program    |
+| [On the card](#on-the-card)                           | your PC's card reader | switching Skink Max off            |
+
+## Over the network
+
+With [the network](/skinkmax-os/getting-started/network/) on, you can copy
+files both ways from your PC. Use your user name and Skink Max's
+address: here `ann` and `192.168.1.254`.
+
+<Tabs syncKey="os">
+<TabItem label="Windows">
+
+Use [WinSCP](https://winscp.net).
+
+<Steps>
+
+1. Open WinSCP. Set **File protocol** to **SFTP**, **Host name** to
+   `192.168.1.254`, and type your user name and password. Click
+   **Login**.
+2. The first time, WinSCP asks you to confirm Skink Max's key. Click
+   **Accept**.
+3. Your PC is on the left and Skink Max on the right. Drag files and
+   folders from one side to the other.
+
+</Steps>
+
+Folders whose names start with a dot, such as `.local`, are hidden.
+<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> shows them.
+
+</TabItem>
+<TabItem label="macOS">
+
+Use [Cyberduck](https://cyberduck.io) or
+[FileZilla](https://filezilla-project.org): connect with **SFTP** to
+`192.168.1.254`, with your user name and password, and drag files
+across.
+
+Or, in Terminal, `scp` copies to and from Skink Max:
+
+```
+scp game.wad ann@192.168.1.254:
+scp ann@192.168.1.254:notes.txt .
+```
+
+The first copies `game.wad` into your home folder on Skink Max. The
+second copies `notes.txt` from it to the folder Terminal is in. Add `-r`
+for folders.
+
+</TabItem>
+<TabItem label="Linux">
+
+In your file manager, connect to `sftp://ann@192.168.1.254`: in GNOME's
+Files under **Other Locations**, in Dolphin by typing it in the location
+bar. Then drag files across. <kbd>Ctrl</kbd>+<kbd>H</kbd> shows hidden
+folders.
+
+Or, in a terminal:
+
+```
+scp game.wad ann@192.168.1.254:
+scp ann@192.168.1.254:notes.txt .
+```
+
+The first copies `game.wad` into your home folder on Skink Max. The
+second copies `notes.txt` from it to the current folder. Add `-r` for
+folders.
+
+</TabItem>
+</Tabs>
+
+A 100 MB file takes about seven minutes over the serial line, or under
+three over [Ethernet](/skinkmax-os/getting-started/ethernet/).
+
+## The MiSTer's shared folder
+
+Skink Max can use a folder on the MiSTer's own SD card, the way the ao486
+and Minimig cores do:
+
+- On the MiSTer's card, it's `games/SkinkMax/shared`.
+- On Skink Max, it's `/media/mister`.
+
+Put files there from your PC, the way you usually copy files to the
+MiSTer, and Skink Max sees them at once. Files Skink Max saves there,
+your PC sees too.
+
+It needs the same newer core and MiSTer main program as
+[Ethernet](/skinkmax-os/getting-started/ethernet/#what-it-needs), but no
+cable. Without them, `/media/mister` is empty.
+
+On Skink Max it's an ordinary folder. Anyone can read and write it,
+without `doas`:
+
+```
+cp /media/mister/game.wad ~
+cp ~/notes.txt /media/mister/
+```
+
+It reads at about 2.8 MB/s and writes at about 1.3 MB/s.
+
+### Using another folder
+
+The MiSTer makes `games/SkinkMax/shared` the first time Skink Max starts.
+To use another folder:
+
+<Steps>
+
+1. Open `MiSTer.ini` at the top of the MiSTer's SD card. Make it if
+   there isn't one.
+2. Add a `[SkinkMax]` section with `shared_folder` set to a folder in
+   `games/SkinkMax`, or a full path. This one is on a USB drive plugged
+   into the MiSTer:
+
+   ```
+   [SkinkMax]
+   shared_folder=/media/usb0/skinkmax
+   ```
+
+3. Load the core again. With a USB drive, plug it in before loading the
+   core.
+
+</Steps>
+
+The MiSTer makes the folder if it isn't there.
+
+## On the card
+
+The card's first partition shows up on any PC as a drive named
+`SKINKMAX`. On Skink Max it's the folder `/boot`. It has about 240 MB
+free.
+
+<Steps>
+
+1. Shut Skink Max down with `doas poweroff`.
+2. Put the card in your PC and copy files onto the `SKINKMAX` drive.
+3. Put the card back and start Skink Max. The files are in `/boot`.
+
+</Steps>
+
+To put files there from Skink Max, to take to your PC, use `doas`:
+
+```
+doas cp ~/notes.txt /boot/
+```
+
+<Aside type="caution">
+Leave the files already on the drive alone: `SKINKMAX.BIN`,
+`SKINKMAX.PIC`, and the `vmlinux-` and `config-` files. Skink Max starts
+from them, and deleting them stops it starting.
+</Aside>

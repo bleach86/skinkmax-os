@@ -1,0 +1,62 @@
+---
+title: "Dune II"
+game:
+  developer: "Westwood Studios"
+  publisher: "Virgin Games"
+  released: "December 1992, for MS-DOS"
+  packages: ["dune2"]
+  commands: ["dune2"]
+  port:
+    name: "OpenDUNE"
+    url: "https://github.com/OpenDUNE/OpenDUNE"
+    licence: "GPL-2.0 only"
+  comesWith: "nothing: it needs your own copy of the game"
+  screenshot: "../../../../assets/games/dune-ii.png"
+  screenshotAlt: "Dune II on Skink Max: House Atreides' first mission, the construction yard selected"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add dune2
+```
+
+## Your game files
+
+Dune II needs your own copy of version 1.07: the European, American or
+Hall of Fame release. You need its `.PAK` files and `DUNE2.EXE`, as its
+installer leaves them. If you have floppy disk images instead, see
+[Getting the files from floppies or a CD](/skinkmax-os/using/games/#getting-the-files-from-floppies-or-a-cd).
+
+First make a folder for them on Skink Max:
+
+```
+mkdir -p ~/.local/share/opendune
+```
+
+Then copy them into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/opendune" from="*.PAK DUNE2.EXE">the <code>.PAK</code> files and <code>DUNE2.EXE</code></CopyToSkinkMax>
+
+Type `dune2` to play.
+
+## Playing
+
+Play it with the mouse, as on the PC.
+
+The first time, the introduction plays to the end. After that, a key or
+a click skips it.
+
+## Sound
+
+The sound is a PC's with a Sound Blaster. The music plays on the OPL3,
+as an AdLib played it. The speech and sound effects play on the Gravis
+Ultrasound.
+
+## Settings
+
+Settings and saved games are in `~/.config/opendune`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Dune_II).

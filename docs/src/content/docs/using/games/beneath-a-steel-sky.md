@@ -13,17 +13,37 @@ game:
   screenshotAlt: "Beneath a Steel Sky on Skink Max: Robert Foster on the factory walkway, a guard below"
 ---
 
+## Installing it
+
 ```
 doas apk add beneath-a-steel-sky
 ```
 
-The CD version, with its speech. Installing it downloads the game from
-[scummvm.org](https://www.scummvm.org/games/), as its makers allow; if
-that failed, `doas apk fix beneath-a-steel-sky` tries again. It has a menu entry, and
-is in ScummVM's list of games.
+This is the CD version, with its speech. Installing it downloads the game
+from [scummvm.org](https://www.scummvm.org/games/), as its makers allow.
+If that failed, this tries again:
 
-It's played with the mouse. Ctrl+F5 opens ScummVM's menu, to save, load
-or quit; see [ScummVM](/skinkmax-os/using/games/scummvm/) for its sound
-and where it keeps saved games.
+```
+doas apk fix beneath-a-steel-sky
+```
 
-Release details: [Wikipedia](https://en.wikipedia.org/wiki/Beneath_a_Steel_Sky).
+Start it from its menu entry, or pick it in ScummVM's list of games.
+
+## Playing
+
+It's played with the mouse.
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Ctrl</kbd>+<kbd>F5</kbd> | ScummVM's menu: save, load or quit |
+
+## Sound
+
+[ScummVM](/skinkmax-os/using/games/scummvm/) says where its sound plays.
+
+## Settings
+
+[ScummVM](/skinkmax-os/using/games/scummvm/) says where it keeps
+settings and saved games.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Beneath_a_Steel_Sky).

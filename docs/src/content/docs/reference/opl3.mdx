@@ -1,0 +1,100 @@
+---
+title: "The OPL3"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The OPL3 is Yamaha's YMF262 FM synthesiser, rebuilt in the FPGA from Greg
+Taylor's [opl3_fpga](https://github.com/gtaylormb/opl3_fpga). It is the
+Sound Blaster's FM, heard through the mixer's MIDI volume. This page
+covers its ports, its timing and libopl3.
+
+## Where it is
+
+| | |
+| --- | --- |
+| Base | 0x1000_A000 |
+| Also at | the Sound Blaster's and the AdLib's ports, in [its page](/skinkmax-os/reference/sound-blaster/#ports) |
+| Interrupt | PLIC source 8, from the chip's timers |
+| Linux | `skinkmax_sb` gives the card ALSA's OPL3 synthesiser. `/dev/opl3` is this page, for programs that write the chip's ports through [libopl3](#libopl3) |
+| Sample rate | 49.716 kHz, the real chip's |
+
+## Registers
+
+The chip's four ports are the page's first four bytes, as an ISA card has
+them at 0x388.
+
+| Offset | Access | Read | Write |
+| ------ | --- | ---- | ----- |
+| 0x0 | R/W | status: bit 7 IRQ, bit 6 timer 1, bit 5 timer 2 | bank 0 register address |
+| 0x1 | R/W | 0xFF | data |
+| 0x2 | R/W | 0xFF | bank 1 register address |
+| 0x3 | R/W | 0xFF | data |
+| 0x8 | R | 64-bit clip counters: [below](#clip-counters) | |
+
+The ports take 8-bit accesses only. Other offsets and widths fault.
+
+### Clip counters
+
+| Bits | Counts samples clipped |
+| --- | --- |
+| 31–0 | in the chip's own mix |
+| 63–32 | where the mixer sums the Sound Blaster, the OPL3 and the GUS |
+
+The counters count from power-up and wrap.
+
+## Timing
+
+Writes go into a FIFO of 64. While it's full, the store waits. So no write
+is lost, however fast they come.
+
+<Aside type="caution">
+Writes reach the chip much sooner than on a card. There, each port access
+took at least 240 ns: two cycles of the 8.33 MHz ISA bus.
+
+The chip reads a voice's key bit once a sample, every 20.1 µs. A key-off
+and the next key-on closer together than that are never seen, and the
+note doesn't start again.
+
+Programs written for a card depend on their delays. Keep them: time each
+port read the original made as one ISA access.
+</Aside>
+
+## Other behaviour
+
+- Clear the timer interrupt through bank 0 register 4, as on the real
+  chip.
+- A reset resets the chip.
+
+## libopl3
+
+`libopl3` writes the chip's ports with a card's timing. The games that
+play music on the OPL3 use it. So do jfaudiolib, libchipplay and AdPlug.
+
+```sh
+doas apk add libopl3-devel
+```
+
+Include `<libopl3.h>` and link with `-lopl3`.
+
+| Call | What it does |
+| ---- | ---- |
+| `opl3_open()` | maps `/dev/opl3`. Returns 0, or -1 with `errno` set. `EBUSY` while another program has the chip |
+| `opl3_close()` | unmaps it. The kernel resets the chip |
+| `opl3_in(port)`, `opl3_out(port, value)` | reads or writes port 0 to 3, taking one ISA access's time, 240 ns |
+| `opl3_wait(n)` | waits n accesses' time: a status port read the original made |
+| `opl3_write(reg, value, addr_wait, data_wait)` | writes register `reg` (0x100 up for bank 1): the address, `addr_wait` accesses, the data, `data_wait` accesses. Takes the lock |
+| `opl3_lock()`, `opl3_unlock()` | the lock `opl3_write` takes. Recursive. Take it around `opl3_out` writes when more than one thread writes |
+
+### The waits
+
+Give `opl3_write` the waits the original program had after each port
+write.
+
+| Source | Waits | Call |
+| --- | --- | --- |
+| id's games | 6 status reads after the address, 35 after the data | `opl3_write(reg, value, 6, 35)` |
+| AdLib's documentation | 3.3 µs and 23 µs from each write | `opl3_write(reg, value, 13, 95)` |
+
+When the program exits or is killed, the kernel resets the chip. No
+cleanup is needed.

@@ -1,0 +1,112 @@
+---
+title: "Installing and updating software"
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Software comes as packages. You install them with `apk`, Chimera Linux's
+package manager. They come from two places, both set up already:
+
+- **Chimera Linux:** more than 11,000 packages. Most of what you install
+  comes from here.
+- **Skink Max:** the kernel, the rest of what makes Skink Max work, and
+  programs Chimera doesn't have, such as the games.
+
+Installing needs the network: see
+[The network and SSH](/skinkmax-os/getting-started/network/).
+
+## Updating
+
+```
+doas apk update
+doas apk upgrade
+```
+
+`update` gets the list of what's new. `upgrade` installs it, the kernel
+included. A new kernel starts working at the next restart.
+
+### Updating the core
+
+`apk` can't update the core, because it's on the MiSTer's own SD card. A
+new kernel can need a newer core, so after an upgrade:
+
+<Steps>
+
+1. Look in [the core's releases folder](https://github.com/MiSTer-devel/SkinkMax_MiSTer/tree/skinkmax/releases)
+   for a newer `SkinkMax_DATE.rbf`.
+2. If there is one, put it in `_Computer` on the MiSTer's SD card in
+   place of the old one.
+3. Load it, then run `doas apk update` and `doas apk upgrade` again.
+
+</Steps>
+
+## Installing and removing
+
+| To                                   | Type                     |
+| ------------------------------------ | ------------------------ |
+| find a package                       | `apk search editor`      |
+| install one, and what it needs       | `doas apk add micro`     |
+| remove it, and what only it needed   | `doas apk del micro`     |
+| list what's installed                | `apk info`               |
+| list the files a package installed   | `apk info -L micro`      |
+
+## Packages worth knowing
+
+From Chimera:
+
+| Package     | What it is                                                |
+| ----------- | --------------------------------------------------------- |
+| `git`       | Git                                                       |
+| `python`    | Python 3                                                  |
+| `clang`     | a C and C++ compiler (several hundred MB)                 |
+| `tmux`      | several shells on one console, which survive SSH dropping |
+| `links`     | a text web browser                                        |
+| `rsync`     | copies folders between computers                          |
+| `base-man`  | manual pages                                              |
+
+Skink Max's own:
+
+| Package            | What it is                                                     |
+| ------------------ | -------------------------------------------------------------- |
+| `skinkmax-desktop` | a desktop with windows: see [The desktop](/skinkmax-os/using/desktop/) |
+| the games          | each its own package, named on its page: see [Games](/skinkmax-os/using/games/) |
+| `frotz`            | plays Zork and other text adventures: see [Zork](/skinkmax-os/using/games/zork/) |
+| `ace-of-penguins`  | card games for the desktop: see [Ace of Penguins](/skinkmax-os/using/games/ace-of-penguins/) |
+| `tcc`              | the Tiny C Compiler: small and quick                           |
+| `micropython`      | a small Python                                                 |
+| `mawk`             | a fast AWK                                                     |
+| `kew`              | a music player: see [Playing music](/skinkmax-os/using/music/) |
+| `adplay`           | plays AdLib music files on the OPL3: see [Playing music](/skinkmax-os/using/music/) |
+| `alsa-tools`       | `sbiload`, for MIDI on the OPL3: see [Playing music](/skinkmax-os/using/music/) |
+
+## Packages Skink Max needs
+
+These come on the card and keep Skink Max working. Leave them installed.
+
+| Package                              | What it is                                      |
+| ------------------------------------ | ----------------------------------------------- |
+| `linux-skinkmax`                     | the kernel                                      |
+| `opensbi-skinkmax`                   | the firmware the kernel runs on                 |
+| `base-skinkmax`                      | the network link, the time and Skink Max's settings |
+| `font-terminus-skinkmax`             | the console's font                              |
+| `skinkmax-config`                    | the settings tool                               |
+| `bash`, `opendoas`, `doas-sudo-shim` | the shell, `doas` and `sudo`                    |
+| `coreutils`, `grep`, `sed`           | the GNU versions of these tools                 |
+
+<Aside>
+`apk` shows Skink Max's `bash` and `opendoas` as `bash@skinkmax` and
+`opendoas@skinkmax`. That keeps an upgrade from swapping them for
+Chimera's own.
+</Aside>
+
+## Adding another repository
+
+<Steps>
+
+1. Make the folder `/etc/apk/repositories.d`.
+2. Put a file in it whose name ends in `.list`, with the repository's
+   address on a line.
+3. Put the repository's signing key in `/etc/apk/keys`.
+4. Run `doas apk update`.
+
+</Steps>

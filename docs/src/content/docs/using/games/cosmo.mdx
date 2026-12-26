@@ -1,0 +1,82 @@
+---
+title: "Cosmo's Cosmic Adventure"
+game:
+  developer: "Apogee Software"
+  publisher: "Apogee Software"
+  released: "March 1992, for MS-DOS"
+  packages: ["cosmo"]
+  commands: ["cosmo"]
+  port:
+    name: "Cosmo-Engine"
+    url: "https://github.com/yuv422/cosmo-engine"
+    licence: "GPL-2.0 or later"
+  comesWith: "the shareware episode"
+  screenshot: "../../../../assets/games/cosmo.png"
+  screenshotAlt: "Cosmo's Cosmic Adventure on Skink Max: Cosmo clinging to a vine, saying Ouch!"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add cosmo
+```
+
+It comes with the shareware episode. Type `cosmo` to play.
+
+## Your game files
+
+Episodes 2 and 3 need their files from the full game: `COSMO2.STN` and
+`COSMO2.VOL` for episode 2, `COSMO3.STN` and `COSMO3.VOL` for episode 3.
+
+First make a folder for them on Skink Max:
+
+```
+mkdir -p ~/.local/share/games/cosmo
+```
+
+Then copy them into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/games/cosmo" from="*.STN *.VOL">the <code>.STN</code> and <code>.VOL</code> files</CopyToSkinkMax>
+
+Type `cosmo -ep2` to play episode 2, or `cosmo -ep3` for episode 3.
+
+## Playing
+
+| Key | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move |
+| <kbd>Ctrl</kbd> | Jump |
+| <kbd>Alt</kbd> | Drop a bomb |
+| <kbd>Esc</kbd> or <kbd>F1</kbd> | The menu, to save, load or quit |
+
+| Pad button | What it does |
+| --- | --- |
+| D-pad or stick | Move |
+| A | Jump |
+| B | Drop a bomb |
+| Start | The menu |
+
+Cosmo-Engine also has keys it uses for testing. They work during play:
+
+| Key | What it does |
+| --- | --- |
+| <kbd>B</kbd> | Add a bomb |
+| <kbd>G</kbd> | God mode on or off |
+| <kbd>W</kbd> | Warp to another level |
+| <kbd>H</kbd> | Its hack mover on or off |
+
+Quitting shows the game's closing text screen.
+
+## Sound
+
+The music plays on the OPL3. The sound effects, the PC speaker's beeps,
+play on the Gravis Ultrasound.
+
+## Settings
+
+Settings, high scores and saved games are in
+`~/.local/share/cosmo-engine`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Cosmo%27s_Cosmic_Adventure).

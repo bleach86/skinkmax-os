@@ -1,0 +1,74 @@
+---
+title: "Ethernet"
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Skink Max can use the MiSTer's Ethernet port as its own network card.
+Your router sees it as one more computer and gives it an address. It
+carries 3 to 5 MB/s, or about 600 KB/s over SSH. The
+[serial line](/skinkmax-os/getting-started/network/#turning-on-ppp)
+manages 250 KB/s.
+
+The same things also give Skink Max
+[the MiSTer's shared folder](/skinkmax-os/using/files/#the-misters-shared-folder).
+
+## What it needs
+
+- **The MiSTer on a cable.** Skink Max can't use the MiSTer's Wi-Fi this
+  way. (The shared folder works on Wi-Fi too.)
+- **The core from 2026-12-22 or newer.** Download `SkinkMax_20261222.rbf`
+  from [its release page](https://github.com/MiSTer-devel/SkinkMax_MiSTer/releases/tag/core-2026-12-22)
+  and copy it into `_Computer` on the MiSTer's SD card.
+- **An unstable nightly of the MiSTer's main program, from 2026-12-23 or
+  newer.** The stable main program doesn't have this yet. See below.
+- **Skink Max up to date.** On a card written from an older release, run
+  `doas apk update` and `doas apk upgrade`, then restart Skink Max.
+
+## Installing the unstable nightly
+
+The MiSTer's main program is the file `MiSTer` at the top of its SD card.
+
+<Steps>
+
+1. Download the newest `MiSTer_unstable_DATE_xxxxxx` from the
+   [unstable builds page](https://github.com/MiSTer-unstable-nightlies/Main_MiSTer/releases/tag/unstable-builds).
+   Its date must be 20261223 or later.
+2. On the MiSTer's SD card, rename `MiSTer` to `MiSTer.stable`, so you
+   can go back to it.
+3. Copy the download there and rename it `MiSTer`, with no extension.
+4. Restart the MiSTer.
+
+</Steps>
+
+<Aside type="caution">
+If an update puts a stable main program back before a stable release
+supports Skink Max's Ethernet and shared folder, they stop working.
+Install the nightly again the same way.
+</Aside>
+
+## Using it
+
+There's nothing to turn on. With everything above in place, Skink Max
+finds the port when it boots and gets an address from your router. To
+see the address, type this on Skink Max:
+
+```
+ip addr show eth0
+```
+
+The address is on the `inet` line. Your router's list of devices shows it
+too. Use it to [log in over SSH](/skinkmax-os/getting-started/network/#logging-in-over-ssh).
+While PPP is on, the `.254` address works as well.
+
+## The Ethernet setting
+
+The core's OSD has an **Ethernet** setting, for when the default isn't
+right:
+
+| Setting              | What it does                                                    |
+| -------------------- | --------------------------------------------------------------- |
+| **eth0**             | the MiSTer's own Ethernet port (the default)                    |
+| **Off**              | no Ethernet for Skink Max                                       |
+| **eth1**             | a second port, such as a USB Ethernet adapter on the MiSTer     |
+| **MACVLAN**, **TAP** | the same choices as the Minimig core's Ethernet, for networks that need them |

@@ -1,0 +1,83 @@
+---
+title: "Command & Conquer"
+game:
+  developer: "Westwood Studios"
+  publisher: "Westwood Studios, Virgin Interactive in Europe"
+  released: "26 September 1995, for MS-DOS; freeware in 2007"
+  packages: ["vanillatd"]
+  commands: ["vanillatd"]
+  port:
+    name: "Vanilla Conquer"
+    url: "https://github.com/TheAssemblyArmada/Vanilla-Conquer"
+    licence: "GPL-3.0 or later"
+  comesWith: "nothing: it needs the freeware game files"
+  screenshot: "../../../../assets/games/command-and-conquer.png"
+  screenshotAlt: "Command & Conquer on Skink Max: GDI's first mission, on the beach"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add vanillatd
+```
+
+This is Command & Conquer: Tiberian Dawn. `vanillatd` is Vanilla
+Conquer's name for it.
+
+## Your game files
+
+EA made the game freeware. On your PC, download
+`vanilla-conquer-data-installer-td-freeware.zip` from
+[CNCData](https://github.com/OmniBlade/CNCData/releases) and unzip it.
+Inside is a `vanillatd` folder.
+
+It's about 940 MB, most of it the two discs' movies, so copying it
+takes about an hour. The card's drive hasn't room for it, so copy it
+over the network.
+
+First make a folder for it on Skink Max:
+
+```
+mkdir -p ~/.local/share/games
+```
+
+Then copy the `vanillatd` folder into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/games" from="vanillatd">the <code>vanillatd</code> folder</CopyToSkinkMax>
+
+Type `vanillatd` to play.
+
+## Playing
+
+Play it with the mouse, as on the PC. **Exit Game** in the main menu
+quits.
+
+It plays with a pad too:
+
+| Pad button | What it does |
+| --- | --- |
+| Left stick or d-pad | Move the pointer |
+| Right stick | Scroll the map |
+| A | Click |
+| B | Right-click |
+| X | The <kbd>G</kbd> key |
+| Y | The <kbd>F</kbd> key |
+| LB | <kbd>Ctrl</kbd> |
+| RB | <kbd>Alt</kbd> |
+| Back | <kbd>Esc</kbd> |
+| Start | <kbd>Enter</kbd> |
+
+At the default game speed, missions run at their full speed. The movies
+play at their full 15 frames a second.
+
+## Sound
+
+The music, sound and speech play on the Gravis Ultrasound.
+
+## Settings
+
+Settings and saved games are in `~/.config/vanilla-conquer/vanillatd`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Command_%26_Conquer_(1995_video_game)).

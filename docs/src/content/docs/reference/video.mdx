@@ -1,0 +1,132 @@
+---
+title: "Video"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Skink Max's video is a framebuffer in video memory, shown in one of VGA's
+two frames. This page covers its modes, its registers and how to show a
+frame. There's no blitter or 3D: the CPU draws.
+
+## Where it is
+
+| | |
+| --- | --- |
+| Base | 0x1000_1000 |
+| Picture | in video memory (from 0x6000_0000), where BASE points |
+| Interrupt | PLIC source 1, while STATUS bit 0 and IRQ bit 0 are both set |
+| Linux | `skinkmax_fb`, an fbdev driver (`skinkmax,video`) |
+
+## The frames
+
+Both frames use VGA's 25.175 MHz pixel clock.
+
+| Frame | Rate | MODE bit 5 |
+| --- | --- | --- |
+| 640×480 | 60 Hz (59.94 Hz) | 0 |
+| 640×400 | 70 Hz (70.09 Hz) | 1 |
+
+The 400-line frame is the one VGA's 320×200, 640×400 and 640×350 modes
+used.
+
+The MiSTer scales either frame to its HDMI output, like any core's
+picture. The analog VGA output always runs at the frame's own rate.
+
+<Aside>
+HDMI follows the 70 Hz frame only if the MiSTer's `vsync_adjust` setting
+is 1 or 2 and the TV takes 70 Hz. Otherwise the scaler shows it at the
+HDMI mode's own rate, and drops a frame now and then.
+</Aside>
+
+## The picture
+
+| Feature | How it works |
+| --- | --- |
+| Pixel formats | 8-bit indexed with a 256-entry palette, 16-bit RGB565, 32-bit XRGB8888 |
+| RGB565 | widened to 8 bits a colour by repeating each field's top bits |
+| Doubling | 320 pixels across, each shown twice. Each line is shown twice too, so 320×240 fills the 480-line frame and 320×200 the 400-line one |
+| Lines once | with doubling and MODE bit 4, each line is shown once: 320×400 and the like |
+| Fewer lines | a picture with fewer lines than the frame is centred, with black above and below. 640×350 in the 400-line frame shows that way |
+| Page flipping | MODE, BASE, PITCH and LINES are held until the next vblank starts, then change together. A new frame is never torn |
+
+## Registers
+
+| Offset | Name | Access | Reset | Meaning |
+| ------ | -------- | --- | ----------- | -------- |
+| 0x000  | MODE     | R/W | 0           | the picture's format: [below](#mode) |
+| 0x008  | BASE     | R/W | 0x6000_0000 | the address of the picture's first pixel, in video memory. A multiple of 4 |
+| 0x010  | PITCH    | R/W | 0           | bits 15–0: bytes from the start of one line to the next. A multiple of 4 |
+| 0x018  | LINES    | R/W | 0           | bits 8–0: lines in the picture. At most the frame's 480 or 400, or half that when each line is shown twice |
+| 0x020  | STATUS   | R/W | 0           | [below](#status). A write of 1 to bit 0 clears it |
+| 0x028  | IRQ      | R/W | 0           | bit 0: interrupt on STATUS bit 0 |
+| 0x400  | PALETTE  | W   |             | 256 entries of 0x00RRGGBB. Entry n is at 0x400 + 4n. Reads 0 |
+
+Other offsets fault.
+
+### MODE
+
+| Bits | Meaning |
+| --- | --- |
+| 1–0 | format: 0 indexed, 1 RGB565, 2 XRGB8888, 3 black |
+| 2 | doubled |
+| 3 | on. When 0, no picture is shown |
+| 4 | lines once: with bit 2, each line is shown once |
+| 5 | 70 Hz: the 400-line frame. When 0, the 480-line frame |
+
+### STATUS
+
+| Bits | Meaning |
+| --- | --- |
+| 0 | vblank: set as each vblank starts. Write 1 to clear |
+| 1 | in vblank now |
+| 2 | a change to MODE, BASE, PITCH or LINES is waiting for the next vblank |
+| 63–32 | frames since the core was loaded |
+
+### How the registers behave
+
+- Reading MODE, BASE, PITCH or LINES gives the value last written, even
+  while it waits for the vblank.
+- A change made between the two frames happens in that vblank too. The
+  frame it's in keeps its whole picture and a single vsync.
+- Palette writes take effect at once.
+- Write a palette entry whole, with a 32-bit or 64-bit store.
+
+## Showing a frame
+
+<Steps>
+
+1. Draw the frame in video memory.
+2. Write BASE. Write MODE, PITCH and LINES too if they change.
+3. Clear STATUS bit 0, then wait for it to be set, or for the interrupt.
+   The new frame is on screen from that vblank.
+
+</Steps>
+
+Under Linux:
+
+- `FBIOPAN_DISPLAY` with `FB_ACTIVATE_VBL` does the same. It returns once
+  the flip has happened.
+- `FBIO_WAITFORVSYNC` waits for the next vblank.
+
+## Modes under Linux
+
+`skinkmax_fb` takes any mode up to 640×480. It gives the nearest one at
+least as big: 320 or 640 pixels across, and the lines asked for.
+
+It picks the frame as VGA did:
+
+- A mode 400 lines high on the screen, or less, gets the 70 Hz frame.
+- A taller one gets the 60 Hz frame.
+
+| Mode    | Shown as                          | Frame  |
+| ------- | --------------------------------- | ------ |
+| 640×480 | as it is                          | 60 Hz  |
+| 640×400 | as it is                          | 70 Hz  |
+| 640×350 | 25 black lines above and below    | 70 Hz  |
+| 320×240 | each pixel and line twice         | 60 Hz  |
+| 320×200 | each pixel and line twice         | 70 Hz  |
+| 320×400 | each pixel twice, each line once  | 70 Hz  |
+| 320×480 | each pixel twice, each line once  | 60 Hz  |
+
+`FBIOGET_VSCREENINFO` reports the frame's timing: `pixclock`, the margins
+and `sync`. `fbset` works out the refresh rate from them.

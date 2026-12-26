@@ -1,0 +1,84 @@
+---
+title: "Strife"
+game:
+  developer: "Rogue Entertainment"
+  publisher: "Velocity (North America), Studio 3DO (Europe)"
+  released: "3 May 1996, for MS-DOS"
+  packages: ["strife"]
+  commands: ["strife"]
+  port:
+    name: "Chocolate Strife"
+    url: "https://www.chocolate-doom.org"
+    licence: "GPL-2.0 or later"
+  comesWith: "nothing: it needs your own game files"
+  screenshot: "../../../../assets/games/strife.png"
+  screenshotAlt: "Strife on Skink Max: an Acolyte of the Order"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add strife
+```
+
+## Your game files
+
+Strife needs your own copy of the full game: its `strife1.wad`, and
+`voices.wad` for the spoken dialogue. Strife: Veteran Edition has both
+in its folder. The shareware demo isn't a version Chocolate Strife
+plays.
+
+First make a folder for them on Skink Max:
+
+```
+mkdir -p ~/.local/share/games/doom
+```
+
+Then copy them into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/games/doom" from="strife1.wad voices.wad"><code>strife1.wad</code> and <code>voices.wad</code></CopyToSkinkMax>
+
+Type `strife` to play.
+
+## Playing
+
+Strife has [Doom](/skinkmax-os/using/games/doom/#playing)'s keys, and
+these as well:
+
+| Key | What it does |
+| --- | --- |
+| <kbd>A</kbd> | Jump |
+| <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Look up and down |
+| <kbd>Insert</kbd> <kbd>Delete</kbd> | Pick from the inventory |
+| <kbd>Enter</kbd> | Use what you picked |
+| <kbd>Backspace</kbd> | Drop what you picked |
+| <kbd>H</kbd> | Use a health item |
+| <kbd>W</kbd> | Show your mission |
+| <kbd>K</kbd> | Show your keys |
+
+The first pad is set up as in Doom, the first time Strife runs. On a pad
+with two sticks and four shoulder buttons, A jumps.
+
+As on DOS, the startup screen and the closing text screen show in the
+console as it starts and quits.
+
+## Sound
+
+The music and sound effects play on the Gravis Ultrasound.
+
+To choose where the music plays, use `-opl3`, `-gus` or
+`snd_musicdevice` in `strife.cfg`, as for
+[Heretic](/skinkmax-os/using/games/heretic/#sound).
+
+## Settings
+
+Settings and saved games are kept in `~/.local/share/chocolate-doom`:
+
+| File or folder | What it holds |
+| --- | --- |
+| `strife.cfg` and `chocolate-strife.cfg` | Settings |
+| `savegames` | Saved games |
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Strife_(1996_video_game)).

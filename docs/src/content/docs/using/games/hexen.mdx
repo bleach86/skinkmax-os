@@ -1,0 +1,77 @@
+---
+title: "Hexen"
+game:
+  developer: "Raven Software"
+  publisher: "id Software"
+  released: "30 October 1995, for MS-DOS"
+  packages: ["hexen"]
+  commands: ["hexen"]
+  port:
+    name: "Chocolate Hexen"
+    url: "https://www.chocolate-doom.org"
+    licence: "GPL-2.0 or later"
+  comesWith: "the four-level demo, downloaded as it installs"
+  screenshot: "../../../../assets/games/hexen.png"
+  screenshotAlt: "Hexen on Skink Max: the fighter against an ettin"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add hexen
+```
+
+This is Hexen: Beyond Heretic. Its four-level demo can't be shipped in a
+package, so installing it downloads the demo from
+[idgames](https://www.gamers.org/pub/idgames/idstuff/hexen/). If that
+failed, this tries again:
+
+```
+doas apk fix hexen-demo
+```
+
+Type `hexen` to play.
+
+## Your game files
+
+For the full game, copy its `hexen.wad`.
+
+First make a folder for it on Skink Max:
+
+```
+mkdir -p ~/.local/share/games/doom
+```
+
+Then copy `hexen.wad` into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/games/doom" from="hexen.wad"><code>hexen.wad</code></CopyToSkinkMax>
+
+That folder is searched before the demo's.
+
+## Playing
+
+Hexen has [Heretic's keys](/skinkmax-os/using/games/heretic/#playing),
+with its inventory, looking and flying keys, and one more:
+
+| Key | What it does |
+| --- | --- |
+| <kbd>/</kbd> | Jump |
+
+The first pad is set up as Heretic's. On a pad with two sticks and four
+shoulder buttons, A jumps.
+
+## Sound
+
+The music and sound effects play on the Gravis Ultrasound. As with
+[Heretic](/skinkmax-os/using/games/heretic/#sound), `-opl3`, `-gus` and
+`snd_musicdevice` choose where the music plays. Here the setting is in
+`hexen.cfg`.
+
+## Settings
+
+Settings are in `~/.local/share/chocolate-doom`, in `hexen.cfg` and
+`chocolate-hexen.cfg`. Saved games are in its `savegames` folder.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Hexen:_Beyond_Heretic).

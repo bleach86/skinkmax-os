@@ -1,0 +1,63 @@
+---
+title: "Sound"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Sound comes out wherever the MiSTer's sound goes: HDMI, or the I/O board's
+audio jack. Skink Max has the two sound cards of a well-equipped 1990s
+PC, rebuilt in the FPGA. All of them can play at once.
+
+| Sound card             | What plays on it                                              |
+| ---------------------- | ------------------------------------------------------------- |
+| **Sound Blaster 16**   | ordinary sound from Linux programs, from 4 to 48 kHz          |
+| its **OPL3** synthesiser | AdLib music, MIDI files, and the music of games made for an AdLib |
+| **Gravis Ultrasound** (GUS) | 32 voices of samples, for the games and music made for it |
+
+## Volume
+
+```
+alsamixer
+```
+
+| Key                       | What it does                 |
+| ------------------------- | ---------------------------- |
+| <kbd>←</kbd> <kbd>→</kbd> | pick a control               |
+| <kbd>↑</kbd> <kbd>↓</kbd> | louder, quieter              |
+| <kbd>M</kbd>              | mute (on controls that can)  |
+| <kbd>Esc</kbd>            | leave                        |
+
+| Control  | What it sets            |
+| -------- | ----------------------- |
+| `Master` | everything              |
+| `PCM`    | ordinary sound          |
+| `Synth`  | the OPL3                |
+| `Line`   | the GUS                 |
+
+The other controls, such as Bass, CD and Mic, do nothing here. Every
+volume goes back to full when Skink Max restarts.
+
+## Checking the speakers
+
+```
+speaker-test -c 2 -t wav
+```
+
+It says "front left" and "front right" in turn. <kbd>Ctrl</kbd>+<kbd>C</kbd>
+stops it. To play a WAV file: `aplay sound.wav`.
+
+## Playing music
+
+See [Playing music](/skinkmax-os/using/music/).
+
+## "Sound is busy"
+
+Ordinary sound, the OPL3 and the GUS can each be used by one program at a
+time. If a program says the sound is busy, quit the other one first: for
+example a game or player left running on another console.
+
+<Aside>
+Users made at the first boot or with skinkmax-config can use sound.
+Other users need the `audio` group: see
+[Users](/skinkmax-os/using/settings/#users).
+</Aside>

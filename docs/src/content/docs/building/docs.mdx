@@ -1,0 +1,94 @@
+---
+title: "These docs"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+This page builds these docs. You get the site, to read on your PC as you
+write, or to publish.
+
+The pages are Markdown in skinkmax-os's `docs/` folder. They're built
+into a site by [Starlight](https://starlight.astro.build), Astro's
+documentation framework.
+
+The docs build on Windows, macOS and Linux. The commands are the same on
+each.
+
+## What you need
+
+- **Node.js 22.23.4 or later**, Astro's minimum.
+- [skinkmax-os](https://github.com/bleach86/skinkmax-os), checked out.
+
+## Building it
+
+<Steps>
+
+1. In skinkmax-os, install the site's packages:
+
+   ```
+   cd docs
+   npm install
+   ```
+
+2. Start the preview server:
+
+   ```
+   npm run dev
+   ```
+
+3. Open the address it prints. Pages update as you save them.
+
+</Steps>
+
+To build the whole site, run `npm run build`. It writes the site to
+`docs/dist/`.
+
+## Publishing
+
+A push to `main` that changes `docs/` builds the site and publishes it on
+GitHub Pages. The workflow is `.github/workflows/docs.yml`.
+
+## Writing a page
+
+- Each page starts with its title in frontmatter, not as a `#` heading.
+- Links between pages are site paths, such as `/skinkmax-os/using/basics/`.
+  Add `#heading` for a section.
+- Every page but the games must be listed in the sidebar, in
+  `docs/astro.config.mjs`.
+
+### Game pages
+
+A game's page is in `using/games/`. Its facts go under `game:` in its
+frontmatter: its packages, commands, port and screenshot. See
+`content.config.ts` for the rest.
+
+The sidebar and the games page pick it up, in order of its title.
+ScummVM's games (port `ScummVM`) and demos (`demo: true`) get their own
+sections.
+
+### Who each part is for
+
+| Part | Reader | What it has |
+| ---- | ------ | ----------- |
+| **Getting started**, **Using Skink Max** | someone with a MiSTer who wants to use Skink Max | steps they can follow, in the order they need them, and nothing about how Skink Max works inside |
+| **Programming reference** | someone writing code for the hardware itself | each device in the same shape: what it is, its base, interrupt and Linux driver, then its registers, bit by bit |
+| **Building it** | someone changing Skink Max | what to install, what to run, what comes out |
+
+Write what's true of the newest release. Design history and measurements
+belong in commit messages.
+
+## The files
+
+| Path                        | What it is |
+| --------------------------- | ---------- |
+| `docs/src/content/docs/`    | the pages, a folder per section; `index.mdx` is the front page |
+| `docs/astro.config.mjs`     | the site's settings, and the sidebar |
+| `docs/src/styles/skinkmax.css` | the colours: Ayu's dark ones |
+| `docs/src/components/ThemeProvider.astro` | makes dark the default theme |
+| `docs/src/assets/skink.png` | the skink, in the header and on the front page |
+| `docs/src/assets/games/` | the games' screenshots |
+| `docs/src/content.config.ts` | the facts a game's page can give in its frontmatter, under `game:` |
+| `docs/src/components/MarkdownContent.astro` | puts a game page's infobox (`GameInfo.astro`) at its top |
+| `docs/src/components/GameGrid.astro` | the games' cards, on the games page and the front page |
+| `docs/src/components/CopyToSkinkMax.astro` | the steps for copying files from a PC into a folder on Skink Max: over the network from Windows, macOS and Linux, or through the MiSTer's shared folder |
+| `docs/src/games.mjs` | the games for the sidebar and the games page, from their pages, sorted by title |

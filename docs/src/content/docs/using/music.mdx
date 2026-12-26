@@ -1,0 +1,127 @@
+---
+title: "Playing music"
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import CopyToSkinkMax from '../../../components/CopyToSkinkMax.astro';
+
+Skink Max plays recordings on the Sound Blaster, modules on the Gravis
+Ultrasound and AdLib music on the OPL3. For the sound cards and the
+volume, see [Sound](/skinkmax-os/using/sound/).
+
+## kew
+
+`kew` is a music player for the console.
+
+![kew playing a Fasttracker 2 module on the GUS, its spectrum below the song's name](../../../assets/kew.png)
+
+### Setting it up
+
+Install it and make a folder for your music:
+
+```
+doas apk add kew
+mkdir -p ~/Music
+```
+
+Copy your music into it from your PC. Folders inside it are fine.
+
+<CopyToSkinkMax folder="Music" from="NAME">your music files or folders</CopyToSkinkMax>
+
+Then type `kew` to start it. `kew name` starts with the folder or song
+whose name matches. If your music is somewhere else, tell kew once with
+`kew path /path/to/music`.
+
+### Keys
+
+| Key                                   | What it does                                        |
+| ------------------------------------- | --------------------------------------------------- |
+| <kbd>Enter</kbd>                      | open a folder; add a song to the playlist, or take it off |
+| <kbd>Space</kbd>                      | play, pause                                         |
+| <kbd>←</kbd> <kbd>→</kbd>             | the song before, the next song                      |
+| <kbd>A</kbd> <kbd>D</kbd>             | back, forward in the song                           |
+| <kbd>+</kbd> <kbd>-</kbd>             | volume                                              |
+| <kbd>F2</kbd>                         | the playlist                                        |
+| <kbd>F3</kbd>                         | the library                                         |
+| <kbd>F4</kbd>                         | the song playing                                    |
+| <kbd>F5</kbd>                         | search                                              |
+| <kbd>R</kbd>                          | repeat                                              |
+| <kbd>S</kbd>                          | shuffle                                             |
+| <kbd>U</kbd>                          | look for new music in the folder                    |
+| <kbd>F6</kbd>                         | all the keys                                        |
+| <kbd>Esc</kbd>                        | quit                                                |
+
+`man kew` has the rest.
+
+### What it plays
+
+| Kind              | Formats                                                    | Plays on |
+| ----------------- | ---------------------------------------------------------- | -------- |
+| Recordings        | FLAC, MP3, AAC and M4A, Ogg Vorbis, Opus, WebM, WAV        | Sound Blaster |
+| Modules           | MOD, S3M, XM, IT, MTM, 669, ULT, FAR, OKT and the others MikMod knows | GUS |
+| AdLib music       | the formats [`adplay`](#adlib-music-files) plays, and VGM and VGZ recordings of OPL2 and OPL3 chips | OPL3 |
+
+The GUS mixes modules itself, so they take little of the CPU.
+
+<Aside>
+For modules and AdLib music, kew's spectrum needs a core from 2026-12-20
+or newer. With an older core they play without it. Album covers show over
+SSH and on the desktop, not on the console.
+</Aside>
+
+## MIDI files
+
+MIDI files play on the OPL3.
+
+<Steps>
+
+1. Install the tools:
+
+   ```
+   doas apk add alsa-tools
+   ```
+
+2. Load General MIDI's instruments into the OPL3. Do this again after
+   each restart:
+
+   ```
+   sbiload -4 std.o3 drums.o3
+   ```
+
+3. Find the OPL3's port number in the list:
+
+   ```
+   aplaymidi -l
+   ```
+
+4. Play a file, with that port number in place of `17:0`:
+
+   ```
+   aplaymidi -p 17:0 song.mid
+   ```
+
+</Steps>
+
+## AdLib music files
+
+`adplay` plays the music files of DOS games and trackers on the OPL3, the
+way an AdLib or Sound Blaster played them: RAD, HSC, DRO, IMF, KSM, ROL,
+CMF, S3M's AdLib songs and many more.
+[AdPlug's site](https://adplug.github.io/) lists them all. kew plays them
+too; `adplay` plays one from the command line.
+
+```
+doas apk add adplay
+adplay song.rad
+```
+
+A song loops until you press <kbd>Ctrl</kbd>+<kbd>C</kbd>. `adplay -o`
+plays it once.
+
+Some formats need a file from their game next to the song:
+
+| Songs                     | Need                                                   |
+| ------------------------- | ------------------------------------------------------ |
+| Ken's Labyrinth's KSM     | its `insts.dat`                                        |
+| ROL and AdLib MUS         | a `.bnk` instrument bank: `standard.bnk`, or one with the song's name |
+| Sierra's SCI songs        | the game's `patch.003`                                 |

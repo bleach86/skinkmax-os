@@ -15,25 +15,44 @@ game:
   screenshotAlt: "Cave Story on Skink Max: Quote shooting a critter in the First Cave"
 ---
 
+## Installing it
+
 ```
 doas apk add cavestory
 ```
 
 The game is freeware, but its data can't be shipped in a package, so
-installing `cavestory` downloads it from
-[cavestory.one](https://www.cavestory.one). If that failed:
+installing it downloads the data from [cavestory.one](https://www.cavestory.one).
+If that failed, this tries again:
 
 ```
 doas apk fix cavestory-data
 ```
 
-The arrow keys move, Z jumps, X fires, A and S change weapons, Q opens the
-inventory, W the map, and Esc the menu. A pad works once you give it its
-buttons in the menu's Options, Controls.
+Type `cavestory` to play.
 
-Its music is on the Gravis Ultrasound and its sound effects on the Sound
-Blaster.
+## Playing
+
+| Key | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move |
+| <kbd>Z</kbd> | Jump |
+| <kbd>X</kbd> | Fire |
+| <kbd>A</kbd> <kbd>S</kbd> | Change weapon |
+| <kbd>Q</kbd> | The inventory |
+| <kbd>W</kbd> | The map |
+| <kbd>Esc</kbd> | The menu |
+
+To play with a pad, first give it its buttons: in the menu, choose
+**Options**, then **Controls**.
+
+## Sound
+
+The music plays on the Gravis Ultrasound. The sound effects play on the
+Sound Blaster.
+
+## Settings
 
 Settings and saved games are in `~/.local/share/nxengine`.
 
-Release details: [Wikipedia](https://en.wikipedia.org/wiki/Cave_Story).
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Cave_Story).

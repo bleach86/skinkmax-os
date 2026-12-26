@@ -1,0 +1,69 @@
+---
+title: "Titus the Fox"
+game:
+  developer: "Titus France"
+  publisher: "Titus France"
+  released: "1992"
+  packages: ["titus"]
+  commands: ["titus"]
+  port:
+    name: "OpenTitus"
+    url: "https://github.com/stople/OpenTitus"
+    licence: "GPL-3.0 or later"
+  comesWith: "nothing: it needs your own copy of the game"
+  screenshot: "../../../../assets/games/titus-the-fox.png"
+  screenshotAlt: "Titus the Fox on Skink Max: Titus in the first level's street at night"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add titus
+```
+
+## Your game files
+
+Titus the Fox needs your own copy of the PC version: the `TITUS` folder
+its installer made. If you have floppy disk images instead, see
+[Getting the files from floppies or a CD](/skinkmax-os/using/games/#getting-the-files-from-floppies-or-a-cd).
+
+First make a folder for it on Skink Max:
+
+```
+mkdir -p ~/.local/share/opentitus
+```
+
+Then copy the `TITUS` folder into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/opentitus" from="TITUS">the <code>TITUS</code> folder</CopyToSkinkMax>
+
+Type `titus` to play.
+
+## Playing
+
+| Key | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> | Walk |
+| <kbd>↑</kbd> | Jump |
+| <kbd>↓</kbd> | Crouch |
+| <kbd>Space</kbd> | While crouching, pick up what's next to Titus. Again, throw it |
+| <kbd>↑</kbd> + <kbd>Space</kbd> | Throw upwards |
+| <kbd>P</kbd> | Pause |
+| <kbd>E</kbd> | Show Titus's energy |
+| <kbd>F4</kbd> | The status page |
+| <kbd>F3</kbd> | Music off and on |
+| <kbd>Esc</kbd> | Quit, straight away |
+
+## Saving
+
+There are no saved games. Lamps in some levels show a code: choose
+**Password** in the main menu and type it to start from that level.
+
+## Sound
+
+The music and sound effects play on the OPL3, the way an AdLib card
+played them.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Titus_the_Fox).

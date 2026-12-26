@@ -13,17 +13,37 @@ game:
   screenshotAlt: "God of Thunder on Skink Max: Thor in a field of giant mushrooms, by a river"
 ---
 
+## Installing it
+
 ```
 doas apk add god-of-thunder
 ```
 
-Installing it downloads the game from
-[scummvm.org](https://www.scummvm.org/games/), as its makers allow; if
-that failed, `doas apk fix god-of-thunder` tries again. It has a menu entry, and
-is in ScummVM's list of games.
+Installing it downloads the game
+from [scummvm.org](https://www.scummvm.org/games/), as its makers allow.
+If that failed, this tries again:
 
-It's an action game, played with the keyboard. Ctrl+F5 opens ScummVM's menu, to save, load
-or quit; see [ScummVM](/skinkmax-os/using/games/scummvm/) for its sound
-and where it keeps saved games.
+```
+doas apk fix god-of-thunder
+```
 
-Release details: [Wikipedia](https://en.wikipedia.org/wiki/God_of_Thunder_(video_game)).
+Start it from its menu entry, or pick it in ScummVM's list of games.
+
+## Playing
+
+It's an action game, played with the keyboard.
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Ctrl</kbd>+<kbd>F5</kbd> | ScummVM's menu: save, load or quit |
+
+## Sound
+
+[ScummVM](/skinkmax-os/using/games/scummvm/) says where its sound plays.
+
+## Settings
+
+[ScummVM](/skinkmax-os/using/games/scummvm/) says where it keeps
+settings and saved games.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/God_of_Thunder_(video_game)).

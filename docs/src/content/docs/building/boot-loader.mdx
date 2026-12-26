@@ -1,0 +1,115 @@
+---
+title: "The boot loader"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+This page builds `boot1.rom`, the program the core starts. It reads
+`SKINKMAX.BIN` from the card's FAT partition and starts it (see
+[Booting](/skinkmax-os/reference/booting/)). Its source is `boot/` in
+skinkmax-os.
+
+These steps need a Linux PC.
+
+## What you need
+
+- **make**.
+- **LLVM 15 or later**: `clang`, `ld.lld` and `llvm-objcopy`.
+- [skinkmax-os](https://github.com/bleach86/skinkmax-os), checked out.
+
+The Makefiles use the `-19` names by default, as Debian's and Ubuntu's
+`clang-19`, `lld-19` and `llvm-19` packages have them. For other names,
+set `LLVM_SUFFIX`. For unversioned names it's `LLVM_SUFFIX=`.
+
+## Building it
+
+<Steps>
+
+1. On Debian or Ubuntu, install LLVM:
+
+   ```
+   sudo apt-get install clang-19 lld-19 llvm-19
+   ```
+
+2. In skinkmax-os, build it:
+
+   ```
+   make -C boot
+   ```
+
+   With unversioned LLVM names:
+
+   ```
+   make -C boot LLVM_SUFFIX=
+   ```
+
+3. Check its size. It must be 16 KB (16384 bytes) or less:
+
+   ```
+   stat -c %s boot/build/boot1.rom
+   ```
+
+</Steps>
+
+The result is `boot/build/boot1.rom`.
+
+<Aside type="caution">
+The core keeps at most 16 KB of `boot1.rom`. A larger one won't work.
+</Aside>
+
+## Trying it
+
+<Steps>
+
+1. Copy `boot1.rom` to `games/SkinkMax` on the MiSTer.
+
+2. Load the core.
+
+</Steps>
+
+## CI
+
+| Workflow | When it runs | What it does |
+| -------- | ------------ | ------------ |
+| **Boot loader** (`.github/workflows/boot.yml`) | a push that changes `boot/` or `lib/` | builds it, and checks it fits |
+| **Card image** (`.github/workflows/card.yml`) | see [The card image](/skinkmax-os/building/card-image/#releases) | builds it and publishes it with each card release |
+
+## The hardware tests
+
+The other folders ending in `test` are bare-metal programs. Each checks
+one part of the hardware. They build the same way as the boot loader,
+and run in its place. Results show on the screen.
+
+| Test        | Checks                                                     |
+| ----------- | ---------------------------------------------------------- |
+| `fbtest`    | the framebuffer                                            |
+| `plictest`  | the interrupt controller, with vblank as the source        |
+| `sdtest`    | the card engine, against the card in the slot              |
+| `devtest`   | the clock, keyboard, mouse, pads and sound                 |
+| `dmatest`   | DMA, and the cache instructions around it                  |
+| `rngtest`   | the random number generator                                |
+| `resettest` | restarting the machine                                     |
+| `uarttest`  | the serial link to the MiSTer, with `tools/uartbench.py`   |
+| `nettest`   | the mailbox the network bridge trades frames through       |
+
+To run one:
+
+<Steps>
+
+1. Build it:
+
+   ```
+   make -C fbtest
+   ```
+
+2. Copy the test's `build/boot1.rom` to `games/SkinkMax` on the MiSTer.
+
+3. Load the core.
+
+4. When you're done, put the real `boot1.rom` back.
+
+</Steps>
+
+`make SIM=1` in a test's folder builds it for
+[the simulator](/skinkmax-os/building/core/#the-simulator) instead, into
+`build-sim/`.

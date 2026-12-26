@@ -1,0 +1,60 @@
+---
+title: "Wolfenstein 3D"
+game:
+  developer: "id Software"
+  publisher: "Apogee Software"
+  released: "5 May 1992, for MS-DOS"
+  packages: ["wolf3d"]
+  commands: ["wolf3d"]
+  port:
+    name: "Intenseflow"
+    url: "https://github.com/fabiangreffrath/intenseflow"
+    licence: "GPL-2.0 only"
+  comesWith: "the shareware episode"
+  screenshot: "../../../../assets/games/wolfenstein-3d.png"
+  screenshotAlt: "Wolfenstein 3D on Skink Max: a guard on the first floor"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+
+## Installing it
+
+```
+doas apk add wolf3d
+```
+
+It comes with the shareware episode. Type `wolf3d` to play it.
+
+## Your game files
+
+For the full game, you need its `.WL6` files. Spear of Destiny's `.SOD`
+files go in the same folder.
+
+First make a folder for them on Skink Max:
+
+```
+mkdir -p ~/.local/share/games/wolf3d
+```
+
+Then copy them into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/games/wolf3d" from={["*.WL6", "*.SOD"]}>the <code>.WL6</code> or <code>.SOD</code> files</CopyToSkinkMax>
+
+Type `wolf3d` to play the full game. It plays in place of the shareware.
+
+For Spear of Destiny, type `wolf3d --game sod`.
+
+## Sound
+
+The sound is a PC's with an AdLib and a Sound Blaster:
+
+| Sound | Plays on |
+| --- | --- |
+| The music and sound effects | the OPL3 |
+| The voices and gunfire | the Gravis Ultrasound |
+
+## Settings
+
+Settings and saved games are kept in `~/.local/share/intenseflow`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Wolfenstein_3D).

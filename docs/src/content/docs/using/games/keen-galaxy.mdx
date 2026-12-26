@@ -1,0 +1,94 @@
+---
+title: "Commander Keen 4 and 5"
+game:
+  developer: "id Software"
+  publisher: "Apogee Software"
+  released: "15 December 1991, for MS-DOS"
+  packages: ["keen4", "keen5"]
+  commands: ["keen4", "keen5"]
+  port:
+    name: "Omnispeak"
+    url: "https://github.com/sulix/omnispeak"
+    licence: "GPL-2.0 or later"
+  comesWith: "Keen 4's shareware episode; 5 needs your own game files"
+  screenshot: "../../../../assets/games/keen-galaxy.png"
+  screenshotAlt: "Commander Keen 4 on Skink Max: Keen in Border Village, a Poison Slug beside him"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+## Installing it
+
+```
+doas apk add keen4 keen5
+```
+
+These are Commander Keen in Goodbye, Galaxy!: Secret of the Oracle
+(`keen4`) and The Armageddon Machine (`keen5`).
+
+Keen 4 comes with its shareware episode. Type `keen4` to play it.
+
+## Your game files
+
+For a full game, copy its `GAMEMAPS`, `EGAGRAPH` and `AUDIO` files:
+`.CK4` for Keen 4, `.CK5` for Keen 5.
+
+<Aside type="caution">
+They must be version 1.4, the EGA version, as in the Commander Keen
+Complete Pack. Other versions crash.
+</Aside>
+
+First make folders for them on Skink Max:
+
+```
+mkdir -p ~/.local/share/games/keen4 ~/.local/share/games/keen5
+```
+
+Then copy Keen 4's files into `keen4` from your PC:
+
+<CopyToSkinkMax folder=".local/share/games/keen4" from="*.CK4">the three <code>.CK4</code> files</CopyToSkinkMax>
+
+And Keen 5's into `keen5`:
+
+<CopyToSkinkMax folder=".local/share/games/keen5" from="*.CK5">the three <code>.CK5</code> files</CopyToSkinkMax>
+
+Type `keen4` or `keen5` to play.
+
+## Playing
+
+| Key | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move |
+| <kbd>Ctrl</kbd> | Jump |
+| <kbd>Alt</kbd> | Pogo |
+| <kbd>Space</kbd> | Fire |
+| <kbd>Enter</kbd> | The status screen |
+| <kbd>F5</kbd> | Quick save |
+| <kbd>F9</kbd> | Quick load |
+
+| Pad button | What it does |
+| --- | --- |
+| D-pad or left stick | Move |
+| A | Jump |
+| B | Pogo |
+| X | Fire |
+| Back | The status screen |
+| Y | The menu |
+
+**Configure** in the menu changes the keys and buttons.
+
+[Commander Keen 6](/skinkmax-os/using/games/keen-6/) is played the same
+way.
+
+## Sound
+
+The music and sound effects play on the OPL3, as with an AdLib. If you
+pick the PC speaker for the sound effects, they play on the Gravis
+Ultrasound.
+
+## Settings
+
+Settings and saved games are in `~/.local/share/omnispeak`.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Commander_Keen_in_Goodbye,_Galaxy).

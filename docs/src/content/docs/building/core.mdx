@@ -1,0 +1,167 @@
+---
+title: "The core"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+This page builds the Skink Max core from its source. You get
+`SkinkMax.rbf`, the file the MiSTer loads.
+
+The core builds on Windows or Linux, the systems Quartus runs on.
+Changing the CPU and running the simulator need a Linux PC.
+
+## What you need
+
+- **Quartus Prime Lite 17.0.2**, with Cyclone V support. It's free from
+  Intel (Altera).
+- The source: [SkinkMax_MiSTer](https://github.com/MiSTer-devel/SkinkMax_MiSTer),
+  branch `skinkmax`. The core is SystemVerilog.
+
+## Building it
+
+<Steps>
+
+1. Get the source:
+
+   ```
+   git clone https://github.com/MiSTer-devel/SkinkMax_MiSTer.git
+   cd SkinkMax_MiSTer
+   ```
+
+2. Compile it:
+
+   ```
+   quartus_sh --flow compile SkinkMax
+   ```
+
+   Or open `SkinkMax.qpf` in Quartus and compile it there.
+
+3. Check the timing report, `output_files/SkinkMax.sta.summary`. Every
+   clock's setup and hold slack must be positive.
+
+</Steps>
+
+<Aside type="caution">
+A core with negative slack may fail in odd ways on the board. Don't use
+it.
+</Aside>
+
+The result is `output_files/SkinkMax.rbf`.
+
+## Trying it
+
+<Steps>
+
+1. Copy `SkinkMax.rbf` into the MiSTer's `_Computer` folder under a name
+   of its own, such as `SkinkMax_test.rbf`.
+
+2. Load it from the MiSTer's menu.
+
+</Steps>
+
+## Releasing it
+
+There's no CI for the core. Builds are made on a PC and committed:
+
+<Steps>
+
+1. Copy the `.rbf` to `releases/SkinkMax_YYYYMMDD.rbf`.
+
+2. Commit it.
+
+</Steps>
+
+## The repository
+
+| Path                  | What it is                                                       |
+| --------------------- | ---------------------------------------------------------------- |
+| `SkinkMax.sv`         | the core's top: the OSD menu and the link to MiSTer's framework  |
+| `rtl/skinkmax_soc.sv` | the machine: the CPU, its buses and the devices                  |
+| `rtl/skinkmax_*.sv`   | the devices, one file each                                       |
+| `rtl/vexii/`          | the CPU, generated, and the script and patches that generate it  |
+| `rtl/sb16/`           | the Sound Blaster 16's DSP, mixer and DMA, from [ao486_MiSTer](https://github.com/MiSTer-devel/ao486_MiSTer) |
+| `rtl/opl3/`           | the OPL3, Greg Taylor's [opl3_fpga](https://github.com/gtaylormb/opl3_fpga) |
+| `rtl/gus/`            | the GUS's chip, nukeykt's [LPC-GUS](https://github.com/nukeykt/LPC-GUS) |
+| `sys/`                | MiSTer's framework, as the template has it                       |
+| `sim/`                | the Verilator simulator                                          |
+| `releases/`           | the released builds                                              |
+
+## The CPU
+
+The CPU is `rtl/vexii/VexiiRiscv.v`. SpinalHDL generates it from
+VexiiRiscv, and the result is committed. You only need this section to
+change the CPU's options.
+
+These steps need a Linux PC.
+
+### What you need for the CPU
+
+- **sbt** and a **JDK**.
+- A checkout of [VexiiRiscv](https://github.com/SpinalHDL/VexiiRiscv), at
+  the commit `rtl/vexii/generate.sh` names.
+
+### Generating it
+
+<Steps>
+
+1. Edit the options in `rtl/vexii/generate.sh`.
+
+2. Run it, with the paths to your VexiiRiscv checkout and sbt:
+
+   ```
+   VEXII=~/src/VexiiRiscv SBT=~/src/sbt/bin/sbt rtl/vexii/generate.sh
+   ```
+
+</Steps>
+
+The script applies the patches in `rtl/vexii/` to the checkout (once).
+Then it generates the CPU and writes `VexiiRiscv.v` beside itself.
+Build the core again to use it.
+
+## The simulator
+
+`sim/run.sh` runs a bare-metal program on a Verilator model of the
+machine, in place of `boot1.rom`. The model includes the DDR3, the SDRAM,
+the card and MiSTer's framework.
+
+These steps need a Linux PC.
+
+### What you need for the simulator
+
+- **Verilator 5**, for example from
+  [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build).
+- LLVM, to build the test programs. See
+  [The boot loader](/skinkmax-os/building/boot-loader/#what-you-need).
+- skinkmax-os, checked out beside the core.
+
+### Running it
+
+<Steps>
+
+1. Make a simulation build of one of skinkmax-os's tests. In the test's
+   folder:
+
+   ```
+   make SIM=1
+   ```
+
+   The program is `build-sim/boot1.rom` in that folder.
+
+2. Run it from the core's folder:
+
+   ```
+   sim/run.sh ../skinkmax-os/devtest/build-sim/boot1.rom
+   ```
+
+</Steps>
+
+Frames the program draws are written to `sim/frames`.
+
+The script's header lists all its settings. The card ones:
+
+| Setting | What it does |
+| ------- | ------------ |
+| `SD=`   | puts a card image in the slot |
+| `IMG=`  | mounts a card image from the OSD |
+
+The rest set the memory timings and more.

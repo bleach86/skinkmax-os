@@ -1,0 +1,67 @@
+---
+title: "The serial port"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+A 16550-type UART with the registers of Synopsys DesignWare's APB UART. It
+is connected to the MiSTer's own UART. This page covers its speed and its
+registers.
+
+The network runs over it: the MiSTer's UART PPP mode is the other end. See
+[The network and SSH](/skinkmax-os/getting-started/network/).
+
+<Aside>
+It isn't a console.
+</Aside>
+
+## Where it is
+
+| | |
+| --- | --- |
+| Base | 0x1000_8000 |
+| Interrupt | PLIC source 7 |
+| Linux | `8250_dw` (`snps,dw-apb-uart`; `reg-shift` 2, `reg-io-width` 4, `clock-frequency` 100 MHz) |
+| FIFOs | 1,024 bytes each way |
+| Flow control | hardware, RTS and CTS. It works |
+
+## Speed
+
+The divisor counts a 100 MHz clock, as on the MiSTer's side:
+
+baud = 100 MHz / (16 × divisor)
+
+The MiSTer's PPP mode runs at 3,000,000 baud. Divisor 2 gives that, as
+3.125 Mbaud.
+
+## Registers
+
+The registers are 32-bit, as DesignWare's. Their bits are the 16550's.
+
+| Offset | Name | Notes |
+| ------ | -------- | ----- |
+| 0x00 | RBR / THR / DLL | a read takes a byte, 0 when empty. A write to a full FIFO is dropped |
+| 0x04 | IER / DLH | IER bits 3–0 |
+| 0x08 | IIR / FCR | FCR bits 7–6 set the receive trigger: 1, 256, 512 or 1,022 bytes |
+| 0x0C | LCR | always writable |
+| 0x10 | MCR | bit 5 AFE: automatic flow control |
+| 0x14 | LSR | |
+| 0x18 | MSR | DCD always reads 1 |
+| 0x1C | SCR | |
+| 0x7C | USR | [below](#usr) |
+| 0x80 | TFL | bytes in the transmit FIFO |
+| 0x84 | RFL | bytes in the receive FIFO |
+| 0xF4 | CPR | 0x0040_0412 |
+
+Offsets not listed read 0 and ignore writes. The registers repeat every
+0x100 through the page.
+
+### USR
+
+| Bit | Meaning |
+| --- | --- |
+| 0 | busy |
+| 1 | transmit FIFO not full |
+| 2 | transmit FIFO empty |
+| 3 | receive FIFO not empty |
+| 4 | receive FIFO full |

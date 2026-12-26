@@ -1,0 +1,94 @@
+---
+title: "The basics"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Skink Max starts at a text console, the way a server or Raspberry Pi OS
+Lite does. You type commands at the `$` prompt. If you'd rather have
+windows and a mouse, see [The desktop](/skinkmax-os/using/desktop/).
+
+## Consoles
+
+There are six consoles, each with its own login. Switch between them with
+<kbd>Alt</kbd>+<kbd>F1</kbd> to <kbd>Alt</kbd>+<kbd>F6</kbd>. You can
+run a game on one and read something on another.
+
+<kbd>F12</kbd> still opens the MiSTer's OSD.
+
+## Doing things as the administrator
+
+Changing the system, such as installing software, needs `doas` in front
+of the command. It asks for your password:
+
+```
+doas apk add tcc
+doas nano /etc/hostname
+```
+
+`sudo` works the same way. To stay administrator (root) for a while,
+type `doas -s`. Type `exit` to go back.
+
+## What's on it
+
+| To                         | Use                                                      |
+| -------------------------- | -------------------------------------------------------- |
+| edit a file                | `nano` (simple) or `vim`                                 |
+| read a long file or output | `less`                                                   |
+| see what's running         | `htop` or `top`                                          |
+| see the system at a glance | `fastfetch`                                              |
+| unpack archives            | `tar`, `bsdtar` (opens `.zip` too), `xz`, `bzip2`, `zstd` |
+| build software             | `make`. Compilers are packages: see [Software](/skinkmax-os/using/software/) |
+| play sound, set the volume | `aplay`, `alsamixer`: see [Sound](/skinkmax-os/using/sound/) |
+
+Everything else is a package away: see
+[Installing and updating software](/skinkmax-os/using/software/).
+
+Manual pages aren't installed at first, to save room. To get them, for
+everything installed now and later:
+
+```
+doas apk add base-man
+```
+
+Then `man less`, `man apk` and so on.
+
+## Your files
+
+Your home folder is `/home/` and your user name, or `~` for short.
+
+To see how much room is left on the card:
+
+```
+df -h /
+```
+
+The card's small first partition is the folder `/boot`. It holds the
+files Skink Max starts from, and has room for files to move to and from
+other computers: see [Moving files](/skinkmax-os/using/files/).
+
+## The date and time
+
+Skink Max gets the time from the internet once the network is up. Before
+that it has the MiSTer's time from when the core loaded. That can be
+years out if the MiSTer didn't know the time yet.
+
+If the time is off by whole hours, the time zone is wrong. Set it in
+[skinkmax-config](/skinkmax-os/using/settings/): **Localisation Options →
+Timezone**.
+
+## Shutting down
+
+```
+doas poweroff
+```
+
+Wait until the messages on the screen stop. Then load another core or
+switch off. `doas reboot` restarts Skink Max instead.
+
+<Aside type="caution">
+Always shut down first. Linux keeps recent changes in memory for a few
+seconds before writing them to the card. Switching off before then can
+lose them or damage the card's files. The OSD's **Reset** is just as
+sudden, so use it only when Skink Max has stopped responding.
+</Aside>

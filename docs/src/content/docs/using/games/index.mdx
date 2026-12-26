@@ -2,14 +2,15 @@
 title: "Games"
 ---
 
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 import GameGrid from '../../../../components/GameGrid.astro';
 import GameInstall from '../../../../components/GameInstall.astro';
 import { games, scummvmGames, demos } from '../../../../games.mjs';
 
-These games are packaged for Skink Max. They run at or near their full
-speed, with their music on the Gravis Ultrasound or the OPL3 synthesiser.
-Each has its own page, with its keys, its sound, where it keeps its settings and saved
-games, and how to add your own copy of the full game.
+These games are packaged for Skink Max. They run at or near full speed,
+with their music on the Gravis Ultrasound or the OPL3. Each has its own
+page: how to install it, its keys, its sound, and how to add your own
+copy of the full game.
 
 <GameGrid slugs={games} />
 
@@ -30,69 +31,123 @@ games their makers released as freeware, each its own package.
 
 ## Playing them
 
-Run them from a console, or from a terminal on [the desktop](/skinkmax-os/using/desktop/).
-Each fills the screen; quitting the game brings you back.
+Run a game from a console, or from a terminal on
+[the desktop](/skinkmax-os/using/desktop/). It fills the screen, and
+quitting it brings you back.
 
-Users made by the first boot or by skinkmax-config can play them. A user
-added another way needs the groups for sound, the screen and the pads:
-see [Users](/skinkmax-os/using/settings/#users).
+Users made at the first boot or with skinkmax-config can play them. A
+user added another way needs the groups for sound, the screen and the
+pads: see [Users](/skinkmax-os/using/settings/#users).
 
-Where a game plays your own copy of the full version, its page says which
-files it needs and where they go. Copy them over the network or on the
-card: see [Moving files](/skinkmax-os/using/files/).
+Some games play your own copy of the full version. The game's page says
+which files it needs and where they go.
 
 ## Getting the files from floppies or a CD
 
-The files a game's page asks for are the ones its installer puts on a
-PC's hard disk. If your copy is floppy disk images or a CD image, get
-them out on your PC first, then copy them to Skink Max.
+A game's page asks for the files its installer puts on a PC's hard disk.
+If your copy is floppy disk images or a CD image, get the files out on
+your PC first, then copy them to Skink Max.
 
 ### Floppy disk images
 
-Most DOS games on floppies came with an installer that unpacks the
-disks. Run it in [DOSBox](https://www.dosbox.com) on your PC. Make an
-empty folder for it to install into, here `~/dos`, then in DOSBox:
+Most DOS games on floppies have an installer that unpacks the disks. Run
+it in [DOSBox](https://www.dosbox.com), on your PC.
 
-```
-mount c ~/dos
-imgmount a disk1.img disk2.img disk3.img disk4.img -t floppy
-a:
-install
-```
+<Steps>
 
-On Windows, give Windows paths: `mount c C:\dos`, and the images as
-`C:\Users\ann\Downloads\disk1.img` and so on, in quotes if a path has
-spaces.
+1. Install DOSBox, and make an empty folder for the game to install into.
+2. Start DOSBox. Inside it, give it the folder as drive C, and the disk
+   images, in order, as drive A:
 
-Name every disk image, in order, with its full path if it isn't in the
-folder you started DOSBox from. When the installer asks for the next
-disk, press Ctrl+F4 to change to it. Install to drive C; its sound card
-questions don't matter here. The game's files are then in a folder in
-`~/dos`, or `C:\dos` on Windows.
+   <Tabs syncKey="os">
+   <TabItem label="Windows">
+
+   ```
+   mount c C:\dos
+   imgmount a "C:\Users\ann\Downloads\disk1.img" "C:\Users\ann\Downloads\disk2.img" -t floppy
+   ```
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   ```
+   mount c ~/dos
+   imgmount a ~/Downloads/disk1.img ~/Downloads/disk2.img -t floppy
+   ```
+
+   </TabItem>
+   <TabItem label="Linux">
+
+   ```
+   mount c ~/dos
+   imgmount a ~/Downloads/disk1.img ~/Downloads/disk2.img -t floppy
+   ```
+
+   </TabItem>
+   </Tabs>
+
+   Name every disk image, with its full path, in quotes if the path has
+   spaces.
+3. Start the installer:
+
+   ```
+   a:
+   install
+   ```
+
+4. When it asks for the next disk, press <kbd>Ctrl</kbd>+<kbd>F4</kbd>.
+   Install to drive C. Its sound card questions don't matter here.
+
+</Steps>
+
+The game's files are then in a folder inside your `dos` folder.
 
 Some games on floppies have no installer, only their files on the disks.
-`dir a:` in DOSBox shows what's there; copy them with `copy a:*.* c:`,
-changing disks with Ctrl+F4 as before.
+`dir a:` in DOSBox shows what's there. Copy them with `copy a:*.* c:`,
+changing disks with <kbd>Ctrl</kbd>+<kbd>F4</kbd>.
 
 ### CD images
 
-On Windows and macOS, double-click a `.iso` file to open it like a disc;
-on Linux, open it with your file manager. If the files the game's page
-asks for are on it, copy them from there.
+On Windows and macOS, double-click a `.iso` file to open it like a disc.
+On Linux, open it with your file manager. If the files the game's page
+asks for are there, copy them from it.
 
-If they aren't, the game has to be installed first. Install it in
-DOSBox, with the image as drive D:
+If they aren't, install the game in DOSBox, with the image as drive D:
+
+<Tabs syncKey="os">
+<TabItem label="Windows">
 
 ```
-mount c ~/dos
-imgmount d game.iso -t iso
+mount c C:\dos
+imgmount d "C:\Users\ann\Downloads\game.iso" -t iso
 d:
 install
 ```
 
-For a `.cue` and `.bin` image, name the `.cue` file. On Windows, the
-paths are Windows ones again: `mount c C:\dos`, and the image's full
-path.
+</TabItem>
+<TabItem label="macOS">
+
+```
+mount c ~/dos
+imgmount d ~/Downloads/game.iso -t iso
+d:
+install
+```
+
+</TabItem>
+<TabItem label="Linux">
+
+```
+mount c ~/dos
+imgmount d ~/Downloads/game.iso -t iso
+d:
+install
+```
+
+</TabItem>
+</Tabs>
+
+For a `.cue` and `.bin` image, name the `.cue` file.
 
 ## Removing the downloaded data
 

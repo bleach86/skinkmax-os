@@ -1,0 +1,68 @@
+---
+title: "Commander Keen 6"
+game:
+  developer: "id Software"
+  publisher: "FormGen"
+  released: "December 1991, for MS-DOS"
+  packages: ["keen6"]
+  commands: ["keen6"]
+  port:
+    name: "Omnispeak"
+    url: "https://github.com/sulix/omnispeak"
+    licence: "GPL-2.0 or later"
+  comesWith: "nothing: it needs your own game files"
+  screenshot: "../../../../assets/games/keen-6.png"
+  screenshotAlt: "Commander Keen 6 on Skink Max: a Bloog coming down the slope at Keen"
+---
+
+import CopyToSkinkMax from '../../../../components/CopyToSkinkMax.astro';
+import { Aside } from '@astrojs/starlight/components';
+
+## Installing it
+
+```
+doas apk add keen6
+```
+
+This is Commander Keen in Aliens Ate My Baby Sitter!
+
+## Your game files
+
+It needs your own copy of the game: its `GAMEMAPS.CK6`, `EGAGRAPH.CK6`
+and `AUDIO.CK6`.
+
+<Aside type="caution">
+They must be from the EGA version 1.4 or 1.5. Other versions crash. The
+Commander Keen Complete Pack hasn't got either of them.
+</Aside>
+
+First make a folder for them on Skink Max:
+
+```
+mkdir -p ~/.local/share/games/keen6
+```
+
+Then copy them into it from your PC:
+
+<CopyToSkinkMax folder=".local/share/games/keen6" from="*.CK6">the three <code>.CK6</code> files</CopyToSkinkMax>
+
+Type `keen6` to play.
+
+## Playing
+
+As a game starts, it asks the original's copy-protection question.
+`keen6 /NOCOPY` skips it.
+
+Its keys and pad are those of
+[Commander Keen 4 and 5](/skinkmax-os/using/games/keen-galaxy/#playing).
+
+## Sound
+
+As in [Commander Keen 4 and 5](/skinkmax-os/using/games/keen-galaxy/#sound).
+
+## Settings
+
+Settings and saved games are in `~/.local/share/omnispeak`, as for
+Keen 4 and 5.
+
+More about the game: [Wikipedia](https://en.wikipedia.org/wiki/Commander_Keen_in_Aliens_Ate_My_Babysitter).

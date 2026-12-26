@@ -49,8 +49,8 @@ The tests:
 The bare-metal programs build with LLVM (clang and ld.lld, 15 or later):
 `make` in the folder gives `build/boot1.rom`, which goes in the core's
 games folder, `games/SkinkMax`. See
-[Building it](https://bleach86.github.io/skinkmax-os/building/packages/)
-for the packages and the card.
+[Building it](https://bleach86.github.io/skinkmax-os/building/core/)
+for the core, the packages and the card.
 
 ## CI
 
@@ -58,6 +58,9 @@ for the packages and the card.
   them on GitHub Pages, on each push that changes `docs/`.
 - **Card image** (`.github/workflows/card.yml`): builds the card from the
   published packages. Run by hand, it publishes a release.
+- **Boot loader** (`.github/workflows/boot.yml`): builds `boot1.rom` on
+  each push that changes `boot/` or `lib/`, to check it still builds and
+  fits.
 
 ## Licence
 

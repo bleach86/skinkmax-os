@@ -1,0 +1,151 @@
+---
+title: "The card image"
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+This page builds a complete card image from Skink Max's packages. You get
+`card.img`, ready to write to an SD card. Its source is `card/` in
+skinkmax-os.
+
+The build needs no root and no Skink Max. apk installs the packages into
+a new root filesystem, and runs their install scripts through qemu-user.
+The image is made from that root.
+
+These steps need a Linux PC.
+
+## What you need
+
+- `qemu-user-static`, with its binfmt_misc entry for riscv64.
+- `uidmap`, and a range of subordinate IDs for your user in `/etc/subuid`
+  and `/etc/subgid`. Most distributions add one when the user is made.
+- `mtools`, `dosfstools`, `fdisk` and `e2fsprogs`.
+- Chimera's `apk`. Either Chimera's static build, `apk-x86_64.static`
+  from [https://repo.chimera-linux.org/apk/latest/](https://repo.chimera-linux.org/apk/latest/), or a cports build
+  root's.
+- Skink Max's packages. Either the published repository, or your own from
+  [skinkmax-cports](/skinkmax-os/building/packages/).
+- [skinkmax-os](https://github.com/bleach86/skinkmax-os), checked out.
+
+## Building it
+
+These steps build from the published packages.
+
+<Steps>
+
+1. On Debian or Ubuntu, install the tools:
+
+   ```
+   sudo apt-get install qemu-user-static uidmap mtools dosfstools fdisk e2fsprogs
+   ```
+
+2. Check that qemu's binfmt_misc entry has the `F` flag:
+
+   ```
+   grep flags /proc/sys/fs/binfmt_misc/qemu-riscv64
+   ```
+
+3. Check that your user has subordinate IDs. Both files need a line for
+   you:
+
+   ```
+   grep "^$(id -un):" /etc/subuid /etc/subgid
+   ```
+
+   If one is missing, add a range such as `ann:100000:65536` to that file.
+
+4. Get Chimera's static apk:
+
+   ```
+   curl -LO https://repo.chimera-linux.org/apk/latest/apk-x86_64.static
+   chmod +x apk-x86_64.static
+   ```
+
+5. In skinkmax-os, build the card:
+
+   ```
+   cd card
+   make APK=/path/to/apk-x86_64.static \
+        SKINKMAX_REPO=https://bleach86.github.io/skinkmax-packages
+   ```
+
+</Steps>
+
+<Aside>
+On Ubuntu, AppArmor stops unprivileged users from making user namespaces,
+and the build needs one. The Card image workflow allows them with:
+
+```
+sudo sysctl kernel.apparmor_restrict_unprivileged_unconfined=0
+sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
+```
+</Aside>
+
+### Building from your own packages
+
+Run `make` with no settings. It then uses:
+
+| What | Default | Setting |
+| ---- | ------- | ------- |
+| apk | the one in `~/chimera-build` | `CHIMERA_ROOT` |
+| Skink Max's packages | those built in `~/projects/skinkmax-cports` | `CPORTS` |
+
+### What you get
+
+| File | What it is |
+| ---- | ---------- |
+| `card/build/card.img` | the card image |
+| `card/build/packages.txt` | every package on it |
+
+`make clean` removes the build but keeps the downloaded packages.
+
+## Trying it
+
+Write `card.img` to an SD card, as in
+[Setting it up](/skinkmax-os/getting-started/setting-up/). Or put it in
+`games/SkinkMax` on the MiSTer and mount it from the core's OSD.
+
+## What goes on the card
+
+| File        | What it is |
+| ----------- | ---------- |
+| `world`     | the packages on every card, one a line |
+| `fstab`     | the card's `/etc/fstab` |
+| `keys/`     | the keys the packages are checked against: Chimera's and Skink Max's |
+| `mkroot.sh` | installs the root filesystem and adds the card's own settings |
+
+After installing, `mkroot.sh` writes the card's own settings:
+
+- the host name
+- root with no password login
+- SSH on at boot
+- the marker that makes the first boot run its setup
+
+Then `tools/mkcard.sh` makes the image:
+
+| Partition | Size | Holds |
+| --------- | ---- | ----- |
+| FAT32 | 256 MiB | `/boot`'s files |
+| ext4 | 1 GiB | the rest |
+
+To put a package on every new card, add it to `world`. Cards already
+written don't change. On them, install it with `doas apk add`.
+
+## Releases
+
+The **Card image** workflow (`.github/workflows/card.yml`) builds the
+image and the boot loader on GitHub, from the published packages.
+
+| How it runs | What it does |
+| ----------- | ------------ |
+| By hand: Actions → Card image → Run workflow | builds, and publishes a release |
+| A push that changes `card/` or `tools/mkcard.sh` | only builds, as a check |
+
+A release is tagged `card-YEAR-MONTH-DAY`. It has `skinkmax-DATE.zip`,
+`boot1.rom`, `packages.txt` and `SHA256SUMS`.
+
+Only make a new release when:
+
+- something changed that `apk upgrade` can't bring to a written card,
+  such as the card's own settings or the boot loader, or
+- the newest image has fallen far behind.

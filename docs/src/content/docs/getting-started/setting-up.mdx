@@ -170,24 +170,29 @@ works at any time and keeps everything in the image.
    ```
 
 4. Make it bigger, with your file's name in place of
-   `skinkmax-DATE.img`. This makes it 8 GB:
+   `skinkmax-DATE.img`. This adds 4 GB to it:
 
    ```
-   truncate -s 8G skinkmax-DATE.img
+   dd if=/dev/zero bs=1M count=4096 status=progress >> skinkmax-DATE.img
    ```
 
-   It shows nothing while it works, and takes a minute or two for each GB.
-   Wait for the prompt to come back.
+   `count` is how much to add, in MB. It shows how far it has got, and
+   takes about two and a half minutes for each GB. Wait for the prompt to
+   come back.
 5. Press <kbd>F9</kbd> to leave the console, and load Skink Max.
 
 </Steps>
 
 On its first boot, Skink Max takes up the new space by itself. If it has
 booted from this image before, tell it to: run `doas skinkmax-config`,
-choose **Advanced Options → Expand Filesystem**, and restart with
-`doas reboot`. `df -h /` then shows the new size.
+choose **Advanced Options → Expand Filesystem**, and answer **Yes** when
+it asks to restart. `df -h /` then shows the new size.
 
 <Aside type="caution">
-Give `truncate` a size bigger than the file has now. A smaller one cuts
-off the end of the image and ruins it.
+Type both `>` of `>>`. With only one, the image is emptied and everything
+in it is lost.
+
+Don't enlarge the image with `truncate`. The MiSTer leaves the new part
+unwritten, and Skink Max stops with disk errors the first time it writes
+there.
 </Aside>

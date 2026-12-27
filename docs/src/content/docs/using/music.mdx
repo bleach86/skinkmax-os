@@ -64,9 +64,13 @@ whose name matches. If your music is somewhere else, tell kew once with
 The GUS mixes modules itself, so they take little of the CPU.
 
 Above the song's name, kew shows which sound card is playing it and the
-file's format. For a recording it adds the sample rate and bit rate, and
-for a module its channels. It doesn't show album covers: drawing one as
-text takes Skink Max's CPU several seconds a song.
+format of its sound: AAC or Apple Lossless for an M4A file, Vorbis or
+Opus for an Ogg one. For a recording it adds the sound's sample rate and
+channels, and its bit rate: the file's own for a lossy format such as
+MP3, and the sound's as played for a lossless one such as FLAC, which is
+1411 kb/s from a CD. For a module it shows the channels. It doesn't show
+album covers: drawing one as text takes Skink Max's CPU several seconds
+a song.
 
 <Aside>
 For modules and AdLib music, kew's spectrum needs a core from 2026-12-20

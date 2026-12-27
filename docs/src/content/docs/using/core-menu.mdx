@@ -1,0 +1,57 @@
+---
+title: "The core's menu"
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+While Skink Max runs, <kbd>F12</kbd> opens the MiSTer's menu, the OSD, as
+it does in every core. Skink Max's own settings are on its first page.
+Move with the arrow keys, choose with <kbd>Enter</kbd>, and press
+<kbd>F12</kbd> again to close it.
+
+The MiSTer remembers these settings for the Skink Max core.
+
+| Item                    | What it does                                                 |
+| ----------------------- | ------------------------------------------------------------ |
+| **UART mode**           | **PPP** gives Skink Max the network over the MiSTer's connection: see [The network](/skinkmax-os/getting-started/network/) |
+| **Aspect ratio**        | the picture's shape on your screen: see [below](#aspect-ratio) |
+| **Load program**        | starts a program of your own in place of Skink Max's system: see [below](#load-program) |
+| **Mount SD card image** | uses a card image file in place of the card in the slot: see [No SD slot?](/skinkmax-os/getting-started/setting-up/#no-sd-slot-use-a-card-image) |
+| **Ethernet**            | which of the MiSTer's network ports Skink Max's Ethernet uses: see [The Ethernet setting](/skinkmax-os/getting-started/ethernet/#the-ethernet-setting) |
+| **Reset**               | restarts Skink Max at once: see [below](#reset)              |
+| **Reset and close OSD** | the same, and closes the menu                                |
+
+## Aspect ratio
+
+| Setting         | The picture                                              |
+| --------------- | -------------------------------------------------------- |
+| **Original**    | 4:3, the shape of the monitors its games were made for (the default) |
+| **Full Screen** | stretched to fill your screen                            |
+
+If your `MiSTer.ini` sets custom aspect ratios, they're in the list too.
+
+## Load program
+
+For programmers. It loads a `.BIN` file from the MiSTer's SD card into
+memory and starts it, in place of the boot loader that starts Skink Max's
+system. See [Booting](/skinkmax-os/reference/booting/).
+
+## Reset
+
+<Aside type="caution">
+A reset is as sudden as pulling the plug. Shut down with `doas poweroff`
+first, and use **Reset** only when Skink Max has stopped responding: see
+[Shutting down](/skinkmax-os/using/basics/#shutting-down).
+</Aside>
+
+Mounting or ejecting a card image restarts Skink Max the same way.
+
+## The MiSTer's own settings
+
+Press <kbd>→</kbd> in the menu for the MiSTer's system page. It's the
+same in every core. Two of its items matter here:
+
+- **Video processing** sets the filter that smooths the picture: see
+  [A smoother picture](/skinkmax-os/getting-started/setting-up/#a-smoother-picture).
+- **Define SkinkMax buttons** maps your pad's buttons: see
+  [Keyboard, mouse and pads](/skinkmax-os/using/controllers/#pads).

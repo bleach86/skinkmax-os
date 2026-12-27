@@ -42,6 +42,32 @@ the desktop comes back when you quit it.
 Klondike, FreeCell, Minesweeper and eight more card and puzzle games that
 run in windows. They're in the menu's **Games** folder.
 
+## More programs
+
+The desktop comes with a terminal and the card games. These small
+programs are packages of their own:
+
+| Package  | What it is                                   |
+| -------- | -------------------------------------------- |
+| `xcalc`  | a scientific calculator                      |
+| `xclock` | a clock, with hands or digits                |
+| `xedit`  | a simple text editor                         |
+| `xload`  | a graph of how busy the CPU is               |
+| `xmag`   | magnifies part of the screen                 |
+
+Install the ones you want:
+
+```
+doas apk add xcalc xclock xedit
+```
+
+Each one is in the menu once it's installed. You can also start it from
+a terminal by its name.
+
+Chimera has thousands more programs for the desktop: find them with
+`apk search`, as [Installing and updating software](/skinkmax-os/using/software/)
+shows. Keep to small ones: Skink Max's CPU is much slower than a PC's.
+
 ## Starting something else
 
 `startx` runs the file `.xinitrc` in your home folder if there is one, and

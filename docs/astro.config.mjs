@@ -30,12 +30,12 @@ export default defineConfig({
 			sidebar: [
 				{
 					label: 'Getting started',
-					items: pages('getting-started', ['what-you-need', 'setting-up', 'first-boot', 'network', 'ethernet']),
+					items: pages('getting-started', ['what-you-need', 'setting-up', 'first-boot', 'network', 'first-hour', 'ethernet']),
 				},
 				{
 					label: 'Using Skink Max',
 					items: [
-						...pages('using', ['basics', 'software', 'settings', 'files', 'desktop']),
+						...pages('using', ['basics', 'software', 'settings', 'core-menu', 'files', 'ssh', 'backup', 'desktop']),
 						{
 							label: 'Games',
 							collapsed: true,
@@ -49,7 +49,7 @@ export default defineConfig({
 								},
 							],
 						},
-						...pages('using', ['sound', 'music', 'controllers', 'troubleshooting']),
+						...pages('using', ['sound', 'music', 'controllers', 'programming', 'troubleshooting']),
 					],
 				},
 				{

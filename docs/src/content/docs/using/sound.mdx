@@ -34,8 +34,11 @@ alsamixer
 | `Synth`  | the OPL3                |
 | `Line`   | the GUS                 |
 
-The other controls, such as Bass, CD and Mic, do nothing here. Every
-volume goes back to full when Skink Max restarts.
+The other controls, such as Bass, CD and Mic, do nothing here.
+
+Skink Max remembers the volumes: it saves them when you shut it down
+with `doas poweroff` or `doas reboot`, and puts them back at the next
+start. On a new card they start at full.
 
 ## Checking the speakers
 

@@ -63,15 +63,68 @@ whose name matches. If your music is somewhere else, tell kew once with
 
 The GUS mixes modules itself, so they take little of the CPU.
 
+Above the song's name, kew shows which sound card is playing it and the
+format of its sound: AAC or Apple Lossless for an M4A file, Vorbis or
+Opus for an Ogg one. For a recording it adds the sound's sample rate and
+channels, and its bit rate: the file's own for a lossy format such as
+MP3, and the sound's as played for a lossless one such as FLAC, which is
+1411 kb/s from a CD. For a module it shows the channels. It doesn't show
+album covers: drawing one as text takes Skink Max's CPU several seconds
+a song.
+
 <Aside>
 For modules and AdLib music, kew's spectrum needs a core from 2026-12-20
-or newer. With an older core they play without it. Album covers show over
-SSH and on the desktop, not on the console.
+or newer. With an older core they play without it.
 </Aside>
 
 ## MIDI files
 
-MIDI files play on the OPL3.
+MIDI files play on the GUS, from recorded instrument sounds, or on the
+OPL3, the way an AdLib card played them.
+
+### On the GUS
+
+<Steps>
+
+1. Install it:
+
+   ```
+   doas apk add gusmidi
+   ```
+
+2. Start it. After this it starts by itself at each restart:
+
+   ```
+   doas dinitctl start gusmidi
+   ```
+
+3. Play a file:
+
+   ```
+   aplaymidi -p GUS song.mid
+   ```
+
+</Steps>
+
+Its instruments are TimGM6mb's General MIDI sounds. The GUS is free for
+games again a few seconds after the music stops.
+
+#### Gravis's own instruments
+
+The instruments that came with the real card sound better. They're on
+its UltraSound 4.11 install disks, which come as a zip of floppy disk
+images. [Copy the zip to Skink Max](/skinkmax-os/using/files/), then get
+the instruments out of it:
+
+```
+gusmidi-patches NAME.zip
+```
+
+`NAME.zip` is the name of yours. From then on, MIDI on the GUS plays with
+them, and so does the music of every game that plays its music on the
+GUS.
+
+### On the OPL3
 
 <Steps>
 

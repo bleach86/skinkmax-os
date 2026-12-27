@@ -13,7 +13,7 @@ package manager. They come from two places, both set up already:
   programs Chimera doesn't have, such as the games.
 
 Installing needs the network: see
-[The network and SSH](/skinkmax-os/getting-started/network/).
+[The network](/skinkmax-os/getting-started/network/).
 
 ## Updating
 
@@ -77,7 +77,28 @@ Skink Max's own:
 | `mawk`             | a fast AWK                                                     |
 | `kew`              | a music player: see [Playing music](/skinkmax-os/using/music/) |
 | `adplay`           | plays AdLib music files on the OPL3: see [Playing music](/skinkmax-os/using/music/) |
-| `alsa-tools`       | `sbiload`, for MIDI on the OPL3: see [Playing music](/skinkmax-os/using/music/) |
+| `gusmidi`          | plays MIDI files on the GUS: see [MIDI files](/skinkmax-os/using/music/#midi-files) |
+| `alsa-tools`       | `sbiload`, for MIDI on the OPL3: see [MIDI files](/skinkmax-os/using/music/#midi-files) |
+| `xcalc`, `xclock`, `xedit`, `xload`, `xmag` | small programs for the desktop: see [More programs](/skinkmax-os/using/desktop/#more-programs) |
+| `x11perf`          | measures how fast the desktop draws                            |
+| `e2ep`             | shares text or a file as an encrypted link: see [below](#sharing-text-with-e2ep) |
+
+### Sharing text with e2ep
+
+`e2ep` puts text or a file on [e2ePaste](https://e2epaste.xyz), an
+encrypted pastebin, and prints a link to it. It's a quick way to get an
+error message off Skink Max and in front of someone who can help. The
+text is encrypted on Skink Max, and only someone with the link can read
+it.
+
+```
+doas apk add e2ep
+dmesg | e2ep
+e2ep notes.txt --expire 1h
+```
+
+The first shares the kernel's messages. The second shares a file, as a
+link that stops working after an hour. `e2ep --help` lists the rest.
 
 ## Packages Skink Max needs
 

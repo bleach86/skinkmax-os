@@ -4,9 +4,59 @@ title: "The basics"
 
 import { Aside } from '@astrojs/starlight/components';
 
-Skink Max starts at a text console, the way a server or Raspberry Pi OS
-Lite does. You type commands at the `$` prompt. If you'd rather have
-windows and a mouse, see [The desktop](/skinkmax-os/using/desktop/).
+Skink Max starts at a text console: a screen of text where you type
+commands, like DOS. If you'd rather have windows and a mouse, see
+[The desktop](/skinkmax-os/using/desktop/). If you've just set Skink Max
+up, [Your first hour](/skinkmax-os/getting-started/first-hour/) is the
+quick way in.
+
+## Typing commands
+
+The `$` at the start of the line is the prompt. It means Skink Max is
+waiting for a command. Type one and press <kbd>Enter</kbd>. When the
+command has finished, the prompt comes back.
+
+Capital and small letters are different: `Doom` isn't `doom`.
+
+| Key                         | What it does                                          |
+| --------------------------- | ----------------------------------------------------- |
+| <kbd>Tab</kbd>              | finishes the name you've started typing               |
+| <kbd>↑</kbd> <kbd>↓</kbd>   | bring back commands you typed before                  |
+| <kbd>Ctrl</kbd>+<kbd>C</kbd> | stops the command that's running                     |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | clears the screen                                    |
+| <kbd>Q</kbd>                | leaves `less`, `man` and other programs that show text a page at a time |
+
+## Files and folders
+
+Your files are in your home folder, `/home/` and your user name. `~` is
+short for it, and it's where you are when you log in. Folders in a path
+are separated by `/`.
+
+| To                                   | Type                          |
+| ------------------------------------ | ----------------------------- |
+| list what's in this folder           | `ls`                          |
+| list it with sizes and dates, hidden files too | `ls -la`            |
+| go into a folder                     | `cd Music`                    |
+| go back up one folder                | `cd ..`                       |
+| go home                              | `cd`                          |
+| see which folder you're in           | `pwd`                         |
+| make a folder                        | `mkdir saves`                 |
+| copy a file                          | `cp notes.txt copy.txt`       |
+| copy a folder and everything in it   | `cp -r Music Music2`          |
+| move or rename                       | `mv old.txt new.txt`          |
+| delete a file                        | `rm copy.txt`                 |
+| delete a folder and everything in it | `rm -r Music2`                |
+| read a file                          | `less notes.txt`              |
+| edit a file                          | `nano notes.txt`              |
+
+Nothing asks "are you sure?", and there's no recycle bin: what `rm`
+deletes is gone.
+
+Files and folders whose names start with a dot, such as `.local`, are
+hidden. Programs keep their settings and saved games in them.
+
+A `*` in a name stands for anything: `cp *.wad ~/doom/` copies every file
+ending in `.wad`.
 
 ## Consoles
 
@@ -53,9 +103,7 @@ doas apk add base-man
 
 Then `man less`, `man apk` and so on.
 
-## Your files
-
-Your home folder is `/home/` and your user name, or `~` for short.
+## Room on the card
 
 To see how much room is left on the card:
 

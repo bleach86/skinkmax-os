@@ -42,8 +42,20 @@ Over Ethernet:
 - `ip addr show eth0` should show an `inet` address.
 - If there's no `eth0` at all, or `dmesg | grep skinkmax-eth` says the
   MiSTer's main program has no network for it, the core or the main
-  program is too old: see [What it needs](/skinkmax-os/getting-started/ethernet/#what-it-needs).
+  program is too old: see [What they need](/skinkmax-os/getting-started/ethernet/#what-they-need).
 - If it says the cable is out, plug the MiSTer in.
+
+## The shared folder is empty
+
+`/media/mister` on Skink Max should show what's in
+`games/SkinkMax/shared` on the MiSTer's SD card.
+
+- If it's always empty, the core or the MiSTer's main program is too old
+  for the shared folder: see
+  [What they need](/skinkmax-os/getting-started/ethernet/#what-they-need).
+- Check the files went into `games/SkinkMax/shared`, and not into
+  `games/SkinkMax` itself. The MiSTer makes the folder the first time
+  Skink Max starts with a core and main program that have it.
 
 ## Names don't resolve, but `ping 9.9.9.9` works
 
@@ -121,4 +133,5 @@ OSD's **Reset**.
 ## Forgot your password
 
 Another administrator can set a new one with `doas passwd yourname`. With
-no other administrator, write the card again.
+no other administrator, write the card again: see
+[Starting over](/skinkmax-os/using/backup/#starting-over).

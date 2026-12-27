@@ -1,8 +1,8 @@
 ---
 // Copying files from the reader's PC into a folder on Skink Max: the same
-// steps on every page that needs them, a tab for each of Windows, macOS
-// and Linux over the network, and one for the MiSTer's shared folder
-// (synced, so one choice holds site-wide).
+// steps on every page that needs them, a tab for the MiSTer's shared
+// folder, first, and one for each of Windows, macOS and Linux over the
+// network (synced, so one choice holds site-wide).
 // folder: the folder on Skink Max, from the home folder
 //   (".local/share/opentitus")
 // from: what to copy out of the shared folder, as cp names it there
@@ -24,6 +24,32 @@ const named = commands.some((c) => c.includes('NAME'));
 ---
 
 <Tabs syncKey="os">
+	<TabItem label="MiSTer shared folder">
+		<p>
+			From any PC, through <a href={`${files}#the-misters-shared-folder`}>the MiSTer's shared folder</a>. It needs a newer
+			core and MiSTer main program: see <a href="/skinkmax-os/getting-started/ethernet/#what-they-need">What they need</a>.
+		</p>
+		<Steps>
+			<ol>
+				<li>
+					Put <Fragment set:html={shared} /> in <code>games/SkinkMax/shared</code> on the MiSTer's SD card, the way you usually
+					copy files to your MiSTer.
+				</li>
+				<li>
+					On Skink Max, copy {commands.length > 1 ? 'them' : 'it'} from <code>/media/mister</code>:
+					{
+						commands.map((c, i) => (
+							<>
+								{i > 0 && <p>or</p>}
+								<Code code={c} lang="sh" />
+							</>
+						))
+					}
+					{named && <p><code>NAME</code> is the name of yours.</p>}
+				</li>
+			</ol>
+		</Steps>
+	</TabItem>
 	<TabItem label="Windows">
 		<Steps>
 			<ol>
@@ -57,32 +83,6 @@ const named = commands.some((c) => c.includes('NAME'));
 				</li>
 				<li>Open <code>{folder}</code>. Folders starting with a dot are hidden until you press <kbd>Ctrl</kbd>+<kbd>H</kbd>.</li>
 				<li>Drag <Fragment set:html={what} /> into it.</li>
-			</ol>
-		</Steps>
-	</TabItem>
-	<TabItem label="MiSTer shared folder">
-		<p>
-			From any PC, through <a href={`${files}#the-misters-shared-folder`}>the MiSTer's shared folder</a>. It needs a newer
-			core and MiSTer main program: see <a href="/skinkmax-os/getting-started/ethernet/#what-it-needs">What it needs</a>.
-		</p>
-		<Steps>
-			<ol>
-				<li>
-					Put <Fragment set:html={shared} /> in <code>games/SkinkMax/shared</code> on the MiSTer's SD card, the way you usually
-					copy files to your MiSTer.
-				</li>
-				<li>
-					On Skink Max, copy {commands.length > 1 ? 'them' : 'it'} from <code>/media/mister</code>:
-					{
-						commands.map((c, i) => (
-							<>
-								{i > 0 && <p>or</p>}
-								<Code code={c} lang="sh" />
-							</>
-						))
-					}
-					{named && <p><code>NAME</code> is the name of yours.</p>}
-				</li>
 			</ol>
 		</Steps>
 	</TabItem>

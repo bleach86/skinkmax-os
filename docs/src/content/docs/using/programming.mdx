@@ -1,0 +1,92 @@
+---
+title: "Writing programs"
+---
+
+Skink Max is a computer you can program on itself: write a program in
+an editor, run it, change it, run it again. This page gets a first
+program running in C and in Python. Type the commands at the `$`
+prompt: see [The basics](/skinkmax-os/using/basics/).
+
+## The editor
+
+`nano` is the simple one. This opens a file, or starts a new one:
+
+```
+nano hello.c
+```
+
+Type your program. <kbd>Ctrl</kbd>+<kbd>O</kbd> then <kbd>Enter</kbd>
+saves it, and <kbd>Ctrl</kbd>+<kbd>X</kbd> leaves. `vim` is there too.
+
+## C
+
+`tcc`, the Tiny C Compiler, is small and compiles in a moment:
+
+```
+doas apk add tcc
+```
+
+Put this in `hello.c`:
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+	printf("Hello from Skink Max\n");
+	return 0;
+}
+```
+
+Compile it into a program named `hello`, and run that:
+
+```
+tcc hello.c -o hello
+./hello
+```
+
+While you're still changing the program, `tcc -run hello.c` compiles and
+runs it in one step.
+
+For bigger projects, and for C++, Chimera has `clang`: it makes faster
+programs, takes several hundred MB, and compiles much more slowly.
+
+## Python
+
+`micropython` is a small Python that starts at once:
+
+```
+doas apk add micropython
+```
+
+Put this in `hello.py`:
+
+```python
+print("Hello from Skink Max")
+for i in range(3):
+    print(i)
+```
+
+And run it:
+
+```
+micropython hello.py
+```
+
+Typed alone, `micropython` gives you a prompt to try lines at.
+<kbd>Ctrl</kbd>+<kbd>D</kbd> leaves it.
+
+MicroPython has the Python language but only a small part of its
+library. Chimera's `python` package is the full Python 3. It takes about
+two seconds to start on Skink Max.
+
+## Programs for the screen, sound and pads
+
+[libskinkmax](/skinkmax-os/reference/libskinkmax/) is the C library
+Skink Max's games use for the screen, keyboard, mouse, pads and sound.
+Its page starts with [a first program](/skinkmax-os/reference/libskinkmax/#a-first-program)
+that fills the screen with a moving pattern.
+
+The [programming reference](/skinkmax-os/reference/machine/) describes
+the machine itself: its video, its sound cards and the rest of its
+hardware.

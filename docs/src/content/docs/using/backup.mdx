@@ -1,0 +1,146 @@
+---
+title: "Looking after the card"
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Everything Skink Max has is on its card: the system, what you installed,
+your settings, your game files and your saved games. SD cards wear out
+and get lost, so keep a copy of what you'd miss.
+
+| To                                            | Do this                                        |
+| --------------------------------------------- | ---------------------------------------------- |
+| keep your own files and saved games safe      | [back up your home folder](#backing-up-your-home-folder) |
+| keep a copy of the whole card, as it is now   | [back up the whole card](#backing-up-the-whole-card) |
+| move to a bigger card                         | [see below](#moving-to-a-bigger-card)          |
+| start again with a clean system               | [see below](#starting-over)                    |
+
+## Backing up your home folder
+
+Your home folder holds everything that's yours: your files, the game
+files you copied over, saved games and each program's settings. This
+packs it into one file in
+[the MiSTer's shared folder](/skinkmax-os/using/files/#the-misters-shared-folder),
+which is on the MiSTer's own SD card:
+
+```
+tar czf /media/mister/home.tar.gz -C ~ .
+```
+
+Copy `home.tar.gz` from the MiSTer to your PC, the way you usually copy
+files from it. To put everything back, on this card or a new one:
+
+```
+tar xzf /media/mister/home.tar.gz -C ~
+```
+
+Without the shared folder, copy your home folder to your PC
+[over the network](/skinkmax-os/using/files/#over-the-network) instead.
+Show hidden folders first, so that the ones starting with a dot come
+too: saved games and settings are in them.
+
+<Aside>
+This doesn't keep the software you installed. After
+[starting over](#starting-over), install it again with `doas apk add`.
+</Aside>
+
+## Backing up the whole card
+
+A copy of the whole card is one big file, an image, the same size as the
+card. Written to a card again, it gives you Skink Max exactly as it was.
+
+<Steps>
+
+1. Shut Skink Max down with `doas poweroff`, and put the card in your PC.
+
+2. Read the card into a file:
+
+   <Tabs syncKey="os">
+   <TabItem label="Windows">
+
+   Use [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/).
+
+   1. Under **Image File**, click the button beside the box, pick where
+      to save it, and type a name ending in `.img`.
+   2. Under **Device**, pick the `SKINKMAX` drive's letter.
+   3. Leave **Read Only Allocated Partitions** unticked, click **Read**,
+      and wait until it says it's done.
+
+   If Windows offers to format a drive when the card goes in, say no.
+
+   </TabItem>
+   <TabItem label="macOS">
+
+   In Terminal (in Applications → Utilities), find the card. It's the
+   one marked `external, physical`, with the card's size:
+
+   ```
+   diskutil list
+   ```
+
+   Then, with its number in place of `N` in both commands:
+
+   ```
+   diskutil unmountDisk /dev/diskN
+   sudo dd if=/dev/rdiskN of=skinkmax-backup.img bs=4m
+   ```
+
+   </TabItem>
+   <TabItem label="Linux">
+
+   In GNOME's Disks, pick the card, open the menu at the top right and
+   choose **Create Disk Image**.
+
+   Or in a terminal. `/dev/sdX` is the whole card, not a partition on it
+   like `/dev/sdX1`. `lsblk` shows which it is.
+
+   ```
+   sudo dd if=/dev/sdX of=skinkmax-backup.img bs=4M status=progress
+   ```
+
+   </TabItem>
+   </Tabs>
+
+3. Put the card back and start Skink Max.
+
+</Steps>
+
+To use the backup, write it to a card the way
+[Setting it up](/skinkmax-os/getting-started/setting-up/#1-write-the-card)
+writes Skink Max's download, with your `.img` file in place of the zip.
+The card must be at least as big as the one the backup came from.
+
+If you use [a card image](/skinkmax-os/getting-started/setting-up/#no-sd-slot-use-a-card-image)
+in place of a card, the `.img` file on the MiSTer's SD card is the whole
+of Skink Max. Shut Skink Max down, then copy that file to your PC.
+
+## Moving to a bigger card
+
+<Steps>
+
+1. [Back up the whole card](#backing-up-the-whole-card).
+2. Write the backup to the bigger card.
+3. Start Skink Max from it, and run `doas skinkmax-config`. Choose
+   **Advanced Options → Expand Filesystem**, then restart with
+   `doas reboot`.
+
+</Steps>
+
+Skink Max now has the whole of the bigger card. `df -h /` shows how much
+room there is.
+
+## Starting over
+
+To go back to a clean system and keep what's yours:
+
+<Steps>
+
+1. [Back up your home folder](#backing-up-your-home-folder).
+2. Write a new card, or the same one again, as
+   [Setting it up](/skinkmax-os/getting-started/setting-up/) shows, and
+   go through the [first boot](/skinkmax-os/getting-started/first-boot/).
+   Use the same user name as before.
+3. Put your home folder back.
+4. Install your software again with `doas apk add`.
+
+</Steps>

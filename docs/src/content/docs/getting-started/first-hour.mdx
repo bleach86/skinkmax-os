@@ -1,0 +1,85 @@
+---
+title: "Your first hour"
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Skink Max has booted, you're logged in at the `$` prompt, and
+[the network](/skinkmax-os/getting-started/network/) is on. This page
+takes you from there to playing a game. Type each command and press
+<kbd>Enter</kbd>.
+
+## Get up to date
+
+```
+doas apk update
+doas apk upgrade
+```
+
+`doas` runs a command as the administrator, so it asks for your
+password. Nothing shows as you type it. The first command gets the list
+of what's new and the second installs it. It can take a few minutes the
+first time.
+
+## Install a game
+
+Software comes as packages, and `apk add` installs one. This is Doom,
+with its shareware episode:
+
+```
+doas apk add doom
+```
+
+## Play it
+
+```
+doom
+```
+
+The game fills the screen.
+
+| Key                                                 | What it does                    |
+| --------------------------------------------------- | ------------------------------- |
+| <kbd>Enter</kbd>                                    | choose in the menus             |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | move                            |
+| <kbd>Ctrl</kbd>                                     | fire                            |
+| <kbd>Space</kbd>                                    | open doors, work switches       |
+| <kbd>Esc</kbd>                                      | the menu                        |
+| <kbd>F10</kbd>, then <kbd>Y</kbd>                   | quit                            |
+
+A pad works as soon as it's plugged in. Quitting brings back the `$`
+prompt. [Doom's page](/skinkmax-os/using/games/doom/) has the rest: the
+other keys, the pad's buttons, and playing the full game from your own
+copy.
+
+If it's too loud or too quiet, `alsamixer` sets the volume: see
+[Sound](/skinkmax-os/using/sound/).
+
+## Find more
+
+[The games](/skinkmax-os/using/games/) lists them all. Each game's page
+gives the command that installs it and the one that starts it. Many come
+complete, and you can play them as soon as they're installed.
+
+Other things to try:
+
+| To                                    | See                                                   |
+| ------------------------------------- | ----------------------------------------------------- |
+| learn your way around the prompt      | [The basics](/skinkmax-os/using/basics/)              |
+| have windows and a mouse              | [The desktop](/skinkmax-os/using/desktop/)            |
+| play music                            | [Playing music](/skinkmax-os/using/music/)            |
+| copy your own files to Skink Max      | [Moving files](/skinkmax-os/using/files/)             |
+| change the keyboard, time zone or password | [Settings](/skinkmax-os/using/settings/)         |
+
+## Switch off
+
+Always shut Skink Max down before you switch the MiSTer off or load
+another core:
+
+```
+doas poweroff
+```
+
+Wait until the messages on the screen stop. Skink Max keeps recent
+changes in memory for a few seconds before it writes them to the card,
+and switching off without this can lose them.

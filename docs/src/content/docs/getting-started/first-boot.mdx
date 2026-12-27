@@ -2,7 +2,7 @@
 title: "First boot"
 ---
 
-import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
 
 When the core loads, the boot loader shows the Skink Max picture and a
 progress bar while it reads the system from the card. Then Linux starts
@@ -51,85 +51,12 @@ doas apk upgrade
 `sudo` works too. There's no root password and you can't log in as root:
 your own password is the only one.
 
-## Your SSH key
-
-To log in over the network without typing your password, put your SSH
-public key on the card before the first boot. The first boot gives it to
-the user you make.
-
-The card shows up on your PC as a drive named `SKINKMAX`. The file goes at
-the top of it, named `authorized_keys`, with no extension. The first boot
-reads it and then deletes it from the card.
-
-<Tabs syncKey="os">
-<TabItem label="Windows">
-
-You need [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html),
-which comes with PuTTYgen.
-
-<Steps>
-
-1. Open PuTTYgen. Choose **EdDSA** and click **Generate**. Move the mouse
-   over the empty area until it finishes.
-2. Click **Save private key** and keep the `.ppk` file. PuTTY and WinSCP
-   use it to log in.
-3. Select all the text in the box at the top, **Public key for pasting
-   into OpenSSH authorized_keys file**, and copy it.
-4. Open Notepad and paste it.
-5. Choose **File → Save as**. Pick the `SKINKMAX` drive, set **Save as
-   type** to **All files**, and name the file `authorized_keys`.
-
-</Steps>
-
-</TabItem>
-<TabItem label="macOS">
-
-<Steps>
-
-1. Open Terminal (in Applications → Utilities).
-2. If you've never made an SSH key, make one, pressing <kbd>Return</kbd>
-   at each question:
-
-   ```
-   ssh-keygen -t ed25519
-   ```
-
-3. Copy it to the card:
-
-   ```
-   cp ~/.ssh/id_ed25519.pub /Volumes/SKINKMAX/authorized_keys
-   ```
-
-</Steps>
-
-</TabItem>
-<TabItem label="Linux">
-
-<Steps>
-
-1. If you've never made an SSH key, make one in a terminal, pressing
-   <kbd>Enter</kbd> at each question:
-
-   ```
-   ssh-keygen -t ed25519
-   ```
-
-2. Copy it to the card, where your system put the card's drive (often
-   `/media/` and your user name):
-
-   ```
-   cp ~/.ssh/id_ed25519.pub /media/ann/SKINKMAX/authorized_keys
-   ```
-
-</Steps>
-
-</TabItem>
-</Tabs>
-
-To add a key after the first boot, see
-[The network and SSH](/skinkmax-os/getting-started/network/#logging-in-with-a-key).
+If you put an SSH key on the card, your user has it now. To log in from
+your PC, with a key or without, see
+[Logging in from your PC](/skinkmax-os/using/ssh/).
 
 ## Next
 
-[The network and SSH](/skinkmax-os/getting-started/network/), then
-[The basics](/skinkmax-os/using/basics/).
+Turn on [the network](/skinkmax-os/getting-started/network/), then
+spend [your first hour](/skinkmax-os/getting-started/first-hour/)
+installing a game and playing it.

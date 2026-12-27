@@ -1,0 +1,187 @@
+---
+title: "Logging in from your PC"
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+You don't need this to use Skink Max: everything works from its own
+keyboard and screen. But with [the network](/skinkmax-os/getting-started/network/)
+on, you can also type at Skink Max from a window on your PC. That's SSH,
+and it's on from the start.
+
+You need your user name and
+[Skink Max's address](/skinkmax-os/getting-started/network/#skink-maxs-address):
+here `ann` and `192.168.1.254`.
+
+## Logging in
+
+<Tabs syncKey="os">
+<TabItem label="Windows">
+
+<Steps>
+
+1. Install and open [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
+2. In **Host Name**, type your user name, `@` and Skink Max's address:
+   `ann@192.168.1.254`. Click **Open**.
+3. The first time, PuTTY asks you to confirm Skink Max's key. Click
+   **Accept**.
+4. Type your password.
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+<Steps>
+
+1. Open Terminal (in Applications → Utilities) and type:
+
+   ```
+   ssh ann@192.168.1.254
+   ```
+
+2. The first time, it asks you to confirm Skink Max's key. Type `yes`.
+3. Type your password.
+
+</Steps>
+
+</TabItem>
+<TabItem label="Linux">
+
+<Steps>
+
+1. In a terminal, type:
+
+   ```
+   ssh ann@192.168.1.254
+   ```
+
+2. The first time, it asks you to confirm Skink Max's key. Type `yes`.
+3. Type your password.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+To copy files the same way, see
+[Moving files](/skinkmax-os/using/files/#over-the-network).
+
+## Logging in without your password
+
+An SSH key is a file on your PC that logs you in instead of your
+password. You make it once and give Skink Max its public half.
+
+<Tabs syncKey="os">
+<TabItem label="Windows">
+
+You need PuTTYgen, which comes with PuTTY, and
+[WinSCP](https://winscp.net).
+
+<Steps>
+
+1. Open PuTTYgen. Choose **EdDSA** and click **Generate**. Move the mouse
+   over the empty area until it finishes.
+2. Click **Save private key** and keep the `.ppk` file.
+3. Select all the text in the box at the top, **Public key for pasting
+   into OpenSSH authorized_keys file**, and copy it.
+4. Log in to Skink Max with WinSCP, as
+   [Moving files](/skinkmax-os/using/files/#over-the-network) shows.
+5. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> to show hidden
+   folders. On the Skink Max side, make a folder named `.ssh` in your home
+   folder, if there isn't one, and open it.
+6. Choose **Files → New → File** and name it `authorized_keys`. Paste the
+   text in and save.
+7. In PuTTY, before you click **Open**: under **Connection → SSH → Auth →
+   Credentials**, set **Private key file for authentication** to your
+   `.ppk` file. Save the session in **Session** so it's kept.
+8. In WinSCP's login window: **Advanced → SSH → Authentication**, set
+   **Private key file** to the same `.ppk` file.
+
+</Steps>
+
+</TabItem>
+<TabItem label="macOS">
+
+<Steps>
+
+1. Open Terminal (in Applications → Utilities).
+2. If you've never made an SSH key, make one, pressing <kbd>Return</kbd>
+   at each question:
+
+   ```
+   ssh-keygen -t ed25519
+   ```
+
+3. Give it to Skink Max. It asks for your password one last time:
+
+   ```
+   ssh-copy-id ann@192.168.1.254
+   ```
+
+</Steps>
+
+</TabItem>
+<TabItem label="Linux">
+
+<Steps>
+
+1. If you've never made an SSH key, make one in a terminal, pressing
+   <kbd>Enter</kbd> at each question:
+
+   ```
+   ssh-keygen -t ed25519
+   ```
+
+2. Give it to Skink Max. It asks for your password one last time:
+
+   ```
+   ssh-copy-id ann@192.168.1.254
+   ```
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+### On a new card
+
+A card that hasn't had its first boot yet can take the key directly. The
+card shows up on your PC as a drive named `SKINKMAX`. Put the key's public
+half at the top of it, in a file named `authorized_keys`, with no
+extension. The first boot gives it to the user you make, then deletes the
+file.
+
+<Tabs syncKey="os">
+<TabItem label="Windows">
+
+Paste the text from PuTTYgen's box into Notepad. Choose **File → Save
+as**, pick the `SKINKMAX` drive, set **Save as type** to **All files**,
+and name the file `authorized_keys`.
+
+</TabItem>
+<TabItem label="macOS">
+
+In Terminal:
+
+```
+cp ~/.ssh/id_ed25519.pub /Volumes/SKINKMAX/authorized_keys
+```
+
+</TabItem>
+<TabItem label="Linux">
+
+In a terminal, with the path your system gave the card's drive (often
+`/media/` and your user name):
+
+```
+cp ~/.ssh/id_ed25519.pub /media/ann/SKINKMAX/authorized_keys
+```
+
+</TabItem>
+</Tabs>
+
+## Turning SSH off
+
+In [skinkmax-config](/skinkmax-os/using/settings/): **Interface Options →
+SSH**.

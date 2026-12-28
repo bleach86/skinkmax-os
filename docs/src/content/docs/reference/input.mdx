@@ -109,6 +109,7 @@ PAD0–PAD5 are the MiSTer's players 1–6.
 | ----- | -------- |
 | 0, 1, 2, 3 | right, left, down, up |
 | 4–11  | A, B, X, Y, L, R, Select, Start |
+| 12–15 | L2, R2, L3, R3, from [version 3](/skinkmax-os/reference/machine/#the-cores-version) of the core on |
 | 39–32 | left stick X, signed, −127 to 127 |
 | 47–40 | left stick Y |
 | 55–48 | right stick X |
@@ -130,5 +131,10 @@ The Linux driver maps the buttons by position:
 | X | `BTN_NORTH` |
 | Y | `BTN_WEST` |
 | L, R | `BTN_TL`, `BTN_TR` |
+| L2, R2 | `BTN_TL2`, `BTN_TR2` |
+| L3, R3 | `BTN_THUMBL`, `BTN_THUMBR` |
+| Select, Start | `BTN_SELECT`, `BTN_START` |
 | d-pad | `ABS_HAT0X`, `ABS_HAT0Y` |
 | sticks | `ABS_X`, `ABS_Y`, `ABS_RX`, `ABS_RY` |
+
+On a core before version 3, the pads don't list L2, R2, L3 and R3.

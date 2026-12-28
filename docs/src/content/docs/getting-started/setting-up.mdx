@@ -76,6 +76,24 @@ Make the `games/SkinkMax` folder if it isn't there.
 
 Go on to [First boot](/skinkmax-os/getting-started/first-boot/).
 
+### If it says there's no card
+
+Some I/O boards can't tell the MiSTer that a card is in their SD slot, so
+Skink Max stops with **No card in the I/O board's SD slot**, card or not.
+A switch gets round that:
+
+<Steps>
+
+1. Switch the MiSTer off.
+2. Find the block of four small switches at a corner of the DE10-Nano, the
+   MiSTer's main board. It may be marked **U29**.
+3. Turn the board so the switches face you, in its bottom right corner.
+   Flip the **second switch from the right** (SW2) to its other position,
+   and leave the other three as they are.
+4. Switch the MiSTer on and load the core again.
+
+</Steps>
+
 ## A smoother picture
 
 Over HDMI, text can look jagged: without a video filter, the MiSTer only
@@ -119,9 +137,9 @@ browser.
 
 An image works like a card, except:
 
-- **It doesn't grow.** A card's system grows to fill the card at the
-  first boot. An image stays about 1.3 GB, so there's less room for
-  software.
+- **It's small.** A card's system grows to fill the card at the first
+  boot. An image stays about 1.3 GB, which fills up after a few games.
+  You can [make it bigger](#making-the-image-bigger).
 - **It needs a proper shutdown.** Type `doas poweroff` before you switch
   the MiSTer off or load another core.
 
@@ -129,4 +147,52 @@ An image works like a card, except:
 The core holds the last few writes for a moment before they reach the
 image. Switching off straight after saving something can lose it. See
 [Shutting down](/skinkmax-os/using/basics/#shutting-down).
+</Aside>
+
+### Making the image bigger
+
+You do this on the MiSTer itself, with a keyboard, so it's the same
+whatever PC you have. It's quickest before Skink Max's first boot, but it
+works at any time and keeps everything in the image.
+
+<Steps>
+
+1. If Skink Max is running, shut it down with `doas poweroff`. If there's
+   anything in the image you'd miss, copy the `.img` file to your PC first.
+2. Go back to the MiSTer's main menu and press <kbd>F9</kbd>. A black
+   screen with a login appears. Log in as `root`. The password is `1`,
+   unless you've changed it.
+3. Go to the folder with the image and see what it's called:
+
+   ```
+   cd /media/fat/games/SkinkMax
+   ls -lh
+   ```
+
+4. Make it bigger, with your file's name in place of
+   `skinkmax-DATE.img`. This adds 4 GB to it:
+
+   ```
+   dd if=/dev/zero bs=1M count=4096 status=progress >> skinkmax-DATE.img
+   ```
+
+   `count` is how much to add, in MB. It shows how far it has got, and
+   takes about two and a half minutes for each GB. Wait for the prompt to
+   come back.
+5. Press <kbd>F9</kbd> to leave the console, and load Skink Max.
+
+</Steps>
+
+On its first boot, Skink Max takes up the new space by itself. If it has
+booted from this image before, tell it to: run `doas skinkmax-config`,
+choose **Advanced Options → Expand Filesystem**, and answer **Yes** when
+it asks to restart. `df -h /` then shows the new size.
+
+<Aside type="caution">
+Type both `>` of `>>`. With only one, the image is emptied and everything
+in it is lost.
+
+Don't enlarge the image with `truncate`. The MiSTer leaves the new part
+unwritten, and Skink Max stops with disk errors the first time it writes
+there.
 </Aside>

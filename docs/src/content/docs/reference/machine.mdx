@@ -63,11 +63,15 @@ RAM is the 0x8000_0000–0x9C7F_FFFF window of the DE10-Nano's DDR3.
 
 ### Video memory
 
-Video memory is uncached. It works one 64-bit word at a time.
+Video memory is uncached.
 
 - Writes are posted. A store returns as soon as it's queued.
 - Stores land in order.
-- A read waits for every earlier write.
+- Stores that follow each other in one 64-byte line are written together.
+  So copying a picture from its start to its end, with 64-bit stores, is
+  fastest.
+- A read waits for every earlier write. Reads are slow: one 64-bit word at
+  a time.
 - A write to a [video register](/skinkmax-os/reference/video/) waits until
   every earlier video memory write has landed. So a frame that is drawn
   and then shown is complete when it's shown.
@@ -167,10 +171,55 @@ Some devices exist only on newer cores. Read the 64-bit word at
 | 0 | an older sound device at 0x1000_6000, and no Sound Blaster. Cores before 20261219 |
 | 1 or more | [the Sound Blaster 16](/skinkmax-os/reference/sound-blaster/) |
 | 2 or more | [the mailbox](/skinkmax-os/reference/mailbox/) too. Cores from 20261222 |
+| 3 or more | [the watchdog](#the-watchdog), and the pads' [L2, R2, L3 and R3](/skinkmax-os/reference/input/#pad0pad5) too. Cores from 20261227 |
 
-The rest of the page at 0x1000_6000 reads 0 and ignores writes.
+The rest of the page at 0x1000_6000 reads 0 and ignores writes, but for
+the watchdog's registers.
 
 <Aside type="caution">
 On a core without a device, an access to that device's page faults. Read
 the version before you touch the Sound Blaster or the mailbox.
 </Aside>
+
+## The watchdog
+
+The watchdog restarts the machine when software stops looking after it.
+It has the registers of Xilinx's XPS Timebase Watchdog Timer.
+
+| | |
+| --- | --- |
+| Base | 0x1000_6100 |
+| Interrupt | none |
+| Linux | `of_xilinx_wdt` (`xlnx,xps-timebase-wdt-1.00.a`), as `/dev/watchdog` |
+
+The registers are 32-bit.
+
+| Offset | Name | Access | Meaning |
+| ------ | ------ | --- | ----- |
+| 0x0 | TWCSR0 | R/W | [below](#twcsr0) |
+| 0x4 | TWCSR1 | W | bit 0: EWDT2, the second enable. Reads 0 |
+| 0x8 | TBR | R | clocks since the last restart, the low 32 bits |
+
+### TWCSR0
+
+| Bit | Name | Meaning |
+| --- | --- | --- |
+| 0 | EWDT2 | the second enable. Read-only here |
+| 1 | EWDT1 | the first enable |
+| 2 | WDS | an interval has passed. Write 1 to clear it |
+| 3 | WRS | the watchdog caused the last restart. Write 1 to clear it |
+
+### How it runs
+
+- It runs while either enable is set.
+- An interval is 2^30 clocks, 15.3 seconds. The first sets WDS. If WDS is
+  still set when the second ends, the machine restarts, as it does from
+  [the RESET register](/skinkmax-os/reference/booting/#reset).
+- Writing 1 to WDS starts the time again, whether WDS is set or not. So a
+  restart comes 30.7 seconds after the last such write.
+- A restart clears everything but WRS.
+
+On Skink Max, the `watchdog` service writes to it every 5 seconds. It
+turns the watchdog off when it stops, as at a shutdown.
+
+On a core before version 3, these registers read 0 and ignore writes.

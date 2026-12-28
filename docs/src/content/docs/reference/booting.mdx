@@ -25,8 +25,9 @@ The core has no ROM. The MiSTer loads the first program into RAM.
 
 The core keeps a copy of a program of up to 16 KB. On every reset it
 writes that copy back to 0x8000_0000. So a reset starts the same program
-again from scratch. This holds for the OSD's reset and the
-[RESET register](#the-system-registers).
+again from scratch. This holds for the OSD's reset, the
+[RESET register](#the-system-registers) and
+[the watchdog](/skinkmax-os/reference/machine/#the-watchdog).
 
 <Aside type="caution">
 A program bigger than 16 KB loads and runs. But a reset restarts whatever

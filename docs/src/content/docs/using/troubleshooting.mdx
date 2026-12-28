@@ -130,6 +130,10 @@ and in again.
 Mounting or ejecting a card image in the OSD restarts it. So does the
 OSD's **Reset**.
 
+It also restarts itself about 30 seconds after the whole system hangs. A
+program that hangs on its own doesn't cause this. This needs a core from
+20261227 on, and an [updated](/skinkmax-os/using/software/#updating) system.
+
 ## Forgot your password
 
 Another administrator can set a new one with `doas passwd yourname`. With

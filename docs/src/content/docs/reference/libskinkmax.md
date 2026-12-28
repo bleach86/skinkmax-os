@@ -88,7 +88,8 @@ const int SM_KeepTerminal = 1;
 | `SM_FbBackPage(&pitch)` | the page to draw into |
 | `SM_FbFlip()` | shows that page |
 | `SM_FbSetColors` | in 8 bits: sets the palette |
-| `SM_FbPresent(pixels, pitch)` | in 8 bits: copies a whole frame and shows it |
+| `SM_FbCopy(pixels, pitch)` | copies a whole frame, in the mode's own format, to the page to draw into. It reads up to 8 bytes past the last row |
+| `SM_FbPresent(pixels, pitch)` | the same, and shows it |
 
 ## Sound
 

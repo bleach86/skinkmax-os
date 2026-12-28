@@ -37,11 +37,16 @@ Skink Max names the buttons the way a SNES pad does:
 | X      | top                   |
 | Y      | left                  |
 | L, R   | the shoulder buttons  |
+| L2, R2 | the triggers          |
+| L3, R3 | the sticks, pressed in |
 | Select, Start | the middle     |
 
-Map your pad's buttons to these in the MiSTer's OSD, as for any core. The
-d-pad and both sticks work. On a pad without sticks, the d-pad works as
-the left stick too.
+Map your pad's buttons to these in the MiSTer's OSD, as for any core, with
+**Define SkinkMax buttons**. The d-pad and both sticks work. On a pad
+without sticks, the d-pad works as the left stick too.
+
+L2, R2, L3 and R3 need a core from 20261227 on. If you mapped your pad
+with an older one, run **Define SkinkMax buttons** once more to add them.
 
 To see what a pad sends, install `evtest`, run it and pick the pad from
 its list.

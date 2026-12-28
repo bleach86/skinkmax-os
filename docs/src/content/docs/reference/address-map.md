@@ -31,6 +31,7 @@ There's nothing at 0x0000_0000. The CPU starts in RAM: see
 | 0x1000_4000 | [the keyboard](/skinkmax-os/reference/input/#the-keyboard)    | 4           | `altr,ps2-1.0`        | `altera_ps2`, `atkbd` |
 | 0x1000_5000 | [the mouse and pads](/skinkmax-os/reference/input/#the-mouse-and-pads) | 5  | `skinkmax,input`      | `skinkmax_input`  |
 | 0x1000_6000 | [the core's version](/skinkmax-os/reference/machine/#the-cores-version) | none | `skinkmax,sound` | none             |
+| 0x1000_6100 | [the watchdog](/skinkmax-os/reference/machine/#the-watchdog). Cores from 20261227 | none | `xlnx,xps-timebase-wdt-1.00.a` | `of_xilinx_wdt` |
 | 0x1000_7000 | [random numbers](/skinkmax-os/reference/random/)              | none        | `skinkmax,rng`        | `skinkmax_rng`    |
 | 0x1000_8000 | [the serial port](/skinkmax-os/reference/serial/)             | 7           | `snps,dw-apb-uart`    | `8250_dw`         |
 | 0x1000_9000 | [memory counters](/skinkmax-os/reference/counters/)           | none        | none                  | none              |
